@@ -1473,13 +1473,41 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;if(t
 lsLoad();render();
 const C=window.claude;
 function goLocal(){if(mode!=='wait')return;mode='local';$('#sync').textContent='Lưu trên máy này';lsSave();render()}
+/* ---------- bản Claude: đọc/ghi database chung (Supabase) qua kết nối Supabase của chủ sổ ---------- */
+const SBP='vtfzkzvbmbnzfuwibeuh',SBOWNER='425863e2-5bfb-4fc9-b622-ecefdfe9b7a6';let SBMODE=false,SBMEM=[];
+function mkSbDb(M){const sq=s=>"'"+String(s).replace(/'/g,"''")+"'",jq=v=>sq(JSON.stringify(v))+'::jsonb';
+ const who="select set_config('request.jwt.claims',"+sq(JSON.stringify({sub:SBOWNER,role:'authenticated'}))+",true);";
+ async function sql(q){const r=await M.callTool('Supabase','execute_sql',{project_id:SBP,query:q},{cache:false});let t=r&&r.payload;if(t&&typeof t==='object')t=t.result!=null?t.result:JSON.stringify(t);if(typeof t!=='string'){t=((r&&r.content)||[]).filter(c=>c.type==='text').map(c=>c.text).join('\n');try{const j=JSON.parse(t);if(j&&j.result!=null)t=j.result}catch(e){}}
+  const m=/<untrusted-data-[^>]+>\s*([\s\S]*?)\s*<\/untrusted-data-/.exec(t);if(!m)throw Object.assign(new Error(String(t).slice(0,200)),{code:'sql'});return JSON.parse(m[1]||'[]')}
+ const cache=new Map(),subs=new Set(),cl=v=>v==null?v:JSON.parse(JSON.stringify(v)),collOf=p=>p.split('/')[0],idOf=p=>p.slice(p.indexOf('/')+1);let last=0,loadedAll=false;
+ const snapColl=(s,fc)=>{let R=[...cache.entries()].filter(([p])=>collOf(p)===s.coll);if(s.order){const[f,dir]=s.order;R.sort((a,b)=>{const x=a[1][f],y=b[1][f],c=x<y?-1:x>y?1:0;return dir==='desc'?-c:c})}if(s.limit)R=R.slice(0,s.limit);const docs=R.map(([p,d])=>({id:idOf(p),ref:{path:p},exists:true,data:()=>cl(d)}));return{docs,size:docs.length,empty:!docs.length,forEach:f=>docs.forEach(f),metadata:{fromCache:!!fc}}};
+ const snapDoc=(p,fc)=>{const d=cache.get(p);return{id:idOf(p),ref:{path:p},exists:d!==undefined,data:()=>cl(d),metadata:{fromCache:!!fc}}};
+ const emit=s=>{try{s.cb(s.coll?snapColl(s,!loadedAll):snapDoc(s.path,!loadedAll))}catch(e){console.error(e)}};
+ let nt=0;const dirty=new Set();const notify=p=>{subs.forEach(s=>{if((s.coll&&s.coll===collOf(p))||s.path===p)dirty.add(s)});clearTimeout(nt);nt=setTimeout(()=>{const L=[...dirty];dirty.clear();L.forEach(emit)},30)};
+ const take=rows=>{rows.forEach(r=>{cache.set(r.path,r.data);if(r.u>last)last=r.u;notify(r.path)})};
+ async function full(){const rows=await sql("select path,data,(extract(epoch from updated_at)*1000)::bigint as u from public.docs");const got=new Set(rows.map(r=>r.path));[...cache.keys()].forEach(p=>{if(!got.has(p)){cache.delete(p);notify(p)}});take(rows);loadedAll=true;subs.forEach(emit)}
+ async function poll(){if(document.hidden||!loadedAll)return;try{const rows=await sql("select path,data,(extract(epoch from updated_at)*1000)::bigint as u from public.docs where updated_at > to_timestamp("+(last/1000)+")");take(rows);setSy('Đã đồng bộ (chung với app)')}catch(e){setSy('Mất kết nối dữ liệu chung, đang thử lại…')}}
+ const setSy=t=>{const s=document.getElementById('sync');if(s&&loaded)s.textContent=t};
+ let n=0;setInterval(()=>{n++;if(n%12===0)full().catch(()=>{});else poll()},6000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)full().catch(()=>{})});
+ const sub=s=>{subs.add(s);if(loadedAll)setTimeout(()=>emit(s),0);return()=>subs.delete(s)};
+ const query=(coll,order,limit)=>({orderBy:(f,d)=>query(coll,[f,d||'asc'],limit),limit:k=>query(coll,order,k),onSnapshot:(cb,er)=>sub({coll,order,limit,cb,er}),async get(){return snapColl({coll,order,limit})}});
+ const fail=e=>{const c=e&&e.code;throw Object.assign(new Error((e&&e.message)||'lỗi'),{code:c==='not_found'?'invalid_argument':c==='rate_limited'?'rate_limited':'unavailable'})};
+ const doc=path=>({id:idOf(path),path,onSnapshot:(cb,er)=>sub({path,cb,er}),
+  async get(){const r=await sql("select path,data from public.docs where path="+sq(path));if(r.length)cache.set(path,r[0].data);else cache.delete(path);return snapDoc(path,false)},
+  async set(d){const v=cl(d),old=cache.get(path);cache.set(path,v);notify(path);try{await sql(who+"insert into public.docs(path,data) values("+sq(path)+","+jq(v)+") on conflict (path) do update set data=excluded.data returning path")}catch(e){if(old===undefined)cache.delete(path);else cache.set(path,old);notify(path);fail(e)}},
+  async update(p){let r;try{r=await sql(who+"update public.docs set data=public.jsonb_deep_merge(data,"+jq(p)+") where path="+sq(path)+" returning data")}catch(e){fail(e)}if(!r.length)throw Object.assign(new Error('not found'),{code:'invalid_argument'});cache.set(path,r[0].data);notify(path)},
+  async delete(){const old=cache.get(path);cache.delete(path);notify(path);try{await sql(who+"select public.mm_doc_remove("+sq(path)+") as r")}catch(e){if(old!==undefined){cache.set(path,old);notify(path)}fail(e)}}});
+ return full().then(async()=>{try{SBMEM=await sql("select user_id::text as id,coalesce(nullif(name,''),split_part(contact,'@',1)) as name from public.members")}catch(e){}return{collection:c=>query(c),doc:p=>doc(p)}})}
+function sbUser(u){return{id:async()=>SBOWNER,isOwner:async()=>true,canEdit:async()=>true,me:async()=>({id:SBOWNER,name:(SBMEM.find(m=>m.id===SBOWNER)||{}).name||'Mama'}),
+ search:async()=>SBMEM.map(m=>({id:m.id,name:m.name})),profiles:async ids=>{const o={};ids.forEach(i=>{const m=SBMEM.find(x=>x.id===i);o[i]=m?{name:m.name}:null});return o}}}
+const dbReady=(C&&C.use&&C.native===undefined)?C.use('mcp').then(async M=>{if(!M)return C.use('db');try{const d=await mkSbDb(M);SBMODE=true;return d}catch(e){console.warn('Supabase qua kết nối không được',e);window.__sbErr=(e&&e.code)||'lỗi';return C.use('db')}}).catch(()=>C.use('db')):(C&&C.use?C.use('db'):Promise.resolve(null));
 if(C&&C.use){
  C.use('assets').then(a=>{AS=a}).catch(()=>{});
  C.use('sample').then(s=>{SM=s;if(!s)$('#camBtn').hidden=$('#galBtn').hidden=true;else{const cb=$('#codeBtn');if(cb)cb.hidden=true}}).catch(()=>{$('#camBtn').hidden=$('#galBtn').hidden=true});
- C.use('user').then(async u=>{if(!u)return;U=u;try{me=await u.id()}catch(e){}try{isOwn=!!(await u.isOwner());isEd=!!(await u.canEdit())}catch(e){}applyRole();loadPeople()}).catch(()=>{});
+ C.use('user').then(async u=>{if(!u)return;await dbReady.catch(()=>{});if(SBMODE)u=sbUser(u);U=u;try{me=await u.id()}catch(e){}try{isOwn=!!(await u.isOwner());isEd=!!(await u.canEdit())}catch(e){}applyRole();loadPeople()}).catch(()=>{});
  const lt=setTimeout(()=>{if(!loaded)$('#sync').textContent='Chưa kết nối được, dữ liệu có thể chưa mới'},10000);
- C.use('db').then(d=>{if(!d){clearTimeout(lt);goLocal();return}db=d;mode='db';$('#sync').textContent='Đang đồng bộ…';
-  let f1=0,f2=0;const done=()=>{if(f1&&f2&&!loaded){loaded=true;clearTimeout(lt);$('#sync').textContent='Đã đồng bộ';pend.splice(0).forEach(commit);render()}};
+ dbReady.then(d=>{if(!d){clearTimeout(lt);goLocal();return}db=d;mode='db';$('#sync').textContent='Đang đồng bộ…';
+  let f1=0,f2=0;const done=()=>{if(f1&&f2&&!loaded){loaded=true;clearTimeout(lt);$('#sync').textContent=SBMODE?'Đã đồng bộ (chung với app)':window.__sbErr?'Chưa nối được dữ liệu chung, đang dùng dữ liệu cũ':'Đã đồng bộ';pend.splice(0).forEach(commit);render()}};
   db.collection('days').orderBy('d','desc').limit(120).onSnapshot(s=>{const o={};s.docs.forEach(x=>{o[x.id]=x.data()});S.days=loaded?o:Object.assign({},S.days,o);if(!s.metadata.fromCache){f1=1;done()}render()},()=>{$('#sync').textContent='Mất kết nối dữ liệu'});
   db.collection('tx').onSnapshot(s=>{const o={};s.docs.forEach(x=>{o[x.id]=x.data()});S.tx=o;renderTx()},()=>{});
   db.collection('todo').onSnapshot(s=>{const o={};s.docs.forEach(x=>{o[x.id]=x.data()});S.todo=o;renderTodo();try{renderCal()}catch(e){}},()=>{});
