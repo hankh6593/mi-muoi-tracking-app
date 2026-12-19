@@ -426,7 +426,7 @@ nav a[hidden],#setBtn[hidden]{display:none!important}
  <div id="v-chi-tieu" class="view" hidden>
   <section style="max-width:760px">
    <div class="daybar" style="justify-content:space-between"><h2 style="margin:0">Chi tiêu</h2><div style="display:flex;gap:6px;align-items:center"><button type="button" class="btn ghost sm" id="txPrev" aria-label="Tháng trước">‹</button><strong id="txLabel" style="min-width:110px;text-align:center"></strong><button type="button" class="btn ghost sm" id="txNext" aria-label="Tháng sau">›</button></div></div>
-   <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button type="button" class="btn" id="txCam">📷 Chụp hóa đơn</button><button type="button" class="btn ghost" id="txGal">Chọn ảnh</button><button type="button" class="btn ghost" id="txAdd">+ Nhập tay</button><button type="button" class="btn ghost sm" id="txXls" style="margin-left:auto">Xuất Excel</button></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button type="button" class="btn" id="txCam" hidden>📷 Chụp hóa đơn</button><button type="button" class="btn ghost" id="txGal" hidden>Chọn ảnh</button><button type="button" class="btn ghost" id="txAdd">+ Nhập tay</button><button type="button" class="btn ghost sm" id="txXls" style="margin-left:auto">Xuất Excel</button></div>
    <div id="txSum"></div>
    <div id="txList"></div>
   </section>
@@ -1330,7 +1330,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ied]');if(
   if(pc)commit({k:'prof'});URL.revokeObjectURL(imp.url);imp=null;closeForm();render();toast('Đã lưu '+c+' mục từ ảnh'+(pc?' và cập nhật cài đặt':''))}});
 
 /* ---------- clicks ---------- */
-$('#quick').innerHTML='<button type="button" class="qb cam" id="camBtn" data-tip="Chụp bảng" title="Chụp bảng" aria-label="Chụp bảng">'+svg('cam')+'</button><button type="button" class="qb cam" id="galBtn" data-tip="Chọn ảnh có sẵn" title="Chọn ảnh có sẵn" aria-label="Chọn ảnh có sẵn">'+svg('gal')+'</button><button type="button" class="qb cam" id="codeBtn" data-tip="Nhập mã từ bản web" title="Nhập mã từ bản web" aria-label="Nhập mã từ bản web">'+svg('code')+'</button>';
+$('#quick').innerHTML='<button type="button" class="qb cam" id="camBtn" hidden data-tip="Chụp bảng" title="Chụp bảng" aria-label="Chụp bảng">'+svg('cam')+'</button><button type="button" class="qb cam" id="galBtn" hidden data-tip="Chọn ảnh có sẵn" title="Chọn ảnh có sẵn" aria-label="Chọn ảnh có sẵn">'+svg('gal')+'</button><button type="button" class="qb cam" id="codeBtn" data-tip="Nhập mã từ bản web" title="Nhập mã từ bản web" aria-label="Nhập mã từ bản web">'+svg('code')+'</button>';
 $('#camBtn').onclick=()=>pickPhoto(true);$('#galBtn').onclick=()=>pickPhoto(false);
 
 document.addEventListener('click',e=>{const im=e.target.closest('img[data-ph]');if(im){const lb=$('#lb');lb.querySelector('img').src='/_blob/'+im.dataset.ph;lb.hidden=false;return}if(e.target.closest('#lb'))$('#lb').hidden=true});
@@ -1503,7 +1503,7 @@ function sbUser(u){return{id:async()=>SBOWNER,isOwner:async()=>true,canEdit:asyn
 const dbReady=(C&&C.use&&C.native===undefined)?C.use('mcp').then(async M=>{if(!M)return C.use('db');try{const d=await mkSbDb(M);SBMODE=true;return d}catch(e){console.warn('Supabase qua kết nối không được',e);window.__sbErr=(e&&e.code)||'lỗi';return C.use('db')}}).catch(()=>C.use('db')):(C&&C.use?C.use('db'):Promise.resolve(null));
 if(C&&C.use){
  C.use('assets').then(a=>{AS=a}).catch(()=>{});
- C.use('sample').then(s=>{SM=s;if(!s){$('#camBtn').hidden=$('#galBtn').hidden=$('#txCam').hidden=$('#txGal').hidden=true}else{const cb=$('#codeBtn');if(cb)cb.hidden=true}}).catch(()=>{$('#camBtn').hidden=$('#galBtn').hidden=$('#txCam').hidden=$('#txGal').hidden=true});
+ C.use('sample').then(s=>{SM=s;if(!s){$('#camBtn').hidden=$('#galBtn').hidden=$('#txCam').hidden=$('#txGal').hidden=true}else{if(can('anh'))$('#camBtn').hidden=$('#galBtn').hidden=false;$('#txCam').hidden=$('#txGal').hidden=false;const cb=$('#codeBtn');if(cb)cb.hidden=true}}).catch(()=>{$('#camBtn').hidden=$('#galBtn').hidden=$('#txCam').hidden=$('#txGal').hidden=true});
  C.use('user').then(async u=>{if(!u)return;await dbReady.catch(()=>{});if(SBMODE)u=sbUser(u);U=u;try{me=await u.id()}catch(e){}try{isOwn=!!(await u.isOwner());isEd=!!(await u.canEdit())}catch(e){}applyRole();loadPeople()}).catch(()=>{});
  const lt=setTimeout(()=>{if(!loaded)$('#sync').textContent='Chưa kết nối được, dữ liệu có thể chưa mới'},10000);
  dbReady.then(d=>{if(!d){clearTimeout(lt);goLocal();return}db=d;mode='db';$('#sync').textContent='Đang đồng bộ…';
