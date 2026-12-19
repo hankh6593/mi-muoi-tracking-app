@@ -1,0 +1,10 @@
+{
+  "appId": "vn.mimuoi.app",
+  "appName": "Mì Muối",
+  "webDir": "www",
+  "android": { "allowMixedContent": false, "backgroundColor": "#7fd8b8" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 800, "backgroundColor": "#7fd8b8", "showSpinner": false },
+    "LocalNotifications": { "smallIcon": "ic_stat_notify", "iconColor": "#2f8f6c" }
+  }
+}

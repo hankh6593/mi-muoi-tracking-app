@@ -1,0 +1,35 @@
+name: Build web (+ APK nếu có khóa ký)
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: build, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env: { HAS_KEY: '${{ secrets.KEYSTORE_B64 != '''' }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: node build.mjs app/index.html
+      - name: Đưa bản web lên GitHub Pages (nhánh gh-pages)
+        uses: peaceiris/actions-gh-pages@v4
+        with: { github_token: '${{ secrets.GITHUB_TOKEN }}', publish_dir: www, force_orphan: true }
+      - if: env.HAS_KEY == 'true'
+        uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - if: env.HAS_KEY == 'true'
+        uses: android-actions/setup-android@v3
+      - if: env.HAS_KEY == 'true'
+        name: APK
+        env: { KS: '${{ secrets.KEYSTORE_B64 }}', KP: '${{ secrets.KEYSTORE_PROPS }}', MM_VERSION_CODE: '${{ github.run_number }}', MM_VERSION_NAME: '1.0.${{ github.run_number }}' }
+        run: |
+          npx cap sync android
+          echo "$KS" | base64 -d > android/mimuoi-release.jks; echo "$KP" > android/keystore.properties
+          cd android && ./gradlew --no-daemon assembleRelease
+          mkdir -p ../dist && cp app/build/outputs/apk/release/app-release.apk ../dist/MiMuoi.apk
+      - if: env.HAS_KEY == 'true'
+        uses: softprops/action-gh-release@v2
+        with: { tag_name: 'v1.0.${{ github.run_number }}', files: dist/MiMuoi.apk }
