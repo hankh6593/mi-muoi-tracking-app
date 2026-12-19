@@ -602,7 +602,7 @@ function rowH(e,showB,timeTxt){return '<div class="row" style="--c:'+T[e.k].c+'"
 function findEv(key){const [k,id]=key.split('|');return items().find(e=>e.id===id&&(k==='vax')===(e.k==='vax'))}
 
 /* ---------- render ---------- */
-function ageTxt(){const s=S.prof.dob;if(!s)return 'Đặt ngày sinh trong Cài đặt để xem tuổi';const b=new Date(fromDk(s)),n=new Date();let m=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth();if(n.getDate()<b.getDate())m--;const a=new Date(b);a.setMonth(b.getMonth()+m);const w=Math.floor((n-a)/6048e5);return m+' tháng'+(w?' '+w+' tuần':'')+' tuổi'}
+function ageTxt(){const s=S.prof.dob;if(!s)return 'Đặt ngày sinh trong Cài đặt để xem tuổi';const b=new Date(fromDk(s)),n=new Date();let m=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth();if(n.getDate()<b.getDate())m--;const a=new Date(b);a.setMonth(b.getMonth()+m);const w=Math.floor((n-a)/6048e5);return m+'M'+(w?w+'W':'')}
 function nightEnd(e,all){const w=(all||items()).filter(x=>x.k==='day'&&x.b===e.b&&x.t>e.t&&x.t-e.t<18*36e5).sort((a,b)=>a.t-b.t)[0];return w?w.t:null}
 function nightStart(e,all){const n=(all||items()).filter(x=>x.k==='dem'&&x.b===e.b&&x.t<e.t&&e.t-x.t<18*36e5).sort((a,b)=>b.t-a.t)[0];return n?n.t:null}
 function nightMin(list,day){return list.filter(x=>x.k==='day'&&x.day===day).reduce((t,x)=>{const n=nightStart(x,list);return t+(n?(x.t-n)/6e4:0)},0)}
