@@ -13,12 +13,15 @@ if [ ! -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
 fi
 yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
 CSDK=$(grep compileSdkVersion android/variables.gradle | grep -o '[0-9]\+')
-"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-$CSDK" >/dev/null
+# Từ API 37 gói SDK tên "platforms;android-37.0" (không còn "android-37")
+"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" >/dev/null
+"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-$CSDK" 2>&1 | grep -q "Failed to find" && \
+  "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-$CSDK.0" >/dev/null
 npm ci --no-audit --no-fund
 node build.mjs "$SRC"
 npx cap sync android
 [ -f keys/keystore.properties ] && cp keys/keystore.properties keys/mimuoi-release.jks android/
 export MM_VERSION_CODE="${MM_VERSION_CODE:-$(date +%y%m%d%H)}" MM_VERSION_NAME="${MM_VERSION_NAME:-1.0.$(date +%y%m%d%H%M)}"
-cd android && ./gradlew --no-daemon assembleRelease && cd ..
+cd android && chmod +x gradlew && ./gradlew --no-daemon -I mirror.gradle assembleRelease && cd ..
 mkdir -p dist && cp android/app/build/outputs/apk/release/app-release.apk "dist/MiMuoi-$MM_VERSION_NAME.apk"
 ls -la dist

@@ -1,0 +1,6 @@
+def m = 'https://maven-central.storage-download.googleapis.com/maven2/'
+def fix = { r -> if (r instanceof MavenArtifactRepository && r.url.toString().contains('repo.maven.apache.org')) r.url = m }
+allprojects {
+  buildscript.repositories.configureEach(fix)
+  repositories.configureEach(fix)
+}
