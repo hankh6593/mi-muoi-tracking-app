@@ -21,9 +21,9 @@ export async function scheduleReminders(LN, cache, me) {
   const mine = t => !t.who || t.who === me || String(t.who).startsWith('n:');
   todos.filter(t => !t.done && t.due && mine(t)).forEach(t => {
     const tt = at(t.due, t.dueT || '08:00');
-    add('td' + t.id, tt, (t.urg ? 'GẤP · ' : '') + 'Việc cần làm' + (t.dueT ? ' lúc ' + t.dueT : ' hôm nay'), t.title, '#viec');
-    if (t.dueT) add('tdb' + t.id, tt - 30 * 60e3, 'Còn 30 phút: ' + t.title, 'Hạn ' + t.dueT + ' hôm nay', '#viec');
-    if (t.urg) add('tdu' + t.id, at(t.due, '20:00') - 864e5, 'Ngày mai có việc gấp', t.title, '#viec');
+    add('td' + t.id, tt, (t.urg ? 'GẤP · ' : '') + 'Việc cần làm' + (t.dueT ? ' lúc ' + t.dueT : ' hôm nay'), t.title, '#lich');
+    if (t.dueT) add('tdb' + t.id, tt - 30 * 60e3, 'Còn 30 phút: ' + t.title, 'Hạn ' + t.dueT + ' hôm nay', '#lich');
+    if (t.urg) add('tdu' + t.id, at(t.due, '20:00') - 864e5, 'Ngày mai có việc gấp', t.title, '#lich');
   });
 
   // sự kiện lịch
@@ -80,5 +80,5 @@ export async function notifyAssigned(LN, cache, me) {
   }
   localStorage.setItem(SEEN, JSON.stringify(seen));
   if (!fresh.length) return;
-  await LN.schedule({ notifications: fresh.slice(0, 5).map(t => ({ id: hash('as' + t.id), title: (t.urg ? 'GẤP · ' : '') + 'Bạn được giao việc', body: t.title + (t.due ? ' · hạn ' + ddmm(t.due) + (t.dueT ? ' ' + t.dueT : '') : ''), schedule: { at: new Date(Date.now() + 1500) }, extra: { hash: '#viec' }, smallIcon: 'ic_stat_notify', channelId: 'giao' })) });
+  await LN.schedule({ notifications: fresh.slice(0, 5).map(t => ({ id: hash('as' + t.id), title: (t.urg ? 'GẤP · ' : '') + 'Bạn được giao việc', body: t.title + (t.due ? ' · hạn ' + ddmm(t.due) + (t.dueT ? ' ' + t.dueT : '') : ''), schedule: { at: new Date(Date.now() + 1500) }, extra: { hash: '#lich' }, smallIcon: 'ic_stat_notify', channelId: 'giao' })) });
 }
