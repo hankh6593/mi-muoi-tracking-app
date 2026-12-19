@@ -507,7 +507,7 @@ function alarmButton() {
   if (document.getElementById('mmAlarmBtn')) return;
   const aid = document.getElementById('aidBtn'); if (!aid) return;
   if (!document.getElementById('mmACss')) { const s = document.createElement('style'); s.id = 'mmACss'; s.textContent = acss; document.head.appendChild(s); }
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'bell'; b.id = 'mmAlarmBtn'; b.title = 'Báo động cho cả nhà'; b.setAttribute('aria-label', 'Báo động cho cả nhà'); b.textContent = '🚨 SOS';
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'bell'; b.id = 'mmAlarmBtn'; b.title = 'Báo động cho cả nhà'; b.setAttribute('aria-label', 'Báo động cho cả nhà'); b.textContent = 'SOS';
   b.onclick = alarmAsk; aid.before(b);
 }
 ready.then(() => {
@@ -515,3 +515,36 @@ ready.then(() => {
   load({ coll: 'alert', order: ['t', 'desc'], limit: 20, cb: checkAlarms, live: true });
   setInterval(checkAlarms, 60e3);
 });
+
+/* ---------------- giao diện riêng cho app (không đổi bản artifact) ---------------- */
+const ucss = `
+header{padding-top:calc(14px + max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px)))!important}
+.top{align-items:center!important}
+.top h1{white-space:nowrap;font-size:clamp(26px,7.4vw,52px)!important;line-height:1.1}
+#sync,#acct{display:none}
+header.mm-off #sync{display:inline-block;background:#d1495b;color:#fff;border-radius:99px;padding:2px 10px;opacity:1;margin-top:4px}
+#mmAlarmBtn{width:44px!important;padding:0!important;font-size:12px!important;letter-spacing:0!important}
+#mmAcct{margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}
+#mmAcct b{display:block;font-size:15px}
+`;
+function uiPatch() {
+  if (!document.getElementById('mmUiCss')) { const s = document.createElement('style'); s.id = 'mmUiCss'; s.textContent = ucss; document.head.appendChild(s); }
+  const b = document.getElementById('mmAlarmBtn'); if (b && b.textContent !== 'SOS') b.textContent = 'SOS';
+  const sy = document.getElementById('sync'), hd = document.querySelector('header');
+  if (sy && hd) {
+    const upd = () => hd.classList.toggle('mm-off', !/Đã đồng bộ|Đang đồng bộ|Đang kết nối/.test(sy.textContent));
+    new MutationObserver(upd).observe(sy, { childList: true, characterData: true, subtree: true }); upd();
+  }
+}
+function acctBox(sheet) {
+  if (sheet.querySelector('#mmAcct')) return;
+  const sy = (document.getElementById('sync') || {}).textContent || '';
+  const ac = ((document.getElementById('acct') || {}).textContent || '').replace(/^\s*·\s*/, '');
+  const d = document.createElement('div'); d.id = 'mmAcct';
+  d.innerHTML = '<div><b>' + escH(ac || nameOf(member)) + '</b>' + escH((session.user.email || '') + ' · ' + sy) + '</div><button type="button" class="btn ghost" id="mmOut2">Đăng xuất</button>';
+  d.querySelector('#mmOut2').onclick = () => { if (confirm('Đăng xuất khỏi sổ trên máy này?')) { localStorage.removeItem(CK); sb.auth.signOut(); } };
+  const h2 = sheet.querySelector('h2'); if (h2) h2.after(d); else sheet.prepend(d);
+}
+new MutationObserver(() => { const s = document.getElementById('sheet'); if (s && s.dataset.k === 'set' && member) acctBox(s); })
+  .observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-k'] });
+ready.then(() => setTimeout(uiPatch, 0));
