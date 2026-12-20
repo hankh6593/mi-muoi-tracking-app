@@ -503,6 +503,7 @@ const FIELDS=['u','mon','amt','unit','plan','mood','spd','cao','dau','hen','sq',
 const S={days:{},vax:{},kho:{},prof:{names:{mi:'Mì',muoi:'Muối'},dob:'',sched:{mi:'',muoi:''},notes:'',weighDays:7}};
 let VB=false,WB=false,CB=false,KB=false,mode='wait',db=null,loaded=false,me=null,U=null,limited=false;const NANNY=['hom-nay','lich','suc-khoe','kho','tro-choi'];let ROLES={},ROLEP={},isOwn=false,isEd=false,PEOPLE=[];const pend=[],names={};
 let sel='all';
+function isApp(){return !!(window.claude&&window.claude.native!==undefined)}
 function lsSave(){try{localStorage.setItem('mm-data',JSON.stringify(S))}catch(e){}}
 function lsLoad(){try{const o=JSON.parse(localStorage.getItem('mm-data')||'null');if(o){S.days=o.days||{};S.vax=o.vax||{};S.ms=o.ms||{};S.kho=o.kho||{};S.cal=o.cal||{};S.tx=o.tx||{};S.todo=o.todo||{};Object.assign(S.prof,o.prof||{})}}catch(e){}}
 const chains={};
@@ -929,7 +930,7 @@ function openForm(k,ev,cb,bDefault,pre){
  if(k==='can')h+='<div class="f3" style="grid-template-columns:repeat(3,minmax(0,1fr))">'+fld('Cân nặng (kg)',inp('kg',e.kg,'number','step="0.01" min="1" max="40" inputmode="decimal"'))+fld('Chiều cao (cm)',inp('cao',e.cao,'number','step="0.1" min="30" max="150" inputmode="decimal"'))+fld('Vòng đầu (cm)',inp('dau',e.dau,'number','step="0.1" min="25" max="60" inputmode="decimal"'))+'</div>';
  if(k==='vax')h+=fld('Tên vaccine',inp('name',e.name,'text','list="vxl" required'))+'<datalist id="vxl">'+VAX.map(v=>'<option>'+esc(v)).join('')+'</datalist><div class="f2">'+fld('Mũi số',inp('dose',e.dose,'text','inputmode="numeric"'))+fld('Nơi tiêm',inp('place',e.place))+'</div>'+fld('Phản ứng sau tiêm',inp('react',e.react,'text','placeholder="Không có / sốt nhẹ / sưng chỗ tiêm"'))+fld('Ngày hẹn mũi tiếp',inp('next',e.next,'date'));
  formPh=(e.photos||[]).slice();
- if(k==='i'||k==='benh'||k==='sot'||k==='an')h+='<div class="f"><span>Ảnh (nếu cần)</span><div class="phs" id="phs"></div>'+(AS?'<input type="file" name="ph" accept="image/*" multiple>':'<small style="color:var(--mute)">Chỉ người có quyền Contributor trở lên mới đính kèm ảnh được.</small>')+'</div>';
+ if((k==='i'||k==='benh'||k==='sot'||k==='an')&&(!isApp()||formPh.length))h+='<div class="f"><span>Ảnh (nếu cần)</span><div class="phs" id="phs"></div>'+(AS&&!isApp()?'<input type="file" name="ph" accept="image/*" multiple>':isApp()?'':'<small style="color:var(--mute)">Chỉ người có quyền Contributor trở lên mới đính kèm ảnh được.</small>')+'</div>';
  h+=fld('Ghi chú',inp('note',e.note));
  h+='<div class="sbtns">'+(ev&&!cb&&ev.day?'<button type="button" class="btn ghost" data-fdel="'+esc(k+'|'+ev.id)+'" style="color:var(--sot);margin-right:auto">Xóa</button>':'')+'<button type="button" class="btn ghost" data-close>'+(cb?'Quay lại':'Hủy')+'</button><button class="btn" style="background:'+c+';color:#fff">'+(cb?'Xong':'Lưu')+'</button></div>';
  const f=$('#sheet');f.innerHTML=h;f.dataset.k=k;$('#veil').classList.add('open');f.scrollTop=0;drawPh();
@@ -1162,7 +1163,7 @@ function txForm(id,pre){const rcC=id?null:rcCode;rcCode=null;const x=id?Object.a
  if(!rows.length&&!id&&x.amt)rows=[{g:'Khác',name:x.shop||'Hóa đơn',p:x.amt,d:td,shop:x.shop}];if(!rows.length)rows=id?[{g:KCAT[0],d:td}]:[{g:KCAT[0],d:td},{g:KCAT[0],d:td}];rows=rows.slice(0,40);
  f.innerHTML='<h2>'+(id?'Sửa giao dịch':'Thêm giao dịch')+'</h2>'+(x.disc?'<div class="hsn" style="margin-bottom:8px">'+(x.disc>0?'Đơn được giảm '+vnd(x.disc):'Đơn cộng thêm '+vnd(-x.disc)+' (phí ship…)')+', app đã chia theo tỉ lệ giá từng món. Tổng thực trả '+vnd(x.amt)+'.</div>':'')+'<div class="f"><span>Mỗi dòng là 1 record: nhóm → sản phẩm → số lượng → tiền → ngày</span><div id="tkRows">'+rows.map(tkRow).join('')+'</div><button type="button" class="addf tap" id="tkAdd">+ thêm record</button></div>'+
   ''+fld('Ghi chú',inp('note',x.note))+
-  '<div class="f"><span>Ảnh hóa đơn</span><div class="phs" id="phs"></div>'+(AS?'<input type="file" name="ph" accept="image/*" multiple>':'')+'</div>'+
+  (!isApp()||(x.photos||[]).length?'<div class="f"><span>Ảnh hóa đơn</span><div class="phs" id="phs"></div>'+(AS&&!isApp()?'<input type="file" name="ph" accept="image/*" multiple>':'')+'</div>':'')+
   '<div class="sbtns">'+(id?'<button type="button" class="btn ghost" data-txdel="'+esc(id)+'" style="color:var(--sot);margin-right:auto">Xóa</button>':'')+(rcC?'<button type="button" class="btn ghost" data-copycode="'+esc(rcC)+'" title="Sao chép mã để dán vào app Android">Mã cho app</button>':'')+'<button type="button" class="btn ghost" data-close>Hủy</button><button class="btn">Lưu</button></div>';
  $('#veil').classList.add('open');f.scrollTop=0;drawPh()}
 async function txSave(f){const fd=new FormData(f),g=n=>String(fd.get(n)??'').trim(),id0=f.dataset.id,today=dk(Date.now());
