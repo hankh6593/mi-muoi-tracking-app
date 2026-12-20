@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/widget_bg"
+    android:clipToOutline="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="#7fd8b8"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp">
+        <TextView
+            android:id="@+id/w_head"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Hôm nay"
+            android:textColor="#173d31"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:maxLines="1" />
+        <TextView
+            android:id="@+id/w_upd"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#173d31"
+            android:textSize="11sp"
+            android:maxLines="1" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:paddingLeft="10dp"
+        android:paddingRight="10dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="8dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingRight="6dp">
+            <TextView
+                android:id="@+id/w_name_mi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Mì"
+                android:textColor="#1f2a24"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/w_mi"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:textColor="#2b3a33"
+                android:textSize="12sp"
+                android:lineSpacingExtra="1dp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="2dp"
+            android:layout_height="match_parent"
+            android:background="#d1495b" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingLeft="8dp">
+            <TextView
+                android:id="@+id/w_name_muoi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Muối"
+                android:textColor="#1f2a24"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/w_muoi"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:textColor="#2b3a33"
+                android:textSize="12sp"
+                android:lineSpacingExtra="1dp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

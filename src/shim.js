@@ -1,7 +1,7 @@
 // Sổ tay Mì Muối: lớp thay thế window.claude (artifact runtime) bằng Supabase.
 // Cùng một file chạy cho bản web và bản Android (Capacitor).
 import { createClient } from '@supabase/supabase-js';
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, registerPlugin } from '@capacitor/core';
 import { App } from '@capacitor/app';
 import { Browser } from '@capacitor/browser';
 import { Filesystem, Directory } from '@capacitor/filesystem';
@@ -9,6 +9,7 @@ import { Share } from '@capacitor/share';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { TextToSpeech } from '@capacitor-community/text-to-speech';
 import { scheduleReminders, notifyAssigned } from './reminders.js';
+import { widgetData } from './widget.js';
 
 const CFG = Object.assign({
   url: 'https://vtfzkzvbmbnzfuwibeuh.supabase.co',
@@ -180,7 +181,7 @@ function notify(path) {
   const c = collOf(path);
   subs.forEach(s => { if ((s.coll && s.coll === c) || s.path === path) dirty.add(s); });
   clearTimeout(notifyT); notifyT = setTimeout(() => { const L = [...dirty]; dirty.clear(); L.forEach(s => s.live && emit(s, false)); }, 30);
-  persist(); remindSoon();
+  persist(); remindSoon(); widgetSoon();
 }
 async function fetchSub(sub) {
   let q;
@@ -548,3 +549,9 @@ function acctBox(sheet) {
 new MutationObserver(() => { const s = document.getElementById('sheet'); if (s && s.dataset.k === 'set' && member) acctBox(s); })
   .observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-k'] });
 ready.then(() => setTimeout(uiPatch, 0));
+
+/* ---------------- widget màn hình chính (Android) ---------------- */
+const MMWidget = NATIVE ? registerPlugin('MMWidget') : null;
+let widT = 0;
+function widgetSoon() { if (!MMWidget) return; clearTimeout(widT); widT = setTimeout(() => { try { MMWidget.update(widgetData(cache)).catch(() => {}); } catch (e) { console.warn('widget', e); } }, 1500); }
+if (MMWidget) { setInterval(widgetSoon, 60000); document.addEventListener('visibilitychange', widgetSoon); ready.then(widgetSoon); }

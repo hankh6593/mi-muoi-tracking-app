@@ -4,4 +4,6 @@
     <string name="title_activity_main">Mì Muối</string>
     <string name="package_name">vn.mimuoi.app</string>
     <string name="custom_url_scheme">vn.mimuoi.app</string>
+    <string name="widget_desc">Bảng hôm nay của Mì và Muối</string>
+    <string name="widget_label">Bảng hôm nay</string>
 </resources>
