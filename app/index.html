@@ -295,6 +295,7 @@ nav a[hidden],#setBtn[hidden]{display:none!important}
 .vtd{padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}.vtd .d{font-size:13px;color:var(--mute)}.vtd.lt{opacity:.6}
 #vbanner[hidden],#wbanner[hidden],#cbanner[hidden],#kbanner[hidden],#sbanner[hidden]{display:none}.cal .cd{cursor:pointer}.cal .cd.sel{box-shadow:0 0 0 3px #3d8c6e inset}
 .seg[style*="--c:var(--ink)"] input:checked+span{color:var(--bg)}
+header .sync{display:none}header.syncbad #sync{display:inline-block;background:#d1495b;color:#fff;border-radius:99px;padding:2px 10px;margin-top:4px;opacity:1;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1209,7 +1210,7 @@ applyThm(curThm());
 function thmBtns(){const c=curThm();return '<div class="f"><span>Giao diện</span><div class="seg" style="--c:var(--ink)">'+[['','Theo máy'],['light','☀ Sáng'],['dark','🌙 Tối']].map(([v,l])=>'<label><input type="radio" name="_thm" data-thm="'+v+'"'+(c===v?' checked':'')+'><span>'+l+'</span></label>').join('')+'</div></div>'}
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.thm!==undefined){const v=t.dataset.thm;try{if(v)localStorage.setItem('mm-theme',v);else localStorage.removeItem('mm-theme')}catch(x){}applyThm(v);toast(v==='dark'?'Đã chuyển giao diện tối':v==='light'?'Đã chuyển giao diện sáng':'Giao diện theo cài đặt của máy')}});
 function openSettings(){const f=$('#sheet');editing=null;f.dataset.k='set';const p=S.prof;
- f.innerHTML='<h2>Cài đặt</h2>'+thmBtns()+'<div class="f2">'+fld('Tên bé 1',inp('n_mi',bn('mi')))+fld('Tên bé 2',inp('n_muoi',bn('muoi')))+'</div>'+'<div class="f2">'+fld('Ngày sinh',inp('dob',p.dob,'date'))+fld('Ngày dự sinh (cho lịch Wonder Weeks)',inp('edd',p.edd,'date'))+'</div>'+
+ f.innerHTML='<h2>Cài đặt</h2>'+(C&&C.native!==undefined?'':'<div class="note" style="margin:0 0 12px"><b>'+esc(($('#acct').textContent||'').replace(/^\s*·\s*/,'')||'Tài khoản')+'</b><div style="font-size:14px;color:var(--mute)">'+esc($('#sync').textContent||'')+'</div></div>')+thmBtns()+'<div class="f2">'+fld('Tên bé 1',inp('n_mi',bn('mi')))+fld('Tên bé 2',inp('n_muoi',bn('muoi')))+'</div>'+'<div class="f2">'+fld('Ngày sinh',inp('dob',p.dob,'date'))+fld('Ngày dự sinh (cho lịch Wonder Weeks)',inp('edd',p.edd,'date'))+'</div>'+
  fld('Nhắc cân mỗi bao nhiêu ngày (0 = tắt)',inp('wd',p.weighDays??7,'number','min="0" max="90" inputmode="numeric"'))+'<div class="f2">'+BIDS.map(b=>'<div class="f"><span>Giới tính '+esc(bn(b))+' (cho biểu đồ WHO)</span>'+seg('sx_'+b,[['nam','Bé trai'],['nu','Bé gái']],sexOf(b),0,'var(--ink)')+'</div>').join('')+'</div>'+
  '<div class="f2">'+fld('Lịch cố định của '+esc(bn('mi')),'<textarea name="s_mi" rows="6" placeholder="06:30 SG&#10;08:30 AD&#10;15:00 BP">'+esc((p.sched||{}).mi||'')+'</textarea>')+fld('Lịch cố định của '+esc(bn('muoi')),'<textarea name="s_muoi" rows="6">'+esc((p.sched||{}).muoi||'')+'</textarea>')+'</div><p style="margin:-4px 0 10px;color:var(--mute);font-size:13px">Mỗi dòng: giờ + tên bữa, ví dụ 07:30 SG.</p>'+
  fld('Việc cần làm hằng ngày: thuốc, bữa phụ… (mỗi dòng một việc, ghi giờ ở đầu để được nhắc khi quá giờ)','<textarea name="supps" rows="6" placeholder="07:45 Sắt Ferrosis (1ml) trước ăn&#10;15:00 Bữa phụ trái cây&#10;Kẽm Biolizin (5ml) sau ăn">'+esc(p.supps||'')+'</textarea><small style="display:block;margin-top:6px;color:var(--mute);line-height:1.5">• Có giờ: ghi giờ ở đầu dòng, vd <b>07:45 Sắt Ferrosis (1ml)</b>. Quá giờ chưa tick sẽ báo “quá giờ”.<br>• Không giờ: chỉ ghi tên, vd <b>Bữa phụ trái cây</b>. Chỉ hiện để tick.</small>')+fld('Tên sữa (hiện thay cho SG trên bảng)',inp('milk',p.milk||'Grow plus'))+fld('Ghi chú (hiện ở banner đầu trang)','<textarea name="notes" rows="3">'+esc(p.notes||'')+'</textarea>')+
@@ -1472,6 +1473,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;if(t
 /* ---------- connect ---------- */
 lsLoad();render();
 const C=window.claude;
+(()=>{const sy=document.getElementById('sync'),hd=document.querySelector('header');if(!sy||!hd)return;const u=()=>hd.classList.toggle('syncbad',!/Đã đồng bộ|Đang đồng bộ|Đang kết nối|Lưu trên máy này/.test(sy.textContent));new MutationObserver(u).observe(sy,{childList:true,characterData:true,subtree:true});u()})();
 function goLocal(){if(mode!=='wait')return;mode='local';$('#sync').textContent='Lưu trên máy này';lsSave();render()}
 /* ---------- bản Claude: đọc/ghi database chung (Supabase) qua kết nối Supabase của chủ sổ ---------- */
 const SBP='vtfzkzvbmbnzfuwibeuh',SBOWNER='425863e2-5bfb-4fc9-b622-ecefdfe9b7a6';let SBMODE=false,SBMEM=[];
