@@ -18,4 +18,14 @@ public class WidgetPlugin extends Plugin {
         TodayWidget.refreshAll(c);
         call.resolve();
     }
+
+    /** true khi app được build kèm google-services.json (có Firebase để nhận thông báo đẩy). */
+    @PluginMethod
+    public void hasFirebase(PluginCall call) {
+        Context c = getContext();
+        int id = c.getResources().getIdentifier("google_app_id", "string", c.getPackageName());
+        JSObject r = new JSObject();
+        r.put("ok", id != 0);
+        call.resolve(r);
+    }
 }

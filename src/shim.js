@@ -7,6 +7,7 @@ import { Browser } from '@capacitor/browser';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 import { LocalNotifications } from '@capacitor/local-notifications';
+import { PushNotifications } from '@capacitor/push-notifications';
 import { TextToSpeech } from '@capacitor-community/text-to-speech';
 import { scheduleReminders, notifyAssigned } from './reminders.js';
 import { widgetData } from './widget.js';
@@ -555,3 +556,19 @@ const MMWidget = NATIVE ? registerPlugin('MMWidget') : null;
 let widT = 0;
 function widgetSoon() { if (!MMWidget) return; clearTimeout(widT); widT = setTimeout(() => { try { MMWidget.update(widgetData(cache)).catch(() => {}); } catch (e) { console.warn('widget', e); } }, 1500); }
 if (MMWidget) { setInterval(widgetSoon, 60000); document.addEventListener('visibilitychange', widgetSoon); ready.then(widgetSoon); }
+
+/* ---------------- thông báo đẩy Firebase (khi app tắt) ---------------- */
+let pushDone = false;
+async function setupPush() {
+  if (!NATIVE || pushDone || !session) return; pushDone = true;
+  try {
+    const f = await MMWidget.hasFirebase(); if (!f || !f.ok) return;   // chưa build kèm google-services.json
+    PushNotifications.addListener('registration', async t => { try { await sb.rpc('save_push_token', { p_token: t.value, p_platform: 'android' }); } catch (e) { console.warn('push token', e); } });
+    PushNotifications.addListener('registrationError', e => console.warn('push reg', e));
+    PushNotifications.addListener('pushNotificationActionPerformed', a => { const h = a.notification && a.notification.data && a.notification.data.hash; if (h) location.hash = h; });
+    let st = await PushNotifications.checkPermissions();
+    if (st.receive === 'prompt' || st.receive === 'prompt-with-rationale') st = await PushNotifications.requestPermissions();
+    if (st.receive === 'granted') await PushNotifications.register();
+  } catch (e) { console.warn('push', e); pushDone = false; }
+}
+if (NATIVE) ready.then(() => setTimeout(setupPush, 2500));
