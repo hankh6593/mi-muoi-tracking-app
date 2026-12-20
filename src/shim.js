@@ -521,6 +521,7 @@ ready.then(() => {
 /* ---------------- giao diện riêng cho app (không đổi bản artifact) ---------------- */
 const ucss = `
 header{padding-top:calc(14px + max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px)))!important}
+body::before{content:'';position:fixed;top:0;left:0;right:0;height:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));background:var(--head,#7fd8b8);z-index:99990;pointer-events:none}
 .top{align-items:center!important}
 .top h1{white-space:nowrap;font-size:clamp(26px,7.4vw,52px)!important;line-height:1.1}
 #sync,#acct{display:none}
