@@ -12,7 +12,7 @@
 --an:#ff7a59;--ngu:#1b9aaa;--i:#a0703c;--sot:#e63946;--benh:#d1495b;--vax:#0e9c93;--thuoc:#2a9d8f;--can:#e07a00;--mi:#f08c00;--muoi:#2f80ed}
 :root[data-theme=light],:root[data-theme=light] body{color-scheme:light!important}:root[data-theme=dark],:root[data-theme=dark] body{color-scheme:dark!important}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}body:not([data-v="hom-nay"]) .view,body:not([data-v="hom-nay"]) #sheet{zoom:.8}
 h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -1388,7 +1388,7 @@ $('#nbanner').onclick=()=>{if(myRole()!=='ql'){toast('Chỉ Quản lý mới s�
 const views=['hom-nay','tong-ket','lich','suc-khoe','phat-trien','kho','chi-tieu','tro-choi'],OLDV={vaccine:'suc-khoe','so-cuu':'suc-khoe',moc:'phat-trien',viec:'lich'};
 function bellUpd(){let SB=false;try{const ha=healthAlerts();SB=ha.length>0;$('#stext').textContent=ha.join(' · ')}catch(e){}[['w',WB],['c',CB],['v',VB],['s',SB],['k',KB]].forEach(([x,f])=>$('#'+x+'banner').hidden=!f);const n=[WB,CB,VB,SB,KB].filter(Boolean).length;$('#bellBtn').hidden=!n||!can('chuong');$('#bellN').textContent=n||'';if(!n)$('#npanel').hidden=true}
 document.addEventListener('click',e=>{const p=$('#npanel');if(e.target.closest('#bellBtn')){p.hidden=!p.hidden;return}if(!p.hidden&&(e.target.closest('#npanel .nbanner')||!e.target.closest('#npanel')))p.hidden=true});
-function route(){if(OLDV[location.hash.slice(1)])history.replaceState(null,'','#'+OLDV[location.hash.slice(1)]);const ok=views.filter(x=>can('t:'+x));if(!ok.length)ok.push('hom-nay');document.querySelectorAll('nav a').forEach(a=>a.hidden=!ok.includes(a.dataset.v));applyPerm();const v=ok.includes(location.hash.slice(1))?location.hash.slice(1):ok[0];if(location.hash&&location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);views.forEach(x=>{$('#v-'+x).hidden=x!==v});document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));$('#vbanner').hidden=!(VB&&v==='hom-nay');$('#wbanner').hidden=!(WB&&v==='hom-nay');$('#cbanner').hidden=!(CB&&v==='hom-nay');$('#kbanner').hidden=!(KB&&v==='hom-nay');bellUpd()}
+function route(){if(OLDV[location.hash.slice(1)])history.replaceState(null,'','#'+OLDV[location.hash.slice(1)]);const ok=views.filter(x=>can('t:'+x));if(!ok.length)ok.push('hom-nay');document.querySelectorAll('nav a').forEach(a=>a.hidden=!ok.includes(a.dataset.v));applyPerm();const v=ok.includes(location.hash.slice(1))?location.hash.slice(1):ok[0];if(location.hash&&location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);views.forEach(x=>{$('#v-'+x).hidden=x!==v});document.body.dataset.v=v;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));$('#vbanner').hidden=!(VB&&v==='hom-nay');$('#wbanner').hidden=!(WB&&v==='hom-nay');$('#cbanner').hidden=!(CB&&v==='hom-nay');$('#kbanner').hidden=!(KB&&v==='hom-nay');bellUpd()}
 addEventListener('hashchange',route);route();
 
 
