@@ -85,6 +85,7 @@ Deno.serve(async (req) => {
   try { b = await req.json(); } catch { return json({ code: "bad_request" }, 400); }
   try {
     if (b.type === "tick") return json({ widget: await pushWidget() });
+    if (b.type === "selftest") { await accessToken(); return json({ ok: true, project: SA!.project_id }); }
     const p = String(b.path || ""), n = b.new || null, o = b.old || null;
     const out: Record<string, number> = {};
     if (p.startsWith("alert/") && n && !o && !n.end) {
