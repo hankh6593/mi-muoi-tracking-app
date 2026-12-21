@@ -556,6 +556,7 @@ ready.then(() => setTimeout(uiPatch, 0));
 const MMWidget = NATIVE ? registerPlugin('MMWidget') : null;
 let widT = 0;
 function widgetSoon() { if (!MMWidget) return; clearTimeout(widT); widT = setTimeout(() => { try { MMWidget.update(widgetData(cache)).catch(() => {}); } catch (e) { console.warn('widget', e); } }, 1500); }
+window.mmKidLock = on => { if (MMWidget) MMWidget.kidLock({ on: !!on }).catch(() => {}); };
 if (MMWidget) { setInterval(widgetSoon, 60000); document.addEventListener('visibilitychange', widgetSoon); ready.then(widgetSoon); }
 
 /* ---------------- thông báo đẩy Firebase (khi app tắt) ---------------- */

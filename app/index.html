@@ -1562,9 +1562,9 @@ $('#ideas').innerHTML=IDEAS.map(([a,b])=>'<li><b>'+a+'</b>'+b+'</li>').join('');
 
 const stage=$('#stage'),play=$('#play');let stop=()=>{};
 document.addEventListener('click',e=>{const g=e.target.closest('[data-g]');if(g)openGame(g.dataset.g)});
-function openGame(id){A();const g=GAMES.find(x=>x.id===id);play.style.background=g.bg;play.classList.add('open');try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+function openGame(id){A();const g=GAMES.find(x=>x.id===id);play.style.background=g.bg;play.classList.add('open');try{window.mmKidLock&&window.mmKidLock(true)}catch(e){}try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
  stage.innerHTML='';stop=({bub,ani,peek,paint,pads,veh,fruit,body,colors,count})[id]()||(()=>{})}
-function closeGame(){stop();stop=()=>{};stage.innerHTML='';play.classList.remove('open');try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}}
+function closeGame(){stop();stop=()=>{};stage.innerHTML='';play.classList.remove('open');try{window.mmKidLock&&window.mmKidLock(false)}catch(e){}try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}}
 // hold to exit
 let ht;const ex=$('#exit');
 const hs=e=>{e.preventDefault();ex.classList.add('hold');ht=setTimeout(()=>{ex.classList.remove('hold');closeGame()},1500)};
