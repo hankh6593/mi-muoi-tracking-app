@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="w_bg">#FFFFFF</color>
+    <color name="w_label_bg">#F1FAF6</color>
+    <color name="w_line">#D5E3DC</color>
+    <color name="w_text">#1F2A24</color>
+    <color name="w_mute">#6B7A73</color>
+    <color name="w_ok">#1A7F54</color>
+    <color name="w_late">#C8324A</color>
+    <color name="w_head_bg">#7FD8B8</color>
+    <color name="w_head_ink">#173D31</color>
+</resources>

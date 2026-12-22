@@ -309,7 +309,7 @@ async function signed(id) {
 function fixImg(img) {
   const s = img.getAttribute('src') || ''; if (!s.startsWith('/_blob/')) return;
   const id = decodeURIComponent(s.slice(7)); img.removeAttribute('src'); img.dataset.blob = id;
-  ready.then(() => signed(id)).then(u => { if (img.dataset.blob === id) img.src = u; }).catch(() => { img.alt = 'Không tải được ảnh'; });
+  ready.then(() => signed(id)).then(u => { if (img.dataset.blob === id) img.src = u; }).catch(() => { img.alt = 'Ảnh này chỉ xem được trên bản Claude'; });
 }
 new MutationObserver(ms => ms.forEach(m => {
   if (m.type === 'attributes') { if (m.target.tagName === 'IMG') fixImg(m.target); return; }
@@ -419,104 +419,8 @@ window.claude = {
   }
 };
 
-/* ---------------- nút BÁO ĐỘNG (gửi tới mọi tài khoản) ---------------- */
-const WHY = ['Sặc / hóc', 'Khó thở', 'Sốt cao', 'Co giật', 'Bị ngã', 'Bỏng', 'Khác'];
-const acss = `
-#mmAlarmBtn{color:#fff;background:#b3001b;border-color:#b3001b;font-weight:800;font-size:13px;padding:0 10px;width:auto;letter-spacing:.3px}
-#mmAlarm{position:fixed;inset:0;z-index:99998;background:#b3001b;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font:17px/1.4 system-ui,sans-serif;animation:mmPulse 1s infinite}
-@keyframes mmPulse{50%{background:#7a0012}}
-#mmAlarm h1{font-size:34px;margin:0 0 8px}#mmAlarm .who{font-size:22px;margin:0 0 6px}#mmAlarm .meta{opacity:.85;margin:0 0 20px}
-#mmAlarm button,#mmAlarm a{display:block;width:100%;max-width:340px;box-sizing:border-box;font:inherit;font-weight:700;border-radius:14px;padding:14px;margin:6px auto;border:0;text-decoration:none;text-align:center}
-#mmAlarm .w{background:#fff;color:#b3001b}#mmAlarm .g{background:transparent;color:#fff;border:2px solid #fff}
-#mmAlarm .acks{margin-top:14px;font-size:15px;opacity:.95}
-#mmAsk{position:fixed;inset:0;z-index:99997;background:#0008;display:flex;align-items:flex-end;justify-content:center;font:16px/1.4 system-ui,sans-serif}
-#mmAsk .bx{background:light-dark(#fff,#16241f);color:light-dark(#222,#eee);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px}
-#mmAsk h2{margin:0 0 10px;color:#b3001b}#mmAsk .row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-#mmAsk .row button{font:inherit;border:1px solid #b3001b55;background:transparent;color:inherit;border-radius:999px;padding:8px 14px}
-#mmAsk .row button.on{background:#b3001b;color:#fff;border-color:#b3001b}
-#mmAsk .go{width:100%;font:inherit;font-weight:800;font-size:19px;background:#b3001b;color:#fff;border:0;border-radius:14px;padding:16px;margin:4px 0 8px}
-#mmAsk .no{width:100%;font:inherit;background:transparent;border:0;color:inherit;opacity:.7;padding:8px}
-`;
-let shownAlarm = null, siren = null;
-function sirenOn() {
-  try {
-    const ac = new (window.AudioContext || window.webkitAudioContext)(); ac.resume();
-    const o = ac.createOscillator(), g = ac.createGain(); o.type = 'square'; g.gain.value = .25; o.connect(g).connect(ac.destination); o.start();
-    let up = true; const iv = setInterval(() => { o.frequency.linearRampToValueAtTime(up ? 1250 : 650, ac.currentTime + .45); up = !up; }, 450);
-    siren = { stop() { clearInterval(iv); try { o.stop(); ac.close(); } catch (e) {} } };
-  } catch (e) {}
-  try { navigator.vibrate && navigator.vibrate([600, 300, 600, 300, 600, 300, 600]); } catch (e) {}
-}
-function sirenOff() { if (siren) siren.stop(); siren = null; try { navigator.vibrate && navigator.vibrate(0); } catch (e) {} }
-const pnm = id => { const m = members.find(x => x.user_id === id); return m ? nameOf(m) : 'Một người'; };
-const bName = b => { const n = (cache.get('meta/profile') || {}).names || {}; return b === 'mi' ? (n.mi || 'Mì') : b === 'muoi' ? (n.muoi || 'Muối') : 'Cả hai bé'; };
-function alarmScreen(id, a, mine) {
-  let el = document.getElementById('mmAlarm');
-  if (!el) { el = document.createElement('div'); el.id = 'mmAlarm'; document.body.appendChild(el); }
-  const ack = Object.keys(a.ack || {}).filter(u => u !== a.by).map(pnm);
-  const tel = ((cache.get('meta/profile') || {}).contacts || '').match?.(/(\+?\d[\d .]{7,}\d)/);
-  el.innerHTML = '<h1>🚨 BÁO ĐỘNG</h1><div class="who">' + escH(bName(a.b)) + (a.why ? ' · ' + escH(a.why) : '') + '</div>' +
-    '<div class="meta">' + (mine ? 'Bạn vừa gửi' : escH(a.byName || pnm(a.by)) + ' gửi') + ' lúc ' + new Date(a.t).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + '</div>' +
-    (mine ? '' : '<button class="w" id="mmAck">Tôi đã nhận, đang tới</button>') +
-    '<button class="w" id="mmAid">Mở hướng dẫn Sơ cứu</button>' +
-    '<a class="g" href="tel:115">Gọi cấp cứu 115</a>' + (tel ? '<a class="g" href="tel:' + tel[1].replace(/[ .]/g, '') + '">Gọi ' + escH(tel[1]) + '</a>' : '') +
-    (mine ? '<button class="g" id="mmEnd">Đã ổn, tắt báo động</button>' : '<button class="g" id="mmHide">Ẩn màn hình này</button>') +
-    '<div class="acks">' + (ack.length ? '✓ Đã nhận: ' + escH(ack.join(', ')) : 'Chưa ai xác nhận') + '</div>';
-  const close = () => { sirenOff(); el.remove(); };
-  const q = s => el.querySelector(s);
-  if (q('#mmAck')) q('#mmAck').onclick = async () => { sirenOff(); q('#mmAck').disabled = true; await docRef('alert/' + id).update({ ack: { [session.user.id]: Date.now() } }).catch(() => {}); };
-  q('#mmAid').onclick = () => { close(); document.getElementById('aidBtn')?.click(); };
-  if (q('#mmEnd')) q('#mmEnd').onclick = async () => { close(); await docRef('alert/' + id).update({ end: Date.now() }).catch(() => {}); };
-  if (q('#mmHide')) q('#mmHide').onclick = () => { localStorage.setItem('mm-alarm-hid-' + id, '1'); close(); };
-}
-function checkAlarms() {
-  if (!member) return;
-  const me = session.user.id, now = Date.now();
-  const L = [...cache.entries()].filter(([p, a]) => p.startsWith('alert/') && a && !a.end && now - a.t < 30 * 60e3).sort((x, y) => y[1].t - x[1].t);
-  const top = L[0];
-  if (!top) { if (shownAlarm) { sirenOff(); document.getElementById('mmAlarm')?.remove(); shownAlarm = null; } return; }
-  const [p, a] = top, id = p.slice(6), mine = a.by === me;
-  if (!mine && localStorage.getItem('mm-alarm-hid-' + id)) return;
-  const fresh = shownAlarm !== id; shownAlarm = id;
-  alarmScreen(id, a, mine);
-  if (fresh && !mine && !(a.ack || {})[me]) {
-    sirenOn();
-    if (NATIVE) LocalNotifications.schedule({ notifications: [{ id: 999000 + (Math.abs([...id].reduce((h, c) => h * 31 + c.charCodeAt(0) | 0, 0)) % 900), title: '🚨 BÁO ĐỘNG: ' + bName(a.b), body: (a.why ? a.why + ' · ' : '') + (a.byName || pnm(a.by)) + ' cần giúp ngay', channelId: 'baodong', smallIcon: 'ic_stat_notify', extra: { hash: '#suc-khoe' }, ongoing: false, autoCancel: true }] }).catch(() => {});
-  }
-}
-function alarmAsk() {
-  if (document.getElementById('mmAsk')) return;
-  const el = document.createElement('div'); el.id = 'mmAsk'; let b = 'both', why = '';
-  el.innerHTML = '<div class="bx"><h2>🚨 Báo động cho cả nhà</h2><div style="margin:0 0 6px">Bé nào?</div><div class="row" id="mmAB">' +
-    [['mi', bName('mi')], ['muoi', bName('muoi')], ['both', 'Cả hai']].map(([k, v]) => '<button data-b="' + k + '"' + (k === b ? ' class="on"' : '') + '>' + escH(v) + '</button>').join('') +
-    '</div><div style="margin:0 0 6px">Chuyện gì? (không bắt buộc)</div><div class="row" id="mmAW">' + WHY.map(w => '<button data-w="' + escH(w) + '">' + escH(w) + '</button>').join('') + '</div>' +
-    '<button class="go" id="mmGo">GỬI BÁO ĐỘNG</button><button class="no" id="mmNo">Hủy</button></div>';
-  document.body.appendChild(el);
-  el.onclick = e => {
-    const t = e.target;
-    if (t === el || t.id === 'mmNo') { el.remove(); return; }
-    if (t.dataset.b) { b = t.dataset.b; el.querySelectorAll('[data-b]').forEach(x => x.classList.toggle('on', x === t)); }
-    if (t.dataset.w) { why = why === t.dataset.w ? '' : t.dataset.w; el.querySelectorAll('[data-w]').forEach(x => x.classList.toggle('on', x.dataset.w === why)); }
-    if (t.id === 'mmGo') {
-      t.disabled = true; t.textContent = 'Đang gửi…';
-      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-      const a = { t: Date.now(), by: session.user.id, byName: nameOf(member), b, why, ack: { [session.user.id]: Date.now() } };
-      docRef('alert/' + id).set(a).then(() => { el.remove(); }, () => { t.disabled = false; t.textContent = 'Chưa gửi được, bấm lại'; });
-    }
-  };
-}
-function alarmButton() {
-  if (document.getElementById('mmAlarmBtn')) return;
-  const aid = document.getElementById('aidBtn'); if (!aid) return;
-  if (!document.getElementById('mmACss')) { const s = document.createElement('style'); s.id = 'mmACss'; s.textContent = acss; document.head.appendChild(s); }
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'bell'; b.id = 'mmAlarmBtn'; b.title = 'Báo động cho cả nhà'; b.setAttribute('aria-label', 'Báo động cho cả nhà'); b.textContent = 'SOS';
-  b.onclick = alarmAsk; aid.before(b);
-}
-ready.then(() => {
-  alarmButton(); subs.add({ coll: 'alert', cb: checkAlarms, live: true });
-  load({ coll: 'alert', order: ['t', 'desc'], limit: 20, cb: checkAlarms, live: true });
-  setInterval(checkAlarms, 60e3);
-});
+/* ---------------- nút BÁO ĐỘNG: giao diện nằm trong index.html (chung mọi bản), ở đây chỉ thêm thông báo của Android ---------------- */
+if (NATIVE) window.mmAlarmNotify = (id, title, body) => LocalNotifications.schedule({ notifications: [{ id: 999000 + (Math.abs([...id].reduce((h, c) => h * 31 + c.charCodeAt(0) | 0, 0)) % 900), title, body, channelId: 'baodong', smallIcon: 'ic_stat_notify', extra: { hash: '#suc-khoe' }, ongoing: false, autoCancel: true }] }).catch(() => {});
 
 /* ---------------- giao diện riêng cho app (không đổi bản artifact) ---------------- */
 const ucss = `
@@ -556,6 +460,8 @@ ready.then(() => setTimeout(uiPatch, 0));
 const MMWidget = NATIVE ? registerPlugin('MMWidget') : null;
 let widT = 0;
 function widgetSoon() { if (!MMWidget) return; clearTimeout(widT); widT = setTimeout(() => { try { MMWidget.update(widgetData(cache)).catch(() => {}); } catch (e) { console.warn('widget', e); } }, 1500); }
+// Nghe một câu tiếng Việt bằng hộp thoại giọng nói của Android → {text}
+if (MMWidget) window.mmListen = () => MMWidget.listen({ lang: 'vi-VN', prompt: 'Nói tên bé, việc và giờ' });
 window.mmKidLock = on => { if (MMWidget) MMWidget.kidLock({ on: !!on }).catch(() => {}); };
 if (MMWidget) { setInterval(widgetSoon, 60000); document.addEventListener('visibilitychange', widgetSoon); ready.then(widgetSoon); }
 

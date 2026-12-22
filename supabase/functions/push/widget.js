@@ -54,6 +54,44 @@ function column(items, prof, b, now) {
   return out.length ? out.join('<br>') : '<font color="#8a948f">Chưa ghi gì</font>';
 }
 
+// Bảng kẻ dòng cho widget mới: hai bé thẳng hàng theo cữ.
+// Dòng = [nhãn, nhãn phụ, ô Mì, ô Muối]; ô = [trạng thái, chữ chính, chữ phụ] (d đã ăn, w chưa tới, l quá giờ, a bệnh, b nổi bật, n thường)
+const NONE = ['w', '–', ''];
+const dur = ms => { const m = Math.max(0, Math.round(ms / 60000)), h = Math.floor(m / 60); return [h ? h + ' giờ' : '', m % 60 || !h ? m % 60 + (h ? '' : ' phút') : ''].filter(Boolean).join(' '); };
+function rowsOf(items, prof, now) {
+  const B = ['mi', 'muoi'], nowM = now.getUTCHours() * 60 + now.getUTCMinutes(), rows = [];
+  const X = B.map(b => {
+    const L = items.filter(e => e.b === b).sort((x, y) => (x.t || 0) - (y.t || 0)), of = k => L.filter(e => e.k === k);
+    const feeds = of('an').filter(e => e.u !== 'Nước'), used = new Set(), cells = new Map();
+    const skip = new Set(of('skip').map(e => e.plan)), S = slots(prof, b);
+    const cell = (e, u) => ['d', hm(e.t) + (e.amt ? ' · ' + e.amt + (e.unit || ((e.u || 'SG') === 'SG' ? 'ml' : 'g')) : ''),
+      [e.u && e.u !== u ? e.u : '', (e.u === 'AD' || e.u === 'BP') && e.mon ? cut(e.mon, 40) : ''].filter(Boolean).join(' ')];
+    // bữa đã gắn cữ được xếp trước, rồi mới ghép các bữa còn lại theo giờ
+    S.forEach(s => { const f = feeds.find(e => !used.has(e) && e.plan === s.t); if (f) { used.add(f); cells.set(s.t + '|' + s.u, cell(f, s.u)); } });
+    S.forEach(s => {
+      const key = s.t + '|' + s.u, sm = toMin(s.t); if (cells.has(key)) return;
+      const f = feeds.find(e => { const d = L0(e.t); return !used.has(e) && !e.plan && (e.u || 'SG') === s.u && Math.abs(d.getUTCHours() * 60 + d.getUTCMinutes() - sm) <= 90; });
+      if (f) { used.add(f); cells.set(key, cell(f, s.u)); return; }
+      cells.set(key, skip.has(s.t) ? ['w', 'bỏ qua', ''] : sm < nowM - 30 ? ['l', 'chưa ghi', ''] : NONE);
+    });
+    return { S, cells, extra: feeds.filter(e => !used.has(e)).map(e => cell(e, '')), of,
+      water: of('an').filter(e => e.u === 'Nước').reduce((a, e) => a + (+e.amt || 0), 0) };
+  });
+  const add = (l, s, a, b) => rows.push([l, s, a || NONE, b || NONE]);
+  const both = (l, f) => { const [a, b] = X.map(f); if (a || b) add(l, '', a, b); };
+  [...new Set(X.flatMap(x => x.S.map(s => s.t + '|' + s.u)))].sort().forEach(k => { const [t, u] = k.split('|'); add(t, u, X[0].cells.get(k), X[1].cells.get(k)); });
+  for (let i = 0; i < Math.max(...X.map(x => x.extra.length)); i++) add('Thêm', '', X[0].extra[i], X[1].extra[i]);
+  both('Nước', x => x.water ? ['n', x.water + 'ml', ''] : null);
+  both('Dậy', x => { const e = x.of('day')[0]; return e && ['n', hm(e.t), '']; });
+  for (let i = 0; i < Math.max(...X.map(x => x.of('ngu').length)); i++)
+    both('Giấc ' + (i + 1), x => { const e = x.of('ngu')[i]; return e && (e.e ? ['n', hm(e.t) + '–' + hm(e.e), dur(e.e - e.t)] : ['b', 'Đang ngủ', 'từ ' + hm(e.t)]); });
+  both('Ngủ đêm', x => { const e = x.of('dem')[0]; return e && ['n', hm(e.t), '']; });
+  both('Ị', x => { const P = x.of('i'); return P.length ? ['n', P.reduce((a, e) => a + (+e.n || 1), 0) + ' lần', ''] : null; });
+  both('Thuốc', x => { const P = x.of('thuoc'); return P.length ? ['n', cut(P.map(e => (e.name || 'Thuốc') + ' ' + hm(e.t)).join(', '), 60), ''] : null; });
+  both('Bệnh', x => { const P = [...x.of('benh'), ...x.of('sot')].sort((a, b) => a.t - b.t); const e = P[P.length - 1]; return e && ['a', (e.temp ? e.temp + '° ' : '') + cut([].concat(e.sym || []).join(', ') || (e.temp ? '' : 'Bệnh'), 30), hm(e.t)]; });
+  return rows;
+}
+
 export function widgetData(cache, offMin) {
   OFF = offMin == null ? -new Date().getTimezoneOffset() : offMin;
   const now = L0(Date.now()), d = dk(now);
@@ -64,6 +102,7 @@ export function widgetData(cache, offMin) {
   return {
     d, head: 'Hôm nay · ' + DOW[now.getUTCDay()] + ' ' + p2(now.getUTCDate()) + '/' + p2(now.getUTCMonth() + 1),
     upd: 'cập nhật ' + hm(Date.now()), nMi: names.mi || 'Mì', nMuoi: names.muoi || 'Muối',
-    mi: column(items, prof, 'mi', now), muoi: column(items, prof, 'muoi', now)
+    mi: column(items, prof, 'mi', now), muoi: column(items, prof, 'muoi', now), // bản app cũ đọc hai khóa này
+    rows: rowsOf(items, prof, now)
   };
 }

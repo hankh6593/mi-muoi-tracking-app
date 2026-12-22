@@ -74,7 +74,9 @@ async function pushWidget() {
   const [prof, day] = await Promise.all([getDoc("meta/profile"), getDoc("days/" + d)]);
   if (prof) cache.set("meta/profile", prof);
   if (day) cache.set("days/" + d, day);
-  const w = widgetData(cache, VN);
+  const w: Record<string, unknown> = widgetData(cache, VN);
+  // FCM chỉ nhận tối đa 4096 byte: quá cỡ thì bỏ hai đoạn HTML của bản app cũ
+  if (new TextEncoder().encode(JSON.stringify(w)).length > 3900) { delete w.mi; delete w.muoi; }
   return send(await tokensOf(), { data: { type: "widget", payload: JSON.stringify(w) }, android: { priority: "high" } });
 }
 

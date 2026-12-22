@@ -11,89 +11,98 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:background="#7fd8b8"
-        android:paddingLeft="12dp"
-        android:paddingRight="12dp"
-        android:paddingTop="6dp"
-        android:paddingBottom="6dp">
+        android:background="@drawable/widget_head_bg"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp">
         <TextView
             android:id="@+id/w_head"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:maxLines="1"
             android:text="Hôm nay"
-            android:textColor="#173d31"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            android:maxLines="1" />
+            android:textColor="@color/w_head_ink"
+            android:textSize="15sp"
+            android:textStyle="bold" />
         <TextView
             android:id="@+id/w_upd"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="#173d31"
-            android:textSize="11sp"
-            android:maxLines="1" />
+            android:maxLines="1"
+            android:textColor="@color/w_head_ink"
+            android:textSize="11sp" />
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+        <FrameLayout
+            android:layout_width="66dp"
+            android:layout_height="match_parent"
+            android:background="@color/w_label_bg" />
+        <FrameLayout
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="@color/w_line" />
+        <TextView
+            android:id="@+id/w_name_mi"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp"
+            android:text="Mì"
+            android:textColor="@color/w_text"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+        <FrameLayout
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="@color/w_line" />
+        <TextView
+            android:id="@+id/w_name_muoi"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp"
+            android:text="Muối"
+            android:textColor="@color/w_text"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/w_line" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:orientation="horizontal"
-        android:paddingLeft="10dp"
-        android:paddingRight="10dp"
-        android:paddingTop="6dp"
-        android:paddingBottom="8dp">
-
-        <LinearLayout
-            android:layout_width="0dp"
+        android:layout_marginBottom="10dp">
+        <ListView
+            android:id="@+id/w_list"
+            android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:paddingRight="6dp">
-            <TextView
-                android:id="@+id/w_name_mi"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Mì"
-                android:textColor="#1f2a24"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-            <TextView
-                android:id="@+id/w_mi"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:textColor="#2b3a33"
-                android:textSize="12sp"
-                android:lineSpacingExtra="1dp" />
-        </LinearLayout>
-
-        <FrameLayout
-            android:layout_width="2dp"
+            android:divider="@null"
+            android:dividerHeight="0dp"
+            android:scrollbars="none" />
+        <TextView
+            android:id="@+id/w_empty"
+            android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="#d1495b" />
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:paddingLeft="8dp">
-            <TextView
-                android:id="@+id/w_name_muoi"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Muối"
-                android:textColor="#1f2a24"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-            <TextView
-                android:id="@+id/w_muoi"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:textColor="#2b3a33"
-                android:textSize="12sp"
-                android:lineSpacingExtra="1dp" />
-        </LinearLayout>
-    </LinearLayout>
+            android:gravity="center"
+            android:text="Chưa có dữ liệu hôm nay.\nChạm để mở app."
+            android:textColor="@color/w_mute"
+            android:textSize="13sp" />
+    </FrameLayout>
 </LinearLayout>
