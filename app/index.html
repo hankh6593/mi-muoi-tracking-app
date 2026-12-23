@@ -301,6 +301,7 @@ section h2{font-size:30px;margin-bottom:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .kqb{border:0;background:none;padding:0;font:inherit;color:#e08a00;font-weight:600;text-decoration:underline dotted;cursor:pointer}
 .slw{margin-bottom:14px}.slT{margin:18px 0 8px;font:800 26px/1.2 "Baloo 2",sans-serif}
+.slt{margin:4px 0 6px}.slt strong{font:800 28px/1.1 "Baloo 2",sans-serif}.slt>div{font-size:15px;color:var(--mute)}
 .sldl i{font-style:normal;font-size:.8em}.sldl.up i{color:light-dark(#0b7a43,#6fe0a4)}.sldl.dn i{color:light-dark(#b3261e,#ff9d94)}
 .sldl.chip2{display:inline-block;border-radius:99px;padding:0 9px;font-weight:700;font-size:14px;white-space:nowrap}.sldl.chip2.up{background:light-dark(#d5f5e3,#17452e);color:light-dark(#0b6b3b,#8df0bb)}.sldl.chip2.dn{background:light-dark(#fde2df,#53211d);color:light-dark(#a3211a,#ffb4ad)}
 .slb{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px}
@@ -315,7 +316,8 @@ section h2{font-size:30px;margin-bottom:12px}
 #rList .sg2>div,#slDay .sg2>div{padding:0 8px}#rList .sg2>div:first-child,#slDay .sg2>div:first-child{padding-left:0}#rList .sg2>div:last-child,#slDay .sg2>div:last-child{padding-right:0}
 .dopen{display:flex;justify-content:center;margin-top:12px}.fh{display:block;font:800 21px/1.2 "Baloo 2",sans-serif}.fh small{font:400 15px/1 "Be Vietnam Pro",sans-serif;color:var(--mute);margin-left:6px}
 .fnone{color:var(--mute);font-size:15px;margin-top:4px}.fsc{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:15px;margin-top:4px}.fsc span{font-size:24px;line-height:1.2}.fdish{font-weight:700;margin-top:3px;line-height:1.35}.fdish small{font-weight:400;color:var(--mute)}
-.fr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 8px;align-items:baseline;padding:6px 0;border-top:1px dashed var(--line);font-size:15px;line-height:1.35}.tag+.fr{border-top:0}.fr small{color:var(--mute);font-size:14px}.fr b{white-space:nowrap}
+.ftot{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-top:3px}.ftot b{font:800 19px/1.2 "Baloo 2",sans-serif;text-align:right}
+.fr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 8px;align-items:baseline;padding:6px 0;border-top:1px dashed var(--line);font-size:15px;line-height:1.35}.ftot+.fr{margin-top:8px}.fr small{color:var(--mute);font-size:14px}.fr b{white-space:nowrap}
 [data-chd],[data-sld]{cursor:pointer}[data-chd].cur>rect:first-child,[data-sld].cur>rect:first-child{fill:color-mix(in srgb,var(--head) 35%,transparent)}
 #rList,#slDay{touch-action:pan-y;overflow-x:clip}.dslide.old{animation:dsO .2s ease-out}.dslide.new{animation:dsN .2s ease-out}@keyframes dsO{from{transform:translateX(-40px);opacity:0}}@keyframes dsN{from{transform:translateX(40px);opacity:0}}@media(prefers-reduced-motion:reduce){.dslide{animation:none!important}}
 .sg2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:6px}
@@ -1150,16 +1152,18 @@ function renderSleep(all){const el=$('#rSleep');if(!el)return;const put=h=>{if(h
  '<select id="slSel" aria-label="Khoảng thời gian">'+[7,14,30].map(k=>'<option value="'+k+'"'+(k===slN?' selected':'')+'>'+k+' ngày qua</option>').join('')+'</select></div>'+
  '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Giờ ngủ đêm và ngủ ngày của hai bé trong '+slN+' ngày" style="display:block">'+svg+'</svg>'+
  '<div class="sll">'+BIDS.map(b=>'<span>'+slTag(b)+'<i style="background:'+slBar(b,0)+'"></i>đêm<i style="background:'+slBar(b,1)+'"></i>ngày</span>').join('')+'</div></div>'+
- '<div id="slDay">'+slideCard('data-slnav',slD,slN-slI,slN,slDir,b=>slDayBody(M[b],D[b][slI]))+'</div>'+
+ '<div id="slDay">'+slideCard('data-slnav',slD,slN-slI,slN,slDir,b=>slDayBody(M[b],D[b][slI],D[b][slI-1]))+'</div>'+
  bads.slice(0,1).map(x=>'<button type="button" class="slbad" data-chopen="'+x.d+'">⚠️ <span>'+esc(bn(x.b))+' '+ddmm(x.d)+': giấc ngày lúc '+hm(x.e.t)+' '+(x.e.e?'đang ghi dài '+dur((x.e.e-x.e.t)/6e4)+', chắc nhầm ngày dậy':'chưa có giờ dậy')+'. Chạm để mở bảng và sửa, ngày này chưa tính vào nhận xét.'+(bads.length>1?' Còn '+(bads.length-1)+' ngày khác cần xem lại.':'')+'</span></button>').join('')+
  '<div class="slb"><div class="slo" style="justify-content:flex-start"><span class="sli">'+slIc('bulb')+'</span><div><b>Nhận xét giấc ngủ</b><small>Theo '+slN+' ngày qua, chạm để xem từng ngày</small></div></div>'+
  slIns(V).map(([k,ic,t,h])=>'<button type="button" class="slr" data-sli="'+k+'"><span class="sli">'+slIc(ic)+'</span><span class="slx"><b>'+t+'</b>'+h.replace(/<(\/?)div>/g,'<$1span>')+'</span><span class="slv" aria-hidden="true">›</span></button>').join('')+'</div></div>');slDir=0}
 function slSheet(h){const f=$('#sheet');editing=null;f.dataset.k='sld';f.innerHTML=h;$('#veil').classList.add('open');f.scrollTop=0}
 const slRow=(a,v)=>'<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)"><span>'+a+'</span><b style="text-align:right">'+v+'</b></div>';
-/* chi tiết một ngày ngủ của một bé: đêm trước rồi từng giấc ngày */
-function slDayBody(m,x){const L=m.filter(e=>e.k==='ngu'&&e.day===x.d).sort((a,b)=>a.t-b.t);if(!L.length&&!x.wake)return '<div class="fnone">Chưa ghi gì</div>';
- const row=(n,t,q)=>'<div class="fr"><small>'+n+'</small><span>'+t+'</span><b>'+q+'</b></div>';
- return row('Đêm',x.bed?hm(x.bed)+' – '+hm(x.wake):x.wake?'? – '+hm(x.wake):'–',x.night!=null?hShort(x.night):'thiếu giờ')+
+/* chi tiết một ngày ngủ của một bé: tổng, so với ngày trước, rồi từng giấc */
+function slDayBody(m,x,p){const today=x.d===dk(Date.now()),part=today&&new Date().getHours()<18,some=x.night!=null||x.n;
+ const v=x.tot!=null?x.tot:part&&some&&!x.bad.length?(x.night||0)+x.nap:null,L=m.filter(e=>e.k==='ngu'&&e.day===x.d).sort((a,b)=>a.t-b.t);
+ const sub=v==null?(x.bad.length?'giờ ngủ ngày cần xem lại':!some?'chưa ghi':x.night==null?'thiếu giờ ngủ đêm':'chưa ghi ngủ ngày'):part?'tính tới giờ này':slDelta(x.tot,p&&p.tot,today?'hôm qua':'ngày trước');
+ const row=(n,t,q)=>'<div class="fr sl"><small>'+n+'</small><span>'+t+'</span><b>'+q+'</b></div>';
+ return '<div class="slt"><strong>'+(v!=null?hShort(v):'–')+'</strong><div>'+sub+'</div></div>'+row('Đêm',x.bed?hm(x.bed)+' – '+hm(x.wake):'–',x.night!=null?hShort(x.night):'–')+
  L.map((e,i)=>row('Giấc '+(i+1),hm(e.t)+' – '+(e.e?hm(e.e)+(dk(e.e)!==dk(e.t)?' ('+ddmm(dk(e.e))+')':''):'?'),x.bad.includes(e)?'xem lại':e.e?hShort((e.e-e.t)/6e4):'đang ngủ')).join('')}
 function slInsOpen(k,pg){pg=pg||0;const all=items(),t={trend:'Tổng giờ ngủ',bed:'Giờ đi ngủ và giờ dậy',nap:'Giấc ngày',sched:'Giờ đi ngủ'}[k],need=slNeed(),all7=slDays(slN).reverse(),days=all7.slice(pg*7,pg*7+7);
  const v=x=>k==='trend'?(x.tot!=null?dur(x.tot):x.bad.length?'cần xem lại':'chưa đủ giờ'):k==='nap'?(x.bad.length?'cần xem lại':x.n?x.n+' giấc, '+dur(x.nap):'–'):x.bed?(k==='bed'?hm(x.bed)+' – '+hm(x.wake):hm(x.bed)):'–';
@@ -1172,9 +1176,10 @@ let sumD=null,sumDir=0;
 const dNav=(attr,dir,dis)=>{const lab=dir<0?'Ngày trước':'Ngày sau';return '<button type="button" class="btn ghost sm dnav" '+attr+'="'+dir+'" aria-label="'+lab+'" title="'+lab+'"'+(dis?' disabled':'')+'>'+(dir<0?'‹':'›')+'</button>'};
 const dTitle=d=>dayName(d)+(/^Hôm/.test(dayName(d))?' · '+ddmm(d):'');
 const slideCard=(attr,d,i,n,dir,body)=>'<div class="sday"><div class="dhead">'+dNav(attr,-1,i===n-1)+'<div><b>'+esc(dTitle(d))+'</b><small>Vuốt để xem ngày khác</small></div>'+dNav(attr,1,i===0)+'</div><div class="dslide'+(dir?dir<0?' old':' new':'')+'"><div class="sg2">'+BIDS.map(b=>'<div><span class="tag" style="--bc:var(--'+b+')">'+esc(bn(b))+'</span>'+body(b)+'</div>').join('')+'</div></div><div class="dopen"><button type="button" class="btn ghost sm" data-detail="'+d+'">Mở bảng ngày này</button></div></div>';
+const foodQ=x=>[x.food?x.food+' g':'',x.foodMl?x.foodMl+' ml':''].filter(Boolean).join(' + ')||'0 g';
 function renderSumDay(all,days){const el=$('#rList');if(!days.length){el.innerHTML='<div class="empty">Chọn khoảng ngày.</div>';return}
- const d=sumD;el.innerHTML=slideCard('data-sumnav',d,days.indexOf(d),days.length,sumDir,b=>{const E=all.filter(e=>e.k==='an'&&e.b===b&&e.day===d).sort((p,q)=>p.t-q.t);if(!E.length)return '<div class="fnone">Chưa ghi gì</div>';
-  return E.map(e=>'<div class="fr"><small>'+hm(e.t)+'</small><span>'+esc(MONU.includes(e.u)?dishName(e):e.u==='Nước'?wName(e):'Sữa')+(e.mood||e.spd?' <span style="white-space:nowrap">'+(e.mood?MOOD[e.mood-1][0]:'')+(e.spd?SPD[e.spd-1][0]:'')+'</span>':'')+'</span><b>'+(e.amt!=null?esc(e.amt+' '+(e.unit||'')):'–')+'</b></div>').join('')});sumDir=0}
+ const d=sumD;el.innerHTML=slideCard('data-sumnav',d,days.indexOf(d),days.length,sumDir,b=>{const x=daySum(all,d,b),E=all.filter(e=>e.k==='an'&&e.b===b&&e.day===d).sort((p,q)=>p.t-q.t);if(!E.length)return '<div class="fnone">Chưa ghi gì</div>';
+  return '<div class="ftot">Ăn <b>'+foodQ(x)+'</b></div><div class="ftot">Sữa <b>'+x.milk+' ml</b></div><div class="ftot">Nước <b>'+x.water+' ml</b></div>'+E.map(e=>'<div class="fr"><small>'+hm(e.t)+'</small><span>'+esc(MONU.includes(e.u)?dishName(e):e.u==='Nước'?wName(e):'Sữa')+(e.mood||e.spd?' <span style="white-space:nowrap">'+(e.mood?MOOD[e.mood-1][0]:'')+(e.spd?SPD[e.spd-1][0]:'')+'</span>':'')+'</span><b>'+(e.amt!=null?esc(e.amt+' '+(e.unit||'')):'–')+'</b></div>').join('')});sumDir=0}
 function sumNav(dir){const days=rangeDays(),d=days[days.indexOf(sumD)-dir];if(!d)return;sumD=d;sumDir=dir;renderSum()}
 function slNav(dir){const D=slDays(slN),d=D[D.indexOf(slD)+dir];if(!d)return;slD=d;slDir=dir;renderSleep(items())}
 document.addEventListener('click',e=>{if(!e.target.closest)return;const a=e.target.closest('[data-sumnav]'),b=e.target.closest('[data-slnav]'),c=e.target.closest('[data-slpg]');if(a)sumNav(+a.dataset.sumnav);else if(b)slNav(+b.dataset.slnav);else if(c)slInsOpen(c.dataset.k,+c.dataset.slpg)});
