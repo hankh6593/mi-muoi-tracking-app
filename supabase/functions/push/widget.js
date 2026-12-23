@@ -58,6 +58,17 @@ function column(items, prof, b, now) {
 // Dòng = [nhãn, nhãn phụ, ô Mì, ô Muối]; ô = [trạng thái, chữ chính, chữ phụ] (d đã ăn, w chưa tới, l quá giờ, a bệnh, b nổi bật, n thường)
 const NONE = ['w', '–', ''];
 const dur = ms => { const m = Math.max(0, Math.round(ms / 60000)), h = Math.floor(m / 60); return [h ? h + ' giờ' : '', m % 60 || !h ? m % 60 + (h ? '' : ' phút') : ''].filter(Boolean).join(' '); };
+// Tổng ăn uống trong ngày; cách chia cơm, cháo giống dayFood trong app/index.html
+function totalOf(L) {
+  const o = { com: 0, chao: 0, bp: 0, sua: 0, nuoc: 0 };
+  L.forEach(e => {
+    const chao = /(^|[^\p{L}])cháo(?![\p{L}])/iu.test(e.mon || '') || e.unit === 'ml';
+    o[e.u === 'Nước' ? 'nuoc' : e.u === 'BP' ? 'bp' : e.u === 'AD' ? (chao ? 'chao' : 'com') : 'sua'] += +e.amt || 0;
+  });
+  const t = P => P.filter(p => p[1]).map(p => p[0] + ' ' + Math.round(p[1] * 10) / 10 + p[2]).join(' · ');
+  const uong = t([['Sữa', o.sua, 'ml'], ['Nước', o.nuoc, 'ml']]), an = t([['Cơm', o.com, 'g'], ['Cháo', o.chao, 'ml'], ['Phụ', o.bp, 'g']]);
+  return uong || an ? ['b', uong || an, uong ? an : ''] : null;
+}
 function rowsOf(items, prof, now) {
   const B = ['mi', 'muoi'], nowM = now.getUTCHours() * 60 + now.getUTCMinutes(), rows = [];
   const X = B.map(b => {
@@ -75,13 +86,13 @@ function rowsOf(items, prof, now) {
       cells.set(key, skip.has(s.t) ? ['w', 'bỏ qua', ''] : sm < nowM - 30 ? ['l', 'chưa ghi', ''] : NONE);
     });
     return { S, cells, extra: feeds.filter(e => !used.has(e)).map(e => cell(e, '')), of,
-      water: of('an').filter(e => e.u === 'Nước').reduce((a, e) => a + (+e.amt || 0), 0) };
+      total: totalOf(of('an')) };
   });
   const add = (l, s, a, b) => rows.push([l, s, a || NONE, b || NONE]);
   const both = (l, f) => { const [a, b] = X.map(f); if (a || b) add(l, '', a, b); };
+  if (X.some(x => x.total)) add('Tổng', 'cả ngày', X[0].total, X[1].total);
   [...new Set(X.flatMap(x => x.S.map(s => s.t + '|' + s.u)))].sort().forEach(k => { const [t, u] = k.split('|'); add(t, u, X[0].cells.get(k), X[1].cells.get(k)); });
   for (let i = 0; i < Math.max(...X.map(x => x.extra.length)); i++) add('Thêm', '', X[0].extra[i], X[1].extra[i]);
-  both('Nước', x => x.water ? ['n', x.water + 'ml', ''] : null);
   both('Dậy', x => { const e = x.of('day')[0]; return e && ['n', hm(e.t), '']; });
   for (let i = 0; i < Math.max(...X.map(x => x.of('ngu').length)); i++)
     both('Giấc ' + (i + 1), x => { const e = x.of('ngu')[i]; return e && (e.e ? ['n', hm(e.t) + '–' + hm(e.e), dur(e.e - e.t)] : ['b', 'Đang ngủ', 'từ ' + hm(e.t)]); });
