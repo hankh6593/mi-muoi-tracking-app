@@ -259,8 +259,8 @@ section h2{font-size:30px;margin-bottom:12px}
 /* games */
 .dhead{display:flex;justify-content:space-between;align-items:baseline;gap:4px 14px;flex-wrap:wrap;margin:4px 0 12px}.dhead h3{font-size:24px}#dayP{display:flex;gap:14px;font-weight:700;font-variant-numeric:tabular-nums}#dayP span{display:inline-flex;align-items:center;gap:6px}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.dcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.dsay{border:0;background:none;padding:0;text-align:left;display:block;width:100%}.dsay:focus-visible{outline-offset:-3px;border-radius:18px}.dsay b{display:block;padding:10px 12px 0;font-size:18px;line-height:1.3}.dart{display:block;position:relative;aspect-ratio:8/5;overflow:hidden}.dart>svg:first-child{width:100%;height:100%;display:block;font-family:"Baloo 2",system-ui,sans-serif}
-.dspk{float:right;width:30px;height:30px;padding:6px;margin:-3px -4px 0 6px;border-radius:50%;background:var(--line);color:var(--ink)}#dayF{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:560px}#dayF .chip{padding:6px 0}.dsay:active .dspk{background:var(--acc);color:#fff}
+.dcard>b{display:block;padding:10px 12px 0;font-size:18px;line-height:1.3}.dart{display:block;position:relative;aspect-ratio:8/5;overflow:hidden}.dart>svg:first-child{width:100%;height:100%;display:block;font-family:"Baloo 2",system-ui,sans-serif}
+#dayF{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:560px}#dayF .chip{padding:6px 0}
 .dcard p{margin:4px 12px 0;font-size:15px;line-height:1.4;color:var(--mute)}.dcard .dwarn{color:light-dark(#b3261e,#ff9d94);font-weight:500}.dsk{align-self:flex-start;margin:8px 12px 10px;padding:3px 10px;border-radius:99px;font-size:14px;font-weight:500;background:light-dark(#ffe6d0,#4a3626);color:light-dark(#6b3f1a,#ffd9b5)}
 .dtw{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}.dtw button{border:0;background:none;min-height:50px;font-weight:700;color:var(--ink);box-shadow:inset 0 -4px 0 var(--bc)}.dtw button+button{border-left:1px solid var(--line)}.dtw .on{background:color-mix(in srgb,var(--bc) 26%,var(--card))}
 .gpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
@@ -496,7 +496,7 @@ header .sync{display:none}header.syncbad #sync{display:inline-block;background:#
  <div id="v-day-con" class="view" hidden>
   <section>
    <h2 style="margin-bottom:4px">Dạy con</h2>
-   <p style="margin:0 0 12px;color:var(--mute)">Chạm vào hình để nghe đọc câu. Chạm tên bé khi bé đã làm được, chạm lại để bỏ.</p>
+   <p style="margin:0 0 12px;color:var(--mute)">Chạm tên bé khi bé đã làm được, chạm lại để bỏ.</p>
    <div class="chips" id="dayF"></div>
    <div class="dhead"><h3 id="dayT"></h3><div id="dayP"></div></div>
    <div class="dgrid" id="dayList"></div>
@@ -987,10 +987,9 @@ let dayKey='';
 function renderDay(){const el=$('#dayList');if(!el)return;const M=S.day||{},has=(b,k)=>(M[b]||{})[k],key=JSON.stringify([dayG,M,bn('mi'),bn('muoi')]);if(key===dayKey)return;dayKey=key;
  $('#dayF').innerHTML=DAY.map((x,i)=>'<button type="button" class="chip'+(i===dayG?' on':'')+'" data-dayg="'+i+'" aria-pressed="'+(i===dayG)+'">'+x[0]+'</button>').join('');
  const [,ti,L]=DAY[dayG];$('#dayT').textContent=ti;$('#dayP').innerHTML=BIDS.map(b=>'<span style="--bc:var(--'+b+')"><i class="dot" style="background:var(--bc)"></i>'+esc(bn(b))+' '+L.filter((_,j)=>has(b,dayG+'-'+j)).length+'/'+L.length+'</span>').join('');
- el.innerHTML=L.map(([q,how,sk,sf],j)=>{const k=dayG+'-'+j;return '<article class="dcard"><button type="button" class="dsay" data-daysay="'+j+'" aria-label="Đọc to: '+esc(q)+'"><span class="dart">'+DV(dayG,j)+'</span><b><svg class="dspk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9q2 3 0 6M18.5 6.5q4 5.5 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'+(j+1)+'. '+esc(q)+'</b></button><p>'+esc(how)+'</p>'+(sf?'<p class="dwarn">'+esc(sf)+'</p>':'')+'<span class="dsk">'+esc(sk)+'</span><div class="dtw">'+BIDS.map(b=>{const on=has(b,k);return '<button type="button" data-dayok="'+b+'|'+k+'" class="'+(on?'on':'')+'" style="--bc:var(--'+b+')" aria-pressed="'+!!on+'" title="'+(on?'Làm được từ '+ddmm(on):'Đánh dấu bé làm được')+'">'+(on?'✓ ':'')+esc(bn(b))+'</button>'}).join('')+'</div></article>'}).join('')}
-document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-dayg],[data-daysay],[data-dayok]');if(!t)return;const d=t.dataset;
+ el.innerHTML=L.map(([q,how,sk,sf],j)=>{const k=dayG+'-'+j;return '<article class="dcard"><span class="dart">'+DV(dayG,j)+'</span><b>'+(j+1)+'. '+esc(q)+'</b><p>'+esc(how)+'</p>'+(sf?'<p class="dwarn">'+esc(sf)+'</p>':'')+'<span class="dsk">'+esc(sk)+'</span><div class="dtw">'+BIDS.map(b=>{const on=has(b,k);return '<button type="button" data-dayok="'+b+'|'+k+'" class="'+(on?'on':'')+'" style="--bc:var(--'+b+')" aria-pressed="'+!!on+'" title="'+(on?'Làm được từ '+ddmm(on):'Đánh dấu bé làm được')+'">'+(on?'✓ ':'')+esc(bn(b))+'</button>'}).join('')+'</div></article>'}).join('')}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-dayg],[data-dayok]');if(!t)return;const d=t.dataset;
  if(d.dayg){dayG=+d.dayg;try{localStorage.setItem('mm-day',dayG)}catch(x){}renderDay();return}
- if(d.daysay){say(DAY[dayG][2][+d.daysay][0]);return}
  if(!can('ghi')){toast('Bạn chưa có quyền ghi dữ liệu');return}
  const [b,k]=d.dayok.split('|'),M=S.day||{},v=(M[b]||{})[k]?null:dk(Date.now());S.day=Object.assign({},M,{[b]:Object.assign({},M[b],{[k]:v})});commit({k:'day',b,id:k,v});renderDay();const nb=document.querySelector('[data-dayok="'+d.dayok+'"]');nb&&nb.focus({preventScroll:true})});
 
