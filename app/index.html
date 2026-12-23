@@ -290,7 +290,7 @@ section h2{font-size:30px;margin-bottom:12px}
 @keyframes boing{30%{transform:scale(1.18) rotate(-6deg)}60%{transform:scale(.94) rotate(4deg)}}
 .cbig{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.cbig svg{width:min(70vw,60vh);height:min(70vw,60vh)}.cbig.go svg{animation:cpop .35s}@keyframes cpop{0%{transform:scale(.6)}70%{transform:scale(1.08)}100%{transform:scale(1)}}.cnt{position:absolute;inset:0}.cball{position:absolute;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 min(12vw,80px)/1 'Baloo 2',sans-serif;animation:cpop .35s;box-shadow:0 6px 0 rgba(0,0,0,.2)}.cball.pop{transform:scale(1.4);opacity:0;transition:.3s}.cap{position:absolute;left:0;right:0;bottom:6vh;text-align:center;font:800 min(10vw,64px)/1 "Baloo 2",sans-serif;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.2);pointer-events:none}
 .peek{position:absolute;inset:0;display:grid;place-items:center}
-.peek .who{font-size:min(50vw,50vh);line-height:1}
+.peek .who{width:min(88vw,66vh);aspect-ratio:1;border-radius:36px;background:#ddd center/cover;box-shadow:0 10px 0 rgba(0,0,0,.12)}.peek+.cap{bottom:max(24px,5vh);font-size:min(9vw,56px);color:#c9303a;text-shadow:none}@media(orientation:landscape){.peek .who{margin-bottom:12vh}.peek+.cap{bottom:2vh;font-size:min(9vh,56px)}}
 .cloth{position:absolute;inset:0;background:repeating-linear-gradient(45deg,#ff7a59 0 40px,#ff9b7f 40px 80px);transition:transform .45s cubic-bezier(.5,1.6,.6,1);display:grid;place-items:center;font:800 min(12vw,80px)/1 "Baloo 2",sans-serif;color:#fff}
 .cloth.up{transform:translateY(-100%)}
 #cv{position:absolute;inset:0;width:100%;height:100%}
@@ -2589,11 +2589,13 @@ function ani(){stage.innerHTML='<div class="animals anph">'+ANIS.map((a,i)=>'<bu
  stage.querySelector('.animals').addEventListener('pointerdown',e=>{const b=e.target.closest('.an');if(!b)return;const a=ANIS[b.dataset.i];b.classList.remove('go');void b.offsetWidth;b.classList.add('go');$('#cap').textContent=a.n+'! '+a.s[0].toUpperCase()+a.s.slice(1);aniPlay(a.n)});
  return aniStop}
 
-function peek(){stage.innerHTML='<div class="peek"><div class="who" id="who"></div><div class="cloth" id="cloth">Peek…</div></div><div class="cap" id="cap" style="color:#ff595e;text-shadow:none"></div>';
- let busy=false,idx=Math.floor(Math.random()*ANI.length);const who=$('#who'),cl=$('#cloth'),cap=$('#cap');who.textContent=ANI[idx].e;
- const h=()=>{if(busy)return;busy=true;cl.classList.add('up');tone(392,.15,'triangle',.25);setTimeout(()=>tone(659,.3,'triangle',.25),150);cap.textContent='Peekaboo! '+ANI[idx].n;say('Peekaboo! A '+ANI[idx].n.toLowerCase()+'!',1);
-  setTimeout(()=>{cl.classList.remove('up');cap.textContent='';setTimeout(()=>{idx=(idx+1+Math.floor(Math.random()*(ANI.length-1)))%ANI.length;who.textContent=ANI[idx].e;busy=false},500)},2600)};
- stage.querySelector('.peek').addEventListener('pointerdown',h)}
+/* ú òa: ảnh và tiếng kêu thật, dùng chung bộ với trò con vật */
+function peek(){stage.innerHTML='<div class="peek"><div class="who" id="who" role="img"></div><div class="cloth" id="cloth">Peek…</div></div><div class="cap" id="cap"></div>';
+ const who=$('#who'),cl=$('#cloth'),cap=$('#cap'),T=[],later=(f,ms)=>T.push(setTimeout(f,ms));let busy=false,bag=[],a;
+ const next=()=>{if(!bag.length)bag=ANIS.filter(x=>x!==a).sort(()=>Math.random()-.5);a=bag.pop();who.style.backgroundImage='url(data:image/webp;base64,'+ANIPIC[a.n]+')';who.setAttribute('aria-label',a.n);aniLoad(a.n).catch(()=>{})};next();
+ const h=()=>{if(busy)return;busy=true;T.length=0;cl.classList.add('up');tone(392,.15,'triangle',.25);later(()=>tone(659,.3,'triangle',.25),150);cap.textContent='Peekaboo! '+a.n;say('Peekaboo! A '+a.n.toLowerCase()+'!',1);
+  later(()=>aniPlay(a.n),1900);later(()=>{aniStop();cl.classList.remove('up');cap.textContent='';later(()=>{next();busy=false},500)},4600)};
+ stage.querySelector('.peek').addEventListener('pointerdown',h);return ()=>{T.forEach(clearTimeout);aniStop()}}
 
 function paint(){stage.innerHTML='<canvas id="cv"></canvas><button class="btn sm" id="clr" style="position:absolute;left:12px;top:12px;z-index:3;background:rgba(255,255,255,.3);color:#fff">Xóa tranh</button>';
  const cv=$('#cv'),x=cv.getContext('2d'),dpr=devicePixelRatio||1;const fit=()=>{cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;x.scale(dpr,dpr);x.lineCap='round'};fit();
