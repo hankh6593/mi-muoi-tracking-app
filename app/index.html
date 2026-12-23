@@ -1636,7 +1636,8 @@ Bánh đậu phụ chuối|12|3|đậu phụ,chuối,bột mì|20|đậu phụ n
 Dưa lưới cắt mỏng|12|3|dưa lưới|5|dưa lưới 150 g|Chọn trái chín mềm, bỏ vỏ và hạt.>Cắt lát mỏng rồi cắt miếng nhỏ.
 Mận hấp bỏ hạt|12|2|mận|15|mận 4 quả|Rửa sạch, hấp 8–10 phút cho mềm.>Bỏ vỏ và hạt, dầm nhỏ.`.split('\n').forEach(l=>{if(l[0]==='#'){c=l.slice(1);return}const [n,m,th,g,min,qty,st,x]=l.split('|'),G=g.split(',');o.push({n,c,m:+m,th:+th,g:G,min:+min,qty:qty.split(', '),st:st.split('>'),e:x==='e',p:mnProt(G)})});return o})();
 const MONIX=Object.fromEntries(MON.map(m=>[nrm(m.n),m]));[['Cơm nát',240],['Cơm mềm',180]].forEach(([n,w])=>MONIX[nrm(n)]={n,g:['cơm'],base:1,min:35,qty:['gạo 80 g','nước '+w+' ml'],st:['Vo gạo, ngâm 15 phút cho hạt mau mềm.','Nấu bằng nồi cơm điện hoặc nồi nhỏ với '+w+' ml nước, chín thì ủ thêm 10 phút.','Dầm nhẹ bằng muỗng cho vừa sức bé.']});
-const MNS=[['sang','Bữa sáng','07:30','AD'],['ps','Bữa phụ sáng','10:00','BP'],['trua','Bữa trưa','11:30','AD'],['pc','Bữa phụ chiều','15:30','BP'],['toi','Bữa tối','18:00','AD']];
+/* bữa phụ chiều của nhà là sau bữa tối; giờ chỉ dùng ngầm để điền form và biết bữa nào đã ăn, không hiện ra */
+const MNS=[['sang','Bữa sáng','07:30','AD'],['ps','Bữa phụ sáng','10:00','BP'],['trua','Bữa trưa','11:30','AD'],['toi','Bữa tối','18:00','AD'],['pc','Bữa phụ chiều','18:30','BP']];
 const MNFR=['chuối','bơ','táo','lê','đu đủ','xoài','thanh long','dưa hấu','kiwi','việt quất','dâu tây','quýt','cam','nho','dưa lưới','mận','thơm','dừa'],MNTB=['hủ tiếu','khoai sọ','đậu xanh'];
 const MNING=(()=>{const n={};MON.forEach(m=>m.g.forEach(g=>n[g]=(n[g]||0)+1));const G={dam:[],tb:[],rau:[],fr:[]};Object.keys(n).filter(g=>g!=='cơm'&&g!=='cháo').sort((a,b)=>n[b]-n[a]).forEach(g=>G[MNFR.includes(g)?'fr':g==='đậu bắp'?'rau':MNTB.includes(g)?'tb':fgrp(g)].push(g));return [['Đạm, trứng, sữa',G.dam],['Tinh bột',G.tb],['Rau củ, nấm',G.rau],['Trái cây',G.fr]]})();
 /* phần của mỗi bé: [gam trái cây ăn được, cách đong]; khớp với định lượng 2 bé trong công thức */
@@ -1661,7 +1662,7 @@ function mnNew(ings,K){const ks=Object.keys(K);return ings.filter(g=>{const k=nr
 /* thành phần nhà mình đã ăn quen: từ các bữa đã ghi + mục "đã ăn" ở Sức khỏe */
 function mnKnown(){const K=Object.assign({},ingState().K);const E=S.prof.eaten||{};BIDS.forEach(b=>(E[b]||[]).forEach(n=>n.split('/').forEach(x=>K[nrm(x)]=1)));return K}
 function mnTimes(){const L=[...slots('mi'),...slots('muoi')],h=s=>+s.time.slice(0,2)+(+s.time.slice(3))/60,o={};const f=(u,a,z)=>(L.find(s=>s.label.trim().toUpperCase().startsWith(u)&&h(s)>=a&&h(s)<z)||{}).time;
- const R={sang:['AD',0,10.5],ps:['BP',0,12],trua:['AD',10.5,15],pc:['BP',12,24],toi:['AD',15,24]};MNS.forEach(([k,,t])=>{const x=f(...R[k]);o[k]={t:x||t,plan:x||''}});return o}
+ const R={sang:['AD',0,10.5],ps:['BP',0,15],trua:['AD',10.5,15],pc:['BP',15,24],toi:['AD',15,24]};MNS.forEach(([k,,t])=>{const x=f(...R[k]);o[k]={t:x||t,plan:x||''}});return o}
 function mnSave(d,s,undoMsg){if(!can('ghi')){toast('Bạn chưa có quyền ghi dữ liệu');return false}const old={},M=(S.menu||{})[d]||{d,s:{}};Object.keys(s).forEach(k=>old[k]=(M.s||{})[k]||[]);
  S.menu=Object.assign({},S.menu,{[d]:{d,s:Object.assign({},M.s,s)}});commit({k:'menu',d,s});renderMenu();if(undoMsg)toast(undoMsg,()=>mnSave(d,old));return true}
 function mnCfgSave(o){if(!can('ghi')){toast('Bạn chưa có quyền ghi dữ liệu');return}S.td=Object.assign({},S.td,o,o.tho?{tho:Object.assign({},(S.td||{}).tho,o.tho)}:{});commit({k:'td',o});renderMenu()}
@@ -1688,7 +1689,7 @@ function mnAuto(days,re){if(!can('ghi')){toast('Bạn chưa có quyền ghi dữ
  days.forEach(d=>{if(!Object.keys(W[d]).length)return;old[d]={};Object.keys(W[d]).forEach(s=>old[d][s]=mnL(d,s));mnSave(d,W[d])});
  toast('Đã gợi ý '+n+' bữa',()=>Object.keys(old).forEach(d=>mnSave(d,old[d])))}
 const mnDays=()=>{const t=new Date(at(mnDate,'12:00')),o=(t.getDay()+6)%7;return [...Array(7)].map((_,i)=>mnAdd(mnDate,i-o))};
-function mnAte(d,s,b,T0){const f=MNS.find(x=>x[0]===s),st=at(d,T0[s].t);return Object.values((S.days[d]||{}).items||{}).some(e=>e&&e.k==='an'&&e.b===b&&e.u===f[3]&&((e.plan&&e.plan===T0[s].plan)||Math.abs(e.t-st)<=75*6e4))}
+function mnAte(d,s,b,T0){const f=MNS.find(x=>x[0]===s),st=at(d,T0[s].t);return Object.values((S.days[d]||{}).items||{}).some(e=>e&&e.k==='an'&&e.b===b&&e.u===f[3]&&((e.plan&&e.plan===T0[s].plan)||(f[3]==='BP'?(new Date(e.t).getHours()<15)===(s==='ps'):Math.abs(e.t-st)<=75*6e4)))}
 const mnTag=(t,c)=>'<span class="mntag '+(c||'')+'">'+esc(t)+'</span>';
 function mnWarn(ings,K){return BIDS.map(b=>[b,mnBad(ings,b)]).filter(x=>x[1].length).map(([b,g])=>mnTag(bn(b)+' cần tránh '+g.join(', '),'bad')).join('')+(g=>g.length?mnTag('Mới: '+g.join(', '),'new'):'')(mnNew(ings,K))}
 function renderMenu(){const el=$('#mnSlots');if(!el)return;const today=dk(Date.now()),T0=mnTimes(),H=mnHave(),days=mnDays(),q=nrm(($('#mnQ')||{}).value);
@@ -1704,7 +1705,7 @@ function renderMenu(){const el=$('#mnSlots');if(!el)return;const today=dk(Date.n
   $('#mnAuto').hidden=$('#mnAutoW').hidden=!w;
   $('#mnFruit').innerHTML=mnFruit(mnDate);
   el.innerHTML=MNS.map(([s,n,,u],si)=>{const L=mnL(mnDate,s),A=ate[si];
-   return '<article class="mnslot'+(u==='BP'?' sub':'')+'"><header><h3>'+n+'</h3><time>'+T0[s].t+'</time>'+BIDS.map((b,i)=>A[i]?'<span class="mnate" style="--bc:var(--'+b+')">✓ '+esc(bn(b))+' đã ăn</span>':'').join('')+'</header>'+
+   return '<article class="mnslot'+(u==='BP'?' sub':'')+'"><header><h3>'+n+'</h3>'+BIDS.map((b,i)=>A[i]?'<span class="mnate" style="--bc:var(--'+b+')">✓ '+esc(bn(b))+' đã ăn</span>':'').join('')+'</header>'+
     L.map((x,i)=>{const g=mnIngs(x.n),m=MONIX[nrm(x.n)];return '<div class="mndish"><button type="button" class="mnn" data-mnview="'+esc(x.n)+'"><b>'+esc(x.n)+'</b>'+(m&&!m.base?'<small>'+esc(g.join(', '))+'</small>':'')+(m&&m.base?'':mnWarn(g,K))+((mnPart(x.n)||{}).t?'<span class="mnpt">Mỗi bé: '+esc(mnPart(x.n).t)+'</span>':'')+(m?'<em>Xem công thức</em>':'')+'</button>'+(w?'<button type="button" class="mnb" data-mnb="'+s+'|'+i+'" style="--bc:'+(x.b?'var(--'+x.b+')':'var(--mute)')+'" title="Chạm để đổi: cả hai, riêng từng bé">'+esc(x.b?bn(x.b):'Cả hai')+'</button><button type="button" class="ib" data-mnrm="'+s+'|'+i+'" aria-label="Bỏ món '+esc(x.n)+'" title="Bỏ món">'+svg('del')+'</button>':x.b?'<span class="mnb" style="--bc:var(--'+x.b+')">'+esc(bn(x.b))+'</span>':'')+'</div>'}).join('')+
     (L.length?'':'<p class="mnempty">Chưa có món</p>')+
     (w?'<div class="mnact"><button type="button" class="btn ghost sm" data-mnadd="'+s+'">+ Chọn món</button><button type="button" class="btn ghost sm" data-mnre="'+s+'">'+(L.length?'⟳ Đổi món':'Gợi ý')+'</button>'+(s==='toi'&&!L.length&&mnL(mnDate,'trua').length?'<button type="button" class="btn ghost sm" data-mncopy>Giống bữa trưa</button>':'')+(L.length&&mnDate<=today&&!A.every(Boolean)?(L.some(x=>x.b)?BIDS.filter((b,i)=>!A[i]&&L.some(x=>!x.b||x.b===b)):[A[0]?'muoi':A[1]?'mi':'both']).map(b=>'<button type="button" class="btn sm" data-mnlog="'+s+'|'+b+'">'+(b==='both'?'Ghi vào bảng':'Ghi cho '+esc(bn(b)))+'</button>').join(''):'')+'</div>':'')+'</article>'}).join('');
