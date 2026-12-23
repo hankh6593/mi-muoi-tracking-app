@@ -247,6 +247,15 @@ section h2{font-size:30px;margin-bottom:12px}
 .tools .qb::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;white-space:nowrap;padding:4px 8px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .15s;z-index:5}
 .tools .qb:hover::after,.tools .qb:focus-visible::after{opacity:1}
 .remind{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;background:color-mix(in srgb,var(--can) 16%,var(--card));border:2px solid var(--can);border-radius:16px;padding:10px 14px;margin:0 0 12px;font-weight:700}
+/* thực đơn */
+.mnthos{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin-bottom:14px}.mnthos>span{font-weight:700}#mnTho{display:flex;gap:8px;flex-wrap:wrap}.mntho{display:flex;align-items:center;gap:6px;border:2px solid var(--line);border-left:6px solid var(--bc);border-radius:12px;padding:0 4px 0 10px;background:var(--card)}.mntho select,.mnf2 select{border:0;background:transparent;color:inherit;font:inherit;min-height:42px}.mntho option,.mnf2 option{background:var(--card);color:var(--ink)}
+#mnWeek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}#mnWeek button{border:2px solid var(--line);background:var(--card);color:inherit;border-radius:12px;padding:6px 0;display:grid;justify-items:center;gap:1px;line-height:1.2}#mnWeek small{color:var(--mute)}#mnWeek b{font-size:19px}#mnWeek .td b{color:var(--an)}#mnWeek .on{border-color:var(--ink);background:var(--ink);color:var(--bg)}#mnWeek .on small,#mnWeek .on b{color:inherit}#mnWeek i{display:flex;gap:2px;margin-top:3px}#mnWeek u{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.22}#mnWeek u.f{background:var(--an);opacity:1}
+#mnSlots{display:grid;gap:12px}@media(min-width:900px){#mnSlots{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}.mnslot{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}.mnslot.sub{background:transparent;border-style:dashed;border-width:2px}.mnslot header{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;background:none;color:inherit;padding:0}.mnslot h3{font-size:22px}.mnslot time{color:var(--mute);font-variant-numeric:tabular-nums}.mnate{font-size:14px;font-weight:700;box-shadow:inset 0 -3px 0 var(--bc)}
+.mndish{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line);padding:4px 0}.mndish:first-of-type{margin-top:6px}.mnn{flex:1;min-width:0;border:0;background:none;color:inherit;text-align:left;padding:6px 0;min-height:44px}.mnn b,.mncard b{display:block;font-size:17px;line-height:1.3}.mnn small,.mncard small,.mnprow small{display:block;color:var(--mute);font-size:14px;line-height:1.35}.mnb{flex:none;border:2px solid var(--bc);background:none;color:inherit;border-radius:99px;padding:4px 10px;min-height:38px;font-size:14px;font-weight:700}.mnempty{color:var(--mute);margin:6px 0}.mnact{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.mntag{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:1px 7px;margin:4px 4px 0 0;font-size:13px;line-height:1.5}.mntag.ok{border-color:#2a9d48;color:light-dark(#1d7434,#7fdc97)}.mntag.new{border-color:#e08a00;color:light-dark(#8a5200,#ffc266)}.mntag.bad{border-color:var(--sot);color:light-dark(#b3261e,#ff9d94);font-weight:700}.mntag.en{border-color:var(--an);color:light-dark(#b23a1a,#ffa98f)}.mnnote{border-left:4px solid #e08a00;padding-left:10px}
+.mnq{width:100%;margin:10px 0;padding:10px 14px;border:2px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:inherit;min-height:46px}#mnIng{border:2px solid var(--line);border-radius:14px;background:var(--card)}.mningh{width:100%;display:flex;align-items:center;gap:10px;border:0;background:none;color:inherit;text-align:left;padding:10px 14px;min-height:50px}.mningh span{flex:1;min-width:0;color:var(--mute)}.mningh i{font-style:normal}.mningb{padding:0 14px 14px}.mningb h4,#mnPL h4{margin:10px 0 6px;font-size:16px}.mningb .chips{margin:0}.mningb p{color:var(--mute);margin:10px 0}
+#mnFil .chips{margin-bottom:8px}.mnf2{display:flex;gap:6px;flex-wrap:wrap}.mnf2 select{border:2px solid var(--line);border-radius:12px;background:var(--card);padding:0 8px;max-width:100%}.mncnt{color:var(--mute);margin:12px 0 8px}.mngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}.mncard{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:14px;padding:12px 14px;text-align:left;display:flex;flex-direction:column;justify-content:flex-start}
+.mnprow{width:100%;display:flex;align-items:center;gap:10px;border:0;border-top:1px solid var(--line);background:none;color:inherit;text-align:left;padding:8px 2px;min-height:48px}.mnprow span:first-child{flex:1;min-width:0}.mnprow i{flex:none;font-style:normal;font-weight:700;width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}.mnprow.on i{background:#2a9d48;border-color:#2a9d48;color:#fff}.mnpdone{position:sticky;bottom:-24px;background:var(--bg);padding:10px 0 24px;margin-bottom:-24px}.mnage td,.mnage th{text-align:left!important;white-space:normal!important;width:auto!important}
 /* games */
 .dhead{display:flex;justify-content:space-between;align-items:baseline;gap:4px 14px;flex-wrap:wrap;margin:4px 0 12px}.dhead h3{font-size:24px}#dayP{display:flex;gap:14px;font-weight:700;font-variant-numeric:tabular-nums}#dayP span{display:inline-flex;align-items:center;gap:6px}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.dcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
@@ -324,6 +333,7 @@ header .sync{display:none}header.syncbad #sync{display:inline-block;background:#
    <a href="#hom-nay" data-v="hom-nay">Hôm nay</a>
    <a href="#tong-ket" data-v="tong-ket">Tổng kết</a>
    <a href="#lich" data-v="lich">Lịch</a>
+   <a href="#thuc-don" data-v="thuc-don">Thực đơn</a>
    <a href="#suc-khoe" data-v="suc-khoe">Sức khỏe</a>
    <a href="#phat-trien" data-v="phat-trien">Phát triển</a>
    <a href="#kho" data-v="kho">Kho đồ</a>
@@ -440,6 +450,33 @@ header .sync{display:none}header.syncbad #sync{display:inline-block;background:#
   </section>
  </div>
 
+ <div id="v-thuc-don" class="view" hidden>
+  <section>
+   <h2 style="margin-bottom:8px">Thực đơn</h2>
+   <div class="chips" id="mnTabs"></div>
+   <div class="mnthos"><span>Khả năng ăn thô</span><div id="mnTho"></div></div>
+   <div id="mnDayP">
+    <div class="daybar" style="justify-content:center"><button type="button" class="btn ghost sm" data-mnstep="-1" aria-label="Ngày trước">‹</button><strong id="mnLab"></strong><button type="button" class="btn ghost sm" data-mnstep="1" aria-label="Ngày sau">›</button><button type="button" class="btn ghost sm" data-mntoday>Hôm nay</button></div>
+    <div id="mnWeek"></div>
+    <div class="mnact" style="margin:12px 0"><button type="button" class="btn" id="mnAuto">Gợi ý cả ngày</button><button type="button" class="btn ghost" id="mnAutoW">Gợi ý cả tuần</button></div>
+    <div id="mnSlots"></div>
+    <details class="vsec" style="margin-top:16px"><summary><b>Ăn bao nhiêu, thô cỡ nào theo tuổi</b></summary>
+     <table class="ftab mnage"><thead><tr><th>Tuổi</th><th>Số bữa</th><th>Độ thô</th><th>Lượng mỗi bữa</th></tr></thead><tbody>
+      <tr><td>6–8 tháng</td><td>2–3 bữa</td><td>Cháo đặc, nghiền kỹ</td><td>2–3 thìa, tăng dần tới ½ chén 250 ml</td></tr>
+      <tr><td>9–11 tháng</td><td>3–4 bữa</td><td>Băm nhỏ, nghiền sơ, món bé tự cầm</td><td>½ chén 250 ml</td></tr>
+      <tr><td>12–23 tháng</td><td>3–4 bữa</td><td>Như cả nhà, cắt nhỏ hoặc dầm khi cần</td><td>¾ đến 1 chén 250 ml</td></tr></tbody></table>
+     <p>Mọi tuổi có thể thêm 1–2 bữa phụ tùy bé đói. Đây là mức chung theo hướng dẫn của WHO, bé ăn ít hay nhiều hơn một chút vẫn bình thường.</p>
+     <ul><li>Không cho mật ong trước 12 tháng. Trước 2 tuổi không thêm đường. Trước 1 tuổi không nêm muối, sau đó nêm rất nhạt.</li><li>Dễ hóc: nho nguyên quả, hạt nguyên hạt, bắp nguyên hạt, táo và cà rốt sống, thạch, xúc xích cắt khoanh. Luôn ngồi cạnh khi bé ăn.</li><li>Độ thô, tuổi bắt đầu và cách làm từng món là gợi ý tham khảo. Bé sinh non, dị ứng hoặc chậm tăng cân thì hỏi bác sĩ trước.</li></ul></details>
+   </div>
+   <div id="mnLibP" hidden>
+    <div id="mnIng"></div>
+    <input type="search" id="mnQ" class="mnq" placeholder="Tìm món hoặc nguyên liệu (vd: lươn, bí đỏ…)" autocomplete="off" aria-label="Tìm món">
+    <div id="mnFil"></div>
+    <div id="mnList"></div>
+   </div>
+  </section>
+ </div>
+
  <div id="v-day-con" class="view" hidden>
   <section>
    <h2 style="margin-bottom:4px">Dạy con</h2>
@@ -520,11 +557,11 @@ const FIELDS=['u','mon','amt','unit','plan','mood','spd','cao','dau','hen','sq',
 
 /* ---------- state & storage ---------- */
 const S={days:{},vax:{},kho:{},prof:{names:{mi:'Mì',muoi:'Muối'},dob:'',sched:{mi:'',muoi:''},notes:'',weighDays:7}};
-let VB=false,WB=false,CB=false,KB=false,mode='wait',db=null,loaded=false,me=null,U=null,limited=false;const NANNY=['hom-nay','lich','suc-khoe','kho','day-con','tro-choi'];let ROLES={},ROLEP={},isOwn=false,isEd=false,PEOPLE=[];const pend=[],names={};
+let VB=false,WB=false,CB=false,KB=false,mode='wait',db=null,loaded=false,me=null,U=null,limited=false;const NANNY=['hom-nay','lich','thuc-don','suc-khoe','kho','day-con','tro-choi'];let ROLES={},ROLEP={},isOwn=false,isEd=false,PEOPLE=[];const pend=[],names={};
 let sel='all';
 function isApp(){return !!(window.claude&&window.claude.native!==undefined)}
 function lsSave(){try{localStorage.setItem('mm-data',JSON.stringify(S))}catch(e){}}
-function lsLoad(){try{const o=JSON.parse(localStorage.getItem('mm-data')||'null');if(o){S.days=o.days||{};S.vax=o.vax||{};S.ms=o.ms||{};S.day=o.day||{};S.kho=o.kho||{};S.cal=o.cal||{};S.tx=o.tx||{};S.todo=o.todo||{};Object.assign(S.prof,o.prof||{})}}catch(e){}}
+function lsLoad(){try{const o=JSON.parse(localStorage.getItem('mm-data')||'null');if(o){S.days=o.days||{};S.vax=o.vax||{};S.ms=o.ms||{};S.day=o.day||{};S.menu=o.menu||{};S.td=o.td||{};S.kho=o.kho||{};S.cal=o.cal||{};S.tx=o.tx||{};S.todo=o.todo||{};Object.assign(S.prof,o.prof||{})}}catch(e){}}
 const chains={};
 function q(path,fn){chains[path]=(chains[path]||Promise.resolve()).then(fn).catch(err=>{const c=err&&err.code;toast(c==='quota_exceeded'?'Bộ nhớ đầy, chưa lưu được':c==='invalid_argument'?'Bạn chưa có quyền ghi vào sổ này':'Chưa lưu được, thử lại nhé')});return chains[path]}
 function wItem(day,id,ev,had){q('days/'+day,async()=>{const r=db.doc('days/'+day);try{if(ev&&had)await r.update({items:{[id]:null}});await r.update({items:{[id]:ev}})}catch(e){if(e&&e.code==='invalid_argument'&&ev){await r.set({d:day,items:{[id]:ev}})}else throw e}})}
@@ -537,6 +574,8 @@ function commit(op){if(!can('ghi')&&op.k!=='roles'){toast('Bạn chưa có quy�
  else if(op.k==='cal')q('cal/'+op.id,()=>op.ev?db.doc('cal/'+op.id).set(op.ev):db.doc('cal/'+op.id).delete());
  else if(op.k==='vax')q('vax/'+op.id,()=>op.ev?db.doc('vax/'+op.id).set(op.ev):db.doc('vax/'+op.id).delete());
  else if(op.k==='day')q('meta/dayhoc',async()=>{const r=db.doc('meta/dayhoc'),o={[op.b]:{[op.id]:op.v}};try{await r.update(o)}catch(e){if(e&&e.code==='invalid_argument'&&op.v)await r.set(o);else throw e}});
+ else if(op.k==='menu')q('menu/'+op.d,async()=>{const r=db.doc('menu/'+op.d);try{await r.update({s:op.s})}catch(e){if(e&&e.code==='invalid_argument')await r.set({d:op.d,s:op.s});else throw e}});
+ else if(op.k==='td')q('meta/thucdon',async()=>{const r=db.doc('meta/thucdon');try{await r.update(op.o)}catch(e){if(e&&e.code==='invalid_argument')await r.set(op.o);else throw e}});
  else if(op.k==='ms')q('meta/milestones',()=>db.doc('meta/milestones').set(JSON.parse(JSON.stringify(S.ms||{}))));
  else if(op.k==='prof')q('meta/profile',()=>db.doc('meta/profile').set(JSON.parse(JSON.stringify(S.prof))));}
 const capW=w=>{const nm=/^\p{Lu}/u.test(w)&&[bn('mi'),bn('muoi')].find(n=>n&&n.toLocaleLowerCase('vi')===w.toLocaleLowerCase('vi'));return nm||capW0(w)};const capW0=w=>/\d/.test(w)||/^[A-Z]{1,4}[).,;:]*$/.test(w.replace(/^[(]/,''))?w:w.toLocaleLowerCase('vi');
@@ -639,7 +678,7 @@ function render(){
  const mx=Math.max(14,...days.flatMap(d=>bs.map(b=>sleepMin(all.filter(e=>e.b===b),d)/60)));
  $('#week').innerHTML=days.map(d=>'<div class="wk"><span>'+esc(dayName(d).replace('Hôm nay','Nay').replace('Hôm qua','Qua'))+'</span><div class="bars">'+bs.map(b=>{const m=all.filter(e=>e.b===b),h=sleepMin(m,d)/60,f=m.filter(e=>e.day===d&&e.k==='an').length,p=m.filter(e=>e.day===d&&e.k==='i').reduce((t,e)=>t+(+e.n||1),0);return '<div class="bl"><div class="bar" style="--c:var(--'+b+');width:'+(h/mx*70)+'%"></div><small style="color:var(--mute);white-space:nowrap">'+(+h.toFixed(1))+' giờ · '+f+' bữa · ị '+p+'</small></div>'}).join('')+'</div></div>').join('');
  
- renderSum();renderVax();renderKho();keepOpen('#leaps',renderCal);keepOpen('#aid',renderAid);renderMs();renderDay();renderCan();renderHist();renderFoods();renderTx();renderGrowth();renderTodo();resolveNames(all);
+ renderSum();renderVax();renderKho();keepOpen('#leaps',renderCal);keepOpen('#aid',renderAid);renderMs();renderDay();renderCan();renderHist();renderFoods();renderMenu();renderTx();renderGrowth();renderTodo();resolveNames(all);
 }
 
 let bday=dk(Date.now());
@@ -1241,7 +1280,7 @@ function splitIng(mon){const w=String(mon||'').toLocaleLowerCase('vi').replace(/
  const flush=()=>{if(un.length){out.push(un.join(' '));un=[]}};
  while(i<w.length){let hit=null;for(const t of INGS){const tw=t.split(' ');if(w.slice(i,i+tw.length).join(' ')===t){hit=t;break}}if(hit){flush();out.push(INGALIAS[hit]||hit);i+=hit.split(' ').length}else{un.push(w[i]);i++}}flush();
  return [...new Set(out.filter(x=>!/^\d/.test(x)))]}
-function ingOf(mon){const d=(S.prof.dishIng||{})[nrm(mon)];return Array.isArray(d)&&d.length?d:splitIng(mon)}
+function ingOf(mon){const d=(S.prof.dishIng||{})[nrm(mon)];if(Array.isArray(d)&&d.length)return d;const P=String(mon||'').split(/\s\+\s/);return P.some(x=>MONIX[nrm(x)])?[...new Set(P.flatMap(x=>(MONIX[nrm(x)]||{}).g||splitIng(x)))]:splitIng(mon)}
 const FOODCUT=Date.parse('2026-12-19T09:10:00Z');
 const foodEv=(all,b)=>all.filter(e=>e.k==='an'&&e.u!=='Nước'&&e.mon&&!isDefMon(e.mon)&&!e.run&&(!b||e.b===b)).sort((x,y)=>x.t-y.t);
 /* thành phần đã quen + bữa cần hỏi: món trước FOODCUT đều quen; sau đó thành phần chưa gặp sẽ được hỏi */
@@ -1262,6 +1301,346 @@ function ingSave(f){const fd=new FormData(f),id=f.dataset.id,ev=findEv('an|'+id)
  const DI=Object.assign({},S.prof.dishIng||{});DI[nrm(ev.mon)]=L;const known=[...new Set([...(S.prof.ingr||[]),...L.filter(x=>!nw.includes(x))])];S.prof=Object.assign({},S.prof,{dishIng:DI,ingr:known});commit({k:'prof'});
  saveEv(Object.assign({},ev,{fsti:nw}),ev);closeForm();render();toast(nw.length?'Đang theo dõi '+nw.join(', ')+' trong 72 giờ':'Đã ghi nhận: thành phần đều quen')}
 const algOf=b=>((S.prof.allergy||{})[b])||[];
+/* ---------- thực đơn ăn dặm ---------- */
+/* mỗi dòng: tên|từ tháng|độ thô 1-4|nguyên liệu chính|cách làm|e = nhiều năng lượng; dòng # mở nhóm. Thực đơn lưu theo TÊN món nên đổi tên một món là tách nó khỏi các ngày cũ. */
+const MONCAT=[['chao','Cháo, súp'],['com','Cơm, mì, nui'],['man','Món mặn'],['canh','Canh'],['rau','Rau, món kèm'],['phu','Bữa phụ']],MONCN=Object.fromEntries(MONCAT);
+const THO=[['1','Xay mịn'],['2','Nghiền lợn cợn'],['3','Băm nhỏ, cơm nát'],['4','Cắt miếng mềm']],THON=['',...THO.map(x=>x[1])];
+const MON=(()=>{let c='';const o=[];`#chao
+Cháo trắng rây loãng|6|1|cháo|Nấu gạo với nước theo tỉ lệ 1:10, rây mịn. Bắt đầu 1–2 thìa, đặc dần theo sức bé.
+Cháo bí đỏ|6|1|cháo,bí đỏ|Hấp mềm bí đỏ, xay mịn rồi trộn vào cháo rây.
+Cháo cà rốt|6|1|cháo,cà rốt|Hấp cà rốt thật mềm, xay mịn, trộn với cháo rây.
+Cháo khoai lang|6|1|cháo,khoai lang|Hấp khoai, tán nhuyễn với ít nước cháo rồi trộn đều.
+Cháo rau ngót thịt heo xay|6|1|cháo,thịt heo,rau ngót|Xay nhuyễn thịt nạc và lá rau ngót, nấu chín kỹ với cháo, rây lại.
+Cháo thịt bò bí đỏ xay|6|1|cháo,thịt bò,bí đỏ|Xay nhuyễn thịt bò, khuấy tan trong nước nguội rồi nấu chín với cháo và bí đỏ.|e
+Cháo gà cà rốt xay|6|1|cháo,thịt gà,cà rốt|Luộc gà chín kỹ, xay mịn cùng cà rốt và nước luộc, trộn vào cháo.
+Cháo đậu phụ cải bó xôi|6|1|cháo,đậu phụ,cải bó xôi|Chần đậu phụ, luộc rau rồi xay mịn cả hai, nấu sôi lại với cháo.
+Cháo cá lóc bí xanh|6|1|cháo,cá lóc,bí xanh|Hấp cá chín, gỡ thật sạch xương, tán nhuyễn. Nấu cùng bí xanh xay.
+Súp khoai tây cà rốt|6|1|khoai tây,cà rốt|Hấp mềm, xay với sữa bé đang uống hoặc nước luộc cho sánh.
+Cháo yến mạch chuối|6|1|yến mạch,chuối|Nấu yến mạch cán mềm với nước, tán chuối chín trộn vào khi tắt bếp.
+Cháo lòng đỏ trứng cà rốt|7|2|cháo,trứng,cà rốt|Đánh tan lòng đỏ, đổ vào cháo đang sôi và khuấy tới khi chín hẳn. Thêm cà rốt nghiền.|e
+Cháo thịt heo cải ngọt|7|2|cháo,thịt heo,cải ngọt|Băm nhuyễn thịt, xào chín với chút dầu, nấu cùng cháo và lá cải băm.
+Cháo cá diêu hồng cà chua|7|2|cháo,cá diêu hồng,cà chua|Hấp cá, gỡ kỹ xương. Cà chua bỏ vỏ và hạt, xào mềm rồi nấu với cháo.
+Cháo bò khoai tây|8|2|cháo,thịt bò,khoai tây|Khoai tây hấp nghiền lợn cợn, bò băm nhuyễn nấu chín tới, thêm 1 thìa dầu ăn.|e
+Cháo gà hạt sen|8|2|cháo,thịt gà,hạt sen|Hầm hạt sen bỏ tim tới khi bở, nghiền nát. Nấu với gà băm.
+Cháo tôm bí đỏ|8|2|cháo,tôm,bí đỏ|Tôm bỏ vỏ và chỉ đen, băm nhuyễn, nấu chín kỹ với cháo và bí nghiền.
+Cháo cá hồi súp lơ|8|2|cháo,cá hồi,súp lơ|Hấp cá, gỡ xương, dầm nhỏ. Súp lơ hấp mềm, nghiền phần bông.|e
+Cháo đậu xanh thịt heo|8|2|cháo,đậu xanh,thịt heo|Ngâm đậu xanh cà vỏ, hầm nhừ cùng gạo, thêm thịt băm nấu chín.
+Cháo lươn cà rốt|8|2|cháo,lươn,cà rốt|Làm sạch nhớt lươn, hấp chín, gỡ hết xương, băm nhỏ rồi nấu với cháo.|e
+Cháo chim cút hạt sen|8|2|cháo,chim cút,hạt sen|Hầm chim cút, gỡ thịt và lọc kỹ xương vụn. Hạt sen hầm bở, nghiền nát.
+Cháo gan gà khoai lang|8|2|cháo,gan gà,khoai lang|Gan luộc chín kỹ, nghiền mịn. Giàu sắt và vitamin A, chỉ nên ăn 1 lần mỗi tuần.
+Súp gà bắp xay|8|2|thịt gà,bắp,trứng|Xay bắp rồi lọc bỏ vỏ. Nấu với gà xé băm nhỏ, đổ trứng khuấy tới khi chín hẳn.
+Súp bí đỏ phô mai|8|1|bí đỏ,phô mai,khoai tây|Nấu mềm bí và khoai, xay mịn. Tắt bếp rồi khuấy tan 1 miếng phô mai.|e
+Cháo thịt bò cải bó xôi|9|2|cháo,thịt bò,cải bó xôi|Bò băm nấu chín với cháo, thêm lá cải băm nhỏ, đun thêm 3 phút.
+Cháo cua mồng tơi|9|2|cháo,cua,mồng tơi|Dùng thịt cua đã nhặt kỹ vỏ vụn. Nấu với cháo và lá mồng tơi băm.
+Cháo cá chép đậu xanh|9|2|cháo,cá chép,đậu xanh|Cá chép nhiều xương dăm: hấp, gỡ kỹ rồi rây lại. Nấu với đậu xanh hầm nhừ.
+Cháo nấm rơm thịt gà|9|2|cháo,thịt gà,nấm rơm|Nấm băm thật nhỏ, xào chín với gà băm rồi nấu cùng cháo.
+Cháo tôm rau dền|9|2|cháo,tôm,rau dền|Tôm băm nấu chín kỹ, thêm lá rau dền băm nhỏ.
+Cháo óc chó nghiền bí đỏ|9|2|cháo,óc chó,bí đỏ|Xay óc chó thành bột thật mịn, khuấy tan trong cháo bí đỏ. Không để mảnh hạt.|e
+Cháo thịt bằm trứng|10|3|cháo,thịt heo,trứng|Cháo đặc nguyên hạt nấu với thịt băm. Đánh trứng vào, khuấy chín hẳn.|e
+Cháo bò cà rốt|10|3|cháo,thịt bò,cà rốt|Cháo đặc nguyên hạt, bò băm, cà rốt thái hạt lựu nhỏ nấu mềm.
+Cháo gà nấm hương|10|3|cháo,thịt gà,nấm hương|Gà xé rồi băm ngắn, nấm hương băm nhỏ, xào thơm và nấu với cháo đặc.
+Cháo cá hồi khoai tây|10|3|cháo,cá hồi,khoai tây|Áp chảo cá hồi chín, dầm nhỏ, kiểm tra xương. Khoai thái hạt lựu nấu mềm.|e
+Cháo lươn đậu xanh|10|3|cháo,lươn,đậu xanh|Lươn hấp gỡ xương, xào sơ với hành. Nấu với cháo đậu xanh đặc.|e
+Cháo tôm mướp|10|3|cháo,tôm,mướp|Tôm băm nhỏ xào chín, mướp thái nhỏ nấu mềm với cháo.
+Cháo hàu cà rốt|10|3|cháo,hàu,cà rốt|Hàu rửa sạch, băm nhỏ, nấu sôi kỹ ít nhất 5 phút với cháo. Hàu giàu kẽm.
+Cháo ếch hành lá|10|3|cháo,ếch|Luộc đùi ếch chín kỹ, gỡ hết xương, băm nhỏ, xào thơm rồi nấu với cháo.
+Cháo vịt đậu xanh|10|3|cháo,vịt,đậu xanh|Dùng thịt ức vịt bỏ da, hầm mềm, xé rồi băm ngắn.
+Cháo tim heo cà rốt|10|3|cháo,tim heo,cà rốt|Tim heo luộc chín kỹ, băm nhỏ, xào thơm rồi nấu với cháo và cà rốt.
+Cháo trứng su su|10|3|cháo,trứng,su su|Su su thái hạt lựu nấu mềm trong cháo, cho trứng vào khuấy chín hẳn.
+Cháo cá basa bí đỏ|10|3|cháo,cá basa,bí đỏ|Hấp cá, gỡ xương, dầm nhỏ. Bí thái hạt lựu nấu mềm.
+Cháo sườn heo củ cải|11|3|cháo,thịt heo,củ cải|Hầm sườn thật mềm, gỡ thịt băm nhỏ và lọc xương vụn. Củ cải thái nhỏ.
+Cháo nghêu|12|3|cháo,nghêu|Nghêu luộc há miệng, lấy ruột băm nhỏ, nấu sôi lại với cháo. Bỏ con không há miệng.
+Cháo ghẹ bắp|12|3|cháo,ghẹ,bắp|Nhặt kỹ vỏ vụn trong thịt ghẹ. Bắp bào mỏng rồi băm, nấu thật mềm.
+Cháo bò đậu Hà Lan|12|3|cháo,thịt bò,đậu hà lan|Đậu nấu mềm, dầm dẹp từng hạt để tránh hóc. Nấu với bò băm.
+Cháo yến mạch thịt bò nấm|12|3|yến mạch,thịt bò,nấm rơm|Yến mạch nấu với nước dùng 5 phút, thêm bò băm và nấm băm đã xào.|e
+Cháo yến mạch trứng phô mai|12|3|yến mạch,trứng,phô mai|Nấu yến mạch, đánh trứng vào khuấy chín, tắt bếp rồi trộn phô mai.|e
+Súp cua trứng|12|3|cua,trứng,bắp|Nước dùng gà nhạt, thịt cua, bắp xay, làm sánh bằng bột bắp. Đánh trứng vào khuấy chín.
+Súp bò khoai tây cà chua|12|3|thịt bò,khoai tây,cà chua|Bò băm xào với cà chua, hầm cùng khoai thái nhỏ tới khi mềm rục.
+Súp kem gà nấm|12|3|thịt gà,nấm hương,sữa,khoai tây|Xào gà và nấm băm, nấu với khoai nghiền và sữa tươi không đường cho sánh.|e
+Súp lươn nghệ|12|3|lươn,khoai môn|Lươn gỡ kỹ xương, nấu với khoai môn nghiền và chút nghệ.|e
+#com
+Cơm nát thịt bằm bí đỏ|10|3|cơm,thịt heo,bí đỏ|Cơm nấu nhiều nước cho mềm. Xào thịt băm với bí thái nhỏ, thêm nước cho sệt rồi rưới lên.
+Cơm nát cá lóc cà chua|10|3|cơm,cá lóc,cà chua|Hấp cá gỡ xương, dầm nhỏ, sốt với cà chua bỏ vỏ.
+Cơm nát gà cà rốt|10|3|cơm,thịt gà,cà rốt|Gà băm om mềm với cà rốt thái hạt lựu và nước luộc gà.
+Nui sao thịt bằm|10|3|nui,thịt heo,cà chua|Luộc nui nhỏ thật mềm, trộn với sốt cà chua thịt băm.
+Miến gà su su|10|3|miến,thịt gà,su su|Cắt miến thành đoạn 1–2 cm, nấu mềm với gà băm và su su thái nhỏ.
+Bún thịt bằm mướp|10|3|bún,thịt heo,mướp|Cắt bún thành đoạn ngắn, nấu mềm với thịt băm và mướp.
+Mì trứng cải thảo thịt bò|10|3|mì,thịt bò,cải thảo|Bẻ vụn mì, nấu mềm. Thêm bò băm và cải thảo thái sợi ngắn.
+Phở gà băm|11|3|phở,thịt gà|Cắt bánh phở 1–2 cm, gà xé băm ngắn, chan nước dùng nhạt nấu riêng cho bé.
+Phở bò băm|11|3|phở,thịt bò|Cắt ngắn bánh phở, bò băm nhúng nước dùng nhạt đang sôi tới khi chín hẳn.
+Cơm tôm mướp|12|3|cơm,tôm,mướp|Tôm băm nhỏ xào chín, om với mướp cho ra nước ngọt rồi rưới lên cơm mềm.
+Cơm lươn đậu que|12|3|cơm,lươn,đậu que|Lươn gỡ xương xào thơm. Đậu que luộc mềm, thái lát thật mỏng.|e
+Cơm gà cải thảo|12|3|cơm,thịt gà,cải thảo|Gà băm xào mềm với cải thảo thái nhỏ, thêm nước cho ướt cơm.
+Cơm bò súp lơ|12|3|cơm,thịt bò,súp lơ|Bò băm ướp dầu ăn cho mềm, xào nhanh tới chín. Súp lơ hấp mềm cắt nhỏ.
+Cơm heo khoai tây|12|3|cơm,thịt heo,khoai tây|Om thịt băm với khoai thái hạt lựu tới khi khoai mềm bở.
+Cơm cá hồi rau củ|12|3|cơm,cá hồi,cà rốt,súp lơ|Áp chảo cá chín, dầm nhỏ, trộn cơm mềm với cà rốt và súp lơ hấp.|e
+Cơm trứng cà chua|12|3|cơm,trứng,cà chua|Xào cà chua thành sốt, đánh trứng vào đảo chín hẳn, rưới lên cơm.
+Cơm thịt bằm bắp cải sốt cà|12|3|cơm,thịt heo,bắp cải,cà chua|Bắp cải thái sợi ngắn, om mềm với thịt băm và sốt cà.
+Cơm đậu phụ thịt bằm|12|3|cơm,đậu phụ,thịt heo|Sốt thịt băm với nước dùng, thả đậu phụ non dầm nhỏ.
+Cơm chim cút hạt sen|12|3|cơm,chim cút,hạt sen|Thịt chim cút lọc hết xương băm nhỏ, om với hạt sen hầm bở đã dầm.
+Nui bò cải thảo|12|3|nui,thịt bò,cải thảo|Luộc nui mềm, trộn bò băm xào và cải thảo thái nhỏ.
+Nui sốt kem phô mai bí đỏ|12|3|nui,bí đỏ,phô mai,sữa|Xay bí hấp với sữa tươi không đường, đun nóng, tan phô mai rồi trộn nui.|e
+Nui tôm súp lơ|12|3|nui,tôm,súp lơ|Tôm băm nhỏ, súp lơ hấp mềm cắt nhỏ, trộn với nui và chút dầu ô liu.
+Mì Ý sốt bò bằm|12|3|mì,thịt bò,cà chua,cà rốt|Luộc mì thật mềm, cắt 2 cm. Sốt bò băm hầm với cà chua và cà rốt bào.|e
+Bún cá cà chua|12|3|bún,cá lóc,cà chua|Gỡ kỹ xương cá, nấu nước ngọt với cà chua. Cắt ngắn bún.
+Bún riêu tôm nhạt|12|3|bún,tôm,trứng,cà chua|Trộn tôm xay với trứng, hấp hoặc thả vào nước cho đông lại. Dầm nhỏ khi ăn.
+Miến lươn cà rốt|12|3|miến,lươn,cà rốt|Lươn gỡ xương, miến cắt ngắn nấu mềm, cà rốt bào nhỏ.
+Hủ tiếu thịt bằm|12|3|hủ tiếu,thịt heo,củ cải|Nước hầm xương nhạt, hủ tiếu cắt ngắn, thịt băm chín kỹ.
+Bánh canh cua|14|4|bánh canh,cua,cà rốt|Cắt sợi bánh canh thành khúc 1 cm vì sợi trơn và dai. Nhặt kỹ vỏ cua.
+Cơm chiên trứng rau củ|14|4|cơm,trứng,cà rốt,đậu que|Chiên cơm mềm với ít dầu, trứng chín hẳn, rau củ thái nhỏ luộc mềm trước.|e
+Cơm chiên gà phô mai|14|4|cơm,thịt gà,phô mai|Đảo cơm mềm với gà băm chín, tắt bếp rồi trộn phô mai.|e
+Cơm cuộn trứng|14|4|cơm,trứng,cà rốt|Tráng trứng mỏng chín kỹ, cuộn cơm mềm trộn cà rốt bào, cắt khoanh nhỏ.
+Cơm nắm cá hồi rong biển|15|4|cơm,cá hồi,rong biển|Trộn cá hồi chín với cơm mềm và rong biển nghiền vụn, nắm viên nhỏ, dầm nhẹ khi ăn.|e
+Mì xào bò cải ngọt|15|4|mì,thịt bò,cải ngọt|Luộc mềm mì rồi cắt ngắn, xào ít dầu với bò băm và cải thái nhỏ.
+Nui xào gà cà chua|15|4|nui,thịt gà,cà chua|Nui xoắn luộc mềm, gà cắt miếng nhỏ 0,5 cm, đảo với sốt cà chua.
+Phở xào trứng cải xanh|18|4|phở,trứng,cải xanh|Cắt ngắn bánh phở, đảo với trứng chín kỹ và cải băm.
+Cơm cà ri gà khoai lang|18|4|cơm,thịt gà,khoai lang,dừa|Cà ri nhạt không cay, hầm gà với khoai lang và ít nước cốt dừa.|e
+Bún bò nhạt cho bé|18|4|bún,thịt bò,cà rốt|Nấu nồi nước dùng riêng không cay, bò thái mỏng băm ngắn hầm mềm.
+Bánh cuốn thịt nấm|18|4|bánh cuốn,thịt heo,nấm hương|Cắt miếng 1 cm, chấm nước dùng thay nước mắm. Bỏ mộc nhĩ dai.
+Bánh mì trứng ốp chín|18|4|bánh mì,trứng|Dùng ruột bánh mì mềm, trứng chiên chín cả lòng đỏ, cắt miếng nhỏ.|e
+Cơm sườn hầm mềm|18|4|cơm,thịt heo,cà rốt|Hầm sườn nhừ, gỡ thịt cắt nhỏ, lọc xương rồi trộn với cơm và cà rốt.
+#man
+Thịt bằm hấp trứng|10|3|thịt heo,trứng|Trộn thịt băm với trứng và ít nước, hấp 20 phút tới khi chín hẳn.|e
+Đậu phụ non sốt thịt bằm|10|3|đậu phụ,thịt heo|Xào thịt băm, thêm nước dùng, thả đậu phụ và đun nhỏ lửa 5 phút.
+Cá lóc hấp dầm|10|3|cá lóc|Hấp cá với gừng và hành, gỡ sạch xương, dầm nhỏ với nước hấp.
+Trứng hấp sữa|10|3|trứng,sữa|Đánh trứng với sữa, lọc qua rây, hấp lửa nhỏ tới khi đông hẳn.|e
+Gà viên hấp mềm|10|3|thịt gà,cà rốt|Xay gà với cà rốt và 1 thìa bột bắp, viên nhỏ, hấp chín. Dầm ra khi ăn.
+Thịt bò viên sốt cà|11|3|thịt bò,cà chua|Trộn bò xay với ít khoai nghiền cho mềm, viên nhỏ, om sốt cà. Dầm ra khi ăn.|e
+Thịt kho trứng cút nhạt|12|3|thịt heo,trứng cút|Hầm thịt thật mềm, kho nhạt với nước dừa. Trứng cút phải dầm hoặc cắt tư, không để nguyên quả.|e
+Cá hồi áp chảo|12|3|cá hồi|Áp chảo chín kỹ hai mặt với ít dầu, gỡ xương, dầm miếng nhỏ.|e
+Cá hồi sốt cam|12|3|cá hồi,cam|Áp chảo cá, đun nước cam cho hơi sánh rồi rưới lên. Không thêm đường.|e
+Cá basa kho nhạt|12|3|cá basa,cà chua|Kho với cà chua và rất ít nước mắm, gỡ xương trước khi ăn.
+Cá diêu hồng sốt cà|12|3|cá diêu hồng,cà chua|Chiên sơ hoặc hấp cá, gỡ xương kỹ, om với sốt cà.
+Chả cá lóc thì là|12|3|cá lóc,trứng|Quết cá xay với trứng và thì là, dàn mỏng, áp chảo chín kỹ rồi cắt nhỏ.
+Tôm bằm sốt cà chua|12|3|tôm,cà chua|Tôm băm nhỏ, om chín với sốt cà chua.
+Tôm rim mềm nhạt|12|3|tôm|Tôm băm hạt lựu nhỏ, rim với nước và dầu, dùng rất ít nước mắm.
+Gà xé om nấm|12|3|thịt gà,nấm rơm|Đùi gà bỏ da hầm mềm, xé rồi cắt ngắn ngang thớ, om với nấm băm.
+Gà sốt bí đỏ|12|3|thịt gà,bí đỏ|Om gà băm với bí đỏ tới khi bí tan thành sốt.
+Bò bằm xào cà rốt|12|3|thịt bò,cà rốt|Ướp bò với dầu ăn, xào chín, cà rốt bào nhỏ cho mềm nhanh.
+Bò hầm khoai tây cà rốt|12|3|thịt bò,khoai tây,cà rốt|Hầm bò bắp tới khi dầm được bằng nĩa, cắt vụn ngang thớ.|e
+Bò sốt phô mai|12|3|thịt bò,phô mai,sữa|Xào bò băm chín, thêm sữa và phô mai đun tan thành sốt.|e
+Heo bằm sốt nấm|12|3|thịt heo,nấm rơm|Xào thịt với nấm băm, thêm nước dùng cho sệt.
+Thịt viên hấp bí đỏ|12|3|thịt heo,bí đỏ|Trộn thịt xay với bí nghiền, hấp chín, dầm nhỏ khi ăn.
+Chả trứng rau củ|12|3|trứng,cà rốt,hành tây|Trộn trứng với rau củ băm, chiên hoặc hấp chín hẳn, cắt miếng nhỏ.|e
+Trứng cuộn phô mai|12|3|trứng,phô mai|Tráng trứng mỏng, đặt phô mai, cuộn lại, chín kỹ rồi cắt khoanh nhỏ.|e
+Trứng bác cải bó xôi|12|3|trứng,cải bó xôi|Đảo trứng với lá cải băm tới khi chín hẳn, không để lòng đào.
+Đậu phụ nhồi thịt sốt cà|12|3|đậu phụ,thịt heo,cà chua|Nhồi thịt băm vào đậu phụ, hấp chín rồi om sốt cà, dầm nhỏ.
+Lươn om nghệ|12|3|lươn|Lươn hấp gỡ xương, om với nghệ và hành tới khi sệt.|e
+Chim cút hầm gỡ thịt|12|3|chim cút,hạt sen|Hầm nhừ, gỡ thịt và lọc hết xương nhỏ, hạt sen dầm nát.
+Vịt hầm khoai sọ|12|3|vịt,khoai sọ|Vịt bỏ da, hầm mềm, băm nhỏ. Khoai sọ hầm bở, dầm nhẹ.|e
+Gan gà áp chảo dầm|12|3|gan gà,hành tây|Ngâm sạch, áp chảo chín kỹ, dầm mịn. Giàu sắt, chỉ nên ăn 1 lần mỗi tuần.
+Chà bông cá hồi nhà làm|12|3|cá hồi|Hấp cá, gỡ xương, sao khô nhỏ lửa tới khi bông. Không nêm muối, rắc lên cơm hoặc cháo.|e
+Chà bông gà nhà làm|12|3|thịt gà|Luộc ức gà, giã tơi, sao khô nhỏ lửa. Rắc ít một và trộn ướt để bé khỏi sặc.
+Tàu hũ ky om thịt|14|4|đậu phụ,thịt heo|Ngâm mềm, thái sợi ngắn, om với thịt băm tới khi thật mềm.
+Mực bằm viên hấp|15|4|mực,thịt heo|Xay nhuyễn mực với thịt heo cho bớt dai, viên nhỏ hấp chín, cắt nhỏ khi ăn.
+Chả tôm đậu phụ|14|4|tôm,đậu phụ,trứng|Trộn tôm xay với đậu phụ và trứng, áp chảo miếng mỏng chín kỹ.
+Gà áp chảo miếng mềm|14|4|thịt gà|Dùng thịt đùi, áp chảo chín kỹ, cắt miếng khoảng 0,5–1 cm.
+Cánh gà hầm rút xương|15|4|thịt gà,nấm hương|Hầm mềm, rút hết xương và sụn, cắt nhỏ.
+Thịt heo luộc thái sợi|14|4|thịt heo|Chọn nạc vai mềm, luộc kỹ, thái mỏng ngang thớ rồi cắt sợi ngắn.
+Thịt kho đậu phụ|14|4|thịt heo,đậu phụ|Kho nhạt, thịt hầm mềm cắt nhỏ, đậu phụ cắt khối 1 cm.
+Cá basa tẩm bột nướng|15|4|cá basa,bánh mì,trứng|Nhúng trứng, lăn vụn bánh mì, nướng chín. Kiểm tra xương, cắt miếng nhỏ.|e
+Bò cuộn nấm kim châm|18|4|thịt bò,nấm kim châm|Nấm cắt thật ngắn vì sợi dai, bò thái mỏng. Hấp chín rồi cắt nhỏ.
+Bò kho nhạt|18|4|thịt bò,cà rốt|Hầm nhừ bò với cà rốt, không cay, cắt nhỏ ngang thớ.|e
+Sườn non rim cà chua|18|4|thịt heo,cà chua|Hầm nhừ sườn rồi rim với cà chua, gỡ xương trước khi ăn.|e
+Chả lá lốt nhà làm|18|4|thịt bò,lá lốt|Băm nhuyễn cả lá lốt trộn với thịt, áp chảo miếng mỏng chín kỹ.
+Trứng đúc thịt|18|4|trứng,thịt heo|Trộn trứng với thịt băm đã xào chín, chiên chín hẳn, cắt miếng nhỏ.|e
+#canh
+Canh bí đỏ thịt bằm|10|3|bí đỏ,thịt heo|Bí thái nhỏ nấu mềm với thịt băm.
+Canh rau ngót thịt bằm|10|3|rau ngót,thịt heo|Vò và băm nhỏ lá, nấu với thịt băm.
+Canh mồng tơi tôm|10|3|mồng tơi,tôm|Tôm băm nhỏ, chỉ lấy lá mồng tơi, băm nhỏ rồi nấu mềm.
+Canh bí xanh tôm|10|3|bí xanh,tôm|Bí bỏ ruột thái nhỏ, nấu trong với tôm băm.
+Canh cà rốt khoai tây|10|3|cà rốt,khoai tây,thịt heo|Hầm với xương hoặc thịt băm tới khi củ mềm bở.
+Canh cải ngọt thịt bằm|10|3|cải ngọt,thịt heo|Lấy phần lá non, băm nhỏ, nấu mềm với thịt.
+Canh đậu phụ cà chua|10|3|đậu phụ,cà chua|Đậu phụ non cắt nhỏ, cà chua bỏ vỏ, nấu sôi 5 phút.
+Canh su su cà rốt|10|3|su su,cà rốt,thịt gà|Củ thái hạt lựu, nấu mềm với gà băm.
+Canh trứng cà chua|12|3|trứng,cà chua|Nấu cà chua mềm, đổ trứng khuấy đều tới khi chín hẳn.
+Canh cua mồng tơi|12|3|cua,mồng tơi|Lọc kỹ nước cua, nấu nhỏ lửa cho riêu nổi, thêm lá băm.
+Canh rau dền tôm|12|3|rau dền,tôm|Lấy lá non băm nhỏ, nấu với tôm băm.
+Canh cá lóc cà chua|12|3|cá lóc,cà chua|Gỡ hết xương cá trước khi cho vào canh, nêm rất nhạt.
+Canh mướp nấm rơm|12|3|mướp,nấm rơm|Mướp thái nhỏ, nấm băm, nấu mềm.
+Canh cải bó xôi bò bằm|12|3|cải bó xôi,thịt bò|Bò băm khuấy tan trong nước nguội rồi đun, thêm lá cải băm.
+Canh bắp cải thịt bằm|12|3|bắp cải,thịt heo|Thái sợi ngắn, nấu thật mềm.
+Canh cải thảo gà|12|3|cải thảo,thịt gà|Gà băm nấu nước ngọt, cải thảo thái nhỏ nấu mềm.
+Canh rong biển đậu phụ|12|3|rong biển,đậu phụ|Ngâm xả rong biển nhiều lần cho bớt mặn, cắt vụn, nấu với đậu phụ non.
+Canh củ dền sườn heo|12|3|củ dền,thịt heo,cà rốt|Hầm mềm củ, gỡ thịt sườn cắt nhỏ. Phân có thể đỏ sau khi ăn củ dền, đó là bình thường.
+Canh khoai môn tôm|12|3|khoai môn,tôm|Khoai môn hầm bở, dầm nhẹ, tôm băm nhỏ.|e
+Canh nghêu cải xanh|14|4|nghêu,cải xanh|Băm nhỏ nghêu đã luộc há miệng, cải thái nhỏ.
+Canh chua cá nhạt|18|4|cá diêu hồng,cà chua,thơm|Nấu không cay, ít chua, gỡ hết xương cá, thơm băm nhỏ.
+Canh củ sen hầm|18|4|củ sen,thịt heo|Hầm nhừ củ sen, thái hạt lựu nhỏ vì củ còn giòn dễ hóc.
+#rau
+Bí đỏ hấp nghiền|6|1|bí đỏ|Hấp mềm, tán mịn, pha loãng bằng nước hấp.
+Súp lơ nghiền sữa|6|1|súp lơ,khoai tây|Hấp mềm, xay với khoai tây và sữa bé đang uống.
+Cà rốt hấp thanh mềm|8|3|cà rốt|Cắt thanh cỡ ngón tay, hấp tới khi bóp nhẹ là nát để bé tự cầm.
+Khoai lang hấp thanh mềm|8|3|khoai lang|Hấp mềm, cắt thanh cho bé tự cầm, ngồi cạnh bé khi ăn.
+Khoai tây nghiền bơ sữa|10|2|khoai tây,sữa|Nghiền khoai nóng với sữa và chút bơ lạt.|e
+Su su cà rốt luộc mềm|10|3|su su,cà rốt|Luộc mềm nhừ, cắt hạt lựu hoặc thanh mềm.
+Súp lơ hấp mềm|10|3|súp lơ|Hấp mềm phần bông, tách miếng nhỏ, trộn chút dầu ô liu.
+Bí ngòi áp chảo|12|3|bí ngòi|Thái lát mỏng, áp chảo mềm rồi cắt nhỏ.
+Cải thìa xào mềm|12|3|cải thìa|Lấy lá, thái sợi ngắn ngang thớ, xào mềm với dầu.
+Bắp cải luộc trứng dầm|12|3|bắp cải,trứng|Thái nhỏ bắp cải luộc mềm, trộn trứng luộc chín dầm nát.
+Đậu que xào thịt bằm|12|3|đậu que,thịt heo|Luộc mềm đậu, thái lát mỏng, xào với thịt băm.
+Cà tím hấp dầm|12|3|cà tím,thịt heo|Hấp mềm, bỏ vỏ, dầm với thịt băm xào.
+Rau củ sốt phô mai|12|3|súp lơ,cà rốt,phô mai|Hấp mềm rau củ, trộn phô mai tan chảy.|e
+Đậu bắp luộc mềm|14|4|đậu bắp|Luộc mềm, cắt khoanh mỏng, bỏ phần cuống cứng.
+Rau muống băm xào|18|4|rau muống|Chỉ lấy lá và ngọn non, luộc mềm, băm nhỏ rồi xào.
+Salad khoai tây trứng|18|4|khoai tây,trứng,sữa chua|Trộn khoai và trứng luộc dầm nhỏ với sữa chua không đường thay mayonnaise.|e
+#phu
+Chuối nghiền|6|1|chuối|Chọn chuối chín kỹ, nghiền mịn bằng nĩa.
+Bơ nghiền sữa|6|1|bơ|Nghiền bơ chín với sữa bé đang uống.|e
+Táo hấp nghiền|6|1|táo|Gọt vỏ, hấp mềm rồi nghiền. Táo sống miếng cứng dễ gây hóc.
+Lê hấp nghiền|6|1|lê|Gọt vỏ, hấp mềm, nghiền mịn, hợp khi bé hơi táo.
+Đu đủ chín dầm|6|1|đu đủ|Bỏ hết hạt, dầm nhuyễn.
+Xoài chín dầm|7|2|xoài|Chọn xoài ngọt, bỏ xơ, dầm nhuyễn.
+Sữa chua không đường|8|1|sữa chua|Chọn loại nguyên kem không đường.
+Sữa chua xoài|8|2|sữa chua,xoài|Trộn sữa chua không đường với xoài dầm.
+Sữa chua chuối yến mạch|9|2|sữa chua,chuối,yến mạch|Ngâm yến mạch với sữa chua trong tủ lạnh qua đêm, thêm chuối dầm.|e
+Thanh long cắt nhỏ|10|3|thanh long|Cắt miếng nhỏ mềm. Loại ruột đỏ có thể làm phân và nước tiểu đỏ.
+Phô mai miếng mềm|10|3|phô mai|Chọn loại tiệt trùng ít muối, cắt miếng mỏng nhỏ.|e
+Bánh chuối yến mạch áp chảo|10|3|chuối,yến mạch,trứng|Trộn chuối nghiền, yến mạch và trứng, áp chảo miếng mỏng chín kỹ.|e
+Dưa hấu bỏ hạt|10|3|dưa hấu|Bỏ hết hạt, cắt miếng nhỏ mềm.
+Bánh khoai lang trứng|10|3|khoai lang,trứng|Trộn khoai nghiền với trứng, áp chảo miếng dẹt chín kỹ.|e
+Bánh pancake bí đỏ|10|3|bí đỏ,trứng,bột mì|Trộn bí nghiền, trứng và bột mì, áp chảo không đường.|e
+Kiwi dầm sữa chua|10|3|kiwi,sữa chua|Bỏ lõi trắng cứng, dầm kiwi chín với sữa chua không đường.
+Trứng luộc dầm bơ|10|3|trứng,bơ|Luộc trứng chín hẳn, dầm với bơ chín cho mềm và ẩm.|e
+Sữa chua việt quất|12|3|sữa chua,việt quất|Dầm dẹp từng quả việt quất trước khi trộn.
+Sinh tố bơ sữa|12|1|bơ,sữa|Xay bơ với sữa tươi không đường, không thêm sữa đặc.|e
+Sinh tố chuối bơ đậu phộng|12|1|chuối,đậu phộng,sữa|Xay chuối và sữa với 1 thìa cà phê bơ đậu phộng mịn không đường.|e
+Sữa chua uống dâu|12|1|sữa chua,dâu tây|Xay dâu chín với sữa chua không đường.
+Bánh mì sandwich bơ đậu phộng|12|3|bánh mì,đậu phộng|Quét bơ đậu phộng mịn thật mỏng, bỏ viền cứng, cắt miếng nhỏ.|e
+Bánh mì nướng bơ quả|12|3|bánh mì,bơ|Phết bơ nghiền lên bánh mì mềm, cắt que hoặc miếng nhỏ.|e
+Bánh mì phô mai trứng|12|3|bánh mì,phô mai,trứng|Nhúng bánh vào trứng, áp chảo chín kỹ với phô mai, cắt nhỏ.|e
+Quýt tách múi bỏ màng|12|3|quýt|Bỏ hạt và màng dai, cắt nhỏ từng múi.
+Cam bỏ màng cắt nhỏ|12|3|cam|Lấy tép cam, bỏ hạt và màng, tốt hơn uống nước cam.
+Nho cắt tư|12|3|nho|Luôn bỏ vỏ và hạt, cắt dọc làm tư. Không cho bé ăn nho nguyên quả.
+Dâu tây cắt nhỏ|12|3|dâu tây|Rửa kỹ, cắt nhỏ hoặc dầm.
+Khoai lang trộn sữa chua|12|3|khoai lang,sữa chua|Nghiền khoai hấp trộn với sữa chua không đường.|e
+Khoai lang phô mai nướng|12|3|khoai lang,phô mai|Trộn khoai nghiền với phô mai, nướng hoặc áp chảo miếng dẹt.|e
+Bánh flan chuối không đường|12|1|trứng,sữa,chuối|Xay chuối với trứng và sữa, lọc, hấp chín hẳn. Không cần đường.|e
+Chè đậu xanh hạt sen nhạt|12|3|đậu xanh,hạt sen|Hầm nhừ và dầm nát, tạo ngọt bằng chuối hoặc khoai lang, không cho đường.
+Bánh chuối hấp|12|3|chuối,bột gạo,dừa|Trộn chuối nghiền với bột gạo và ít nước cốt dừa, hấp chín, cắt mỏng.|e
+Bánh yến mạch táo|12|3|yến mạch,táo,trứng|Trộn táo bào hấp mềm với yến mạch và trứng, áp chảo chín.
+Muffin rau củ phô mai|14|4|bột mì,trứng,phô mai,cà rốt|Trộn cà rốt bào, nướng khuôn nhỏ, bẻ miếng khi ăn.|e
+Bánh bao nhỏ nhân thịt|14|4|bột mì,thịt heo|Xé nhỏ, bỏ phần vỏ khô, kèm nước vì bánh dễ dính họng.|e
+Chả cuốn bánh tráng hấp|18|4|bánh tráng,thịt heo,cà rốt|Hấp thay vì chiên, cắt khúc 1 cm, bánh tráng phải thật mềm.
+Bánh khoai môn hấp|15|4|khoai môn,bột gạo,thịt heo|Hấp chín mềm, cắt miếng nhỏ.|e
+Bánh rau củ nướng|15|4|khoai tây,cà rốt,trứng,phô mai|Bào rau củ, trộn trứng và phô mai, nướng miếng dẹt mềm.|e
+Bánh đậu phụ chuối|12|3|đậu phụ,chuối,bột mì|Nghiền đậu phụ với chuối và bột mì, áp chảo miếng dẹt.
+Dưa lưới cắt mỏng|12|3|dưa lưới|Chọn trái chín mềm, cắt lát mỏng rồi cắt nhỏ.
+Mận hấp bỏ hạt|12|2|mận|Hấp mềm, bỏ vỏ và hạt, dầm nhỏ, hợp khi bé táo bón.`.split('\n').forEach(l=>{if(l[0]==='#'){c=l.slice(1);return}const [n,m,th,g,how,x]=l.split('|');o.push({n,c,m:+m,th:+th,g:g.split(','),how,e:x==='e'})});return o})();
+const MONIX=Object.fromEntries(MON.map(m=>[nrm(m.n),m]));['Cơm nát','Cơm mềm'].forEach(n=>MONIX[nrm(n)]={n,g:['cơm'],base:1});
+const MNS=[['sang','Bữa sáng','07:30','AD'],['ps','Bữa phụ sáng','10:00','BP'],['trua','Bữa trưa','11:30','AD'],['pc','Bữa phụ chiều','15:30','BP'],['toi','Bữa tối','18:00','AD']];
+const MNFR=['chuối','bơ','táo','lê','đu đủ','xoài','thanh long','dưa hấu','kiwi','việt quất','dâu tây','quýt','cam','nho','dưa lưới','mận','thơm','dừa'],MNTB=['hủ tiếu','khoai sọ','đậu xanh'];
+const MNING=(()=>{const n={};MON.forEach(m=>m.g.forEach(g=>n[g]=(n[g]||0)+1));const G={dam:[],tb:[],rau:[],fr:[]};Object.keys(n).filter(g=>g!=='cơm'&&g!=='cháo').sort((a,b)=>n[b]-n[a]).forEach(g=>G[MNFR.includes(g)?'fr':g==='đậu bắp'?'rau':MNTB.includes(g)?'tb':fgrp(g)].push(g));return [['Đạm, trứng, sữa',G.dam],['Tinh bột',G.tb],['Rau củ, nấm',G.rau],['Trái cây',G.fr]]})();
+/* đánh dấu cần tránh một thứ thì tránh luôn thứ cùng họ */
+const MNFAM=[['trung','long do','trung cut','trung ga'],['sua','sua chua','pho mai','yaourt'],['tom','cua','ghe','tom kho'],['muc','ngheu','hau','so'],['mi','banh mi','bot mi','nui','banh canh'],['dau phu','dau nanh','dau hu']];
+const MNALG=[['Trứng',/^trung/],['Sữa bò',/^(sua|pho mai)/],['Hải sản có vỏ',/^(tom|cua|ghe|muc|ngheu|hau)/],['Cá',/^ca (loc|hoi|basa|dieu|chep)/],['Đậu phộng',/^dau phong/],['Các loại hạt',/^oc cho/],['Đậu nành',/^dau phu/],['Lúa mì',/^(mi|banh mi|bot mi|nui)$/]];
+let mnTab='ngay',mnDate=dk(Date.now()),mnC='all',mnAge='fit',mnE=false,mnFull=false,mnIngO=false,mnN=24,mnKey='',mnPick=null;
+const mnCfg=()=>S.td||{},mnHave=()=>Array.isArray(mnCfg().have)?mnCfg().have:[];
+const mnAgeM=()=>{const a=ageDob();return a==null?13:a};
+const mnTho=b=>+((mnCfg().tho||{})[b])||(a=>a<8?1:a<10?2:a<18?3:4)(mnAgeM());
+const mnAdd=(d,n)=>dk(at(d,'12:00')+n*864e5);
+const mnL=(d,s)=>(((S.menu||{})[d]||{}).s||{})[s]||[];
+const mnFit=m=>{const k=Math.min(...BIDS.map(mnTho));return m.m<=Math.max(6,mnAgeM())&&m.th<=k&&(m.c==='phu'||m.th>=k-1)};
+const mnIngs=n=>{const m=MONIX[nrm(n)];return m?m.g:ingOf(n)};
+function mnBad(ings,b){const A=algOf(b);return ings.filter(g=>{const k=nrm(g);return A.some(a=>a===k||MNFAM.some(f=>f.includes(a)&&f.includes(k)))})}
+function mnNew(ings,K){const ks=Object.keys(K);return ings.filter(g=>{const k=nrm(g);return g!=='cơm'&&g!=='cháo'&&!K[k]&&!ks.some(x=>x.startsWith(k+' ')&&k!=='bo')})}
+/* thành phần nhà mình đã ăn quen: từ các bữa đã ghi + mục "đã ăn" ở Sức khỏe */
+function mnKnown(){const K=Object.assign({},ingState().K);const E=S.prof.eaten||{};BIDS.forEach(b=>(E[b]||[]).forEach(n=>n.split('/').forEach(x=>K[nrm(x)]=1)));return K}
+function mnTimes(){const L=[...slots('mi'),...slots('muoi')],h=s=>+s.time.slice(0,2)+(+s.time.slice(3))/60,o={};const f=(u,a,z)=>(L.find(s=>s.label.trim().toUpperCase().startsWith(u)&&h(s)>=a&&h(s)<z)||{}).time;
+ const R={sang:['AD',0,10.5],ps:['BP',0,12],trua:['AD',10.5,15],pc:['BP',12,24],toi:['AD',15,24]};MNS.forEach(([k,,t])=>{const x=f(...R[k]);o[k]={t:x||t,plan:x||''}});return o}
+function mnSave(d,s,undoMsg){if(!can('ghi')){toast('Bạn chưa có quyền ghi dữ liệu');return false}const old={},M=(S.menu||{})[d]||{d,s:{}};Object.keys(s).forEach(k=>old[k]=(M.s||{})[k]||[]);
+ S.menu=Object.assign({},S.menu,{[d]:{d,s:Object.assign({},M.s,s)}});commit({k:'menu',d,s});renderMenu();if(undoMsg)toast(undoMsg,()=>mnSave(d,old));return true}
+function mnCfgSave(o){if(!can('ghi')){toast('Bạn chưa có quyền ghi dữ liệu');return}S.td=Object.assign({},S.td,o,o.tho?{tho:Object.assign({},(S.td||{}).tho,o.tho)}:{});commit({k:'td',o});renderMenu()}
+/* bé nào ăn món này: món chứa thứ một bé cần tránh thì chỉ dành cho bé kia */
+function mnWho(n){const bad=BIDS.filter(b=>mnBad(mnIngs(n),b).length);return bad.length===2?null:bad.length?{n,b:BIDS.find(b=>!bad.includes(b))}:{n}}
+function mnAddDish(d,s,n){const e=mnWho(n);if(!e){toast('Cả hai bé đang cần tránh '+mnBad(mnIngs(n),'mi').join(', '));return false}
+ if(mnL(d,s).some(x=>nrm(x.n)===nrm(n))){toast('Bữa này đã có món đó');return false}const ok=mnSave(d,{[s]:[...mnL(d,s),e]});if(ok)toast(e.b?'Đã thêm, chỉ cho '+bn(e.b)+' (bé kia cần tránh)':'Đã thêm “'+n+'”');return ok}
+function mnSug(d,s,plan){const K=mnPickK||mnKnown(),H=mnHave(),k=Math.min(...BIDS.map(mnTho)),near={},today=new Set();
+ for(let i=-3;i<=3;i++){const dd=mnAdd(d,i);MNS.forEach(([q])=>{if(!i&&q===s)return;((!i&&plan[q])||(plan.__w&&plan.__w[dd]&&plan.__w[dd][q])||mnL(dd,q)).forEach(x=>{near[nrm(x.n)]=(near[nrm(x.n)]||0)+1;const g=mnIngs(x.n);if(!i)g.forEach(y=>today.add(y));if(g.includes('gan gà'))near.__gan=1})})}
+ const best=f=>{let r=null,rs=-1e9;MON.forEach(m=>{if(!f(m)||!mnFit(m)||BIDS.some(b=>mnBad(m.g,b).length)||(near.__gan&&m.g.includes('gan gà')))return;
+  let v=Math.random()*4-5*(near[nrm(m.n)]||0)-2*mnNew(m.g,K).length-m.g.filter(g=>g!=='cơm'&&g!=='cháo'&&today.has(g)).length*1.5;
+  if(H.length)m.g.forEach(g=>{if(g!=='cơm'&&g!=='cháo')v+=H.includes(g)?3:-3});if(v>rs){rs=v;r=m}});if(r)r.g.forEach(g=>today.add(g));return r?[{n:r.n}]:[]};
+ if(s==='ps'||s==='pc')return best(m=>m.c==='phu');
+ if(s==='sang')return best(m=>m.c==='chao'||(m.c==='com'&&!/^Cơm/.test(m.n)));
+ if(k>=3&&Math.random()<.6){const a=best(m=>m.c==='man');if(a.length)return [{n:k>3?'Cơm mềm':'Cơm nát'},...a,...best(m=>m.c===(Math.random()<.75?'canh':'rau'))]}
+ return best(m=>k>=3?m.c==='com':m.c==='chao')}
+let mnPickK=null;
+function mnAuto(days,re){if(!can('ghi')){toast('Bạn chưa có quyền ghi dữ liệu');return}mnPickK=mnKnown();const W={},old={};let n=0;
+ days.forEach(d=>{const p={__w:W};MNS.forEach(([s])=>{if(mnL(d,s).length&&!re)return;p[s]=mnSug(d,s,p);if(p[s].length)n++});delete p.__w;Object.keys(p).forEach(s=>{if(!p[s].length)delete p[s]});W[d]=p});mnPickK=null;
+ if(!n){toast('Các bữa đã có món. Bấm ⟳ ở từng bữa để đổi món.');return}
+ days.forEach(d=>{if(!Object.keys(W[d]).length)return;old[d]={};Object.keys(W[d]).forEach(s=>old[d][s]=mnL(d,s));mnSave(d,W[d])});
+ toast('Đã gợi ý '+n+' bữa',()=>Object.keys(old).forEach(d=>mnSave(d,old[d])))}
+const mnDays=()=>{const t=new Date(at(mnDate,'12:00')),o=(t.getDay()+6)%7;return [...Array(7)].map((_,i)=>mnAdd(mnDate,i-o))};
+function mnAte(d,s,b,T0){const f=MNS.find(x=>x[0]===s),st=at(d,T0[s].t);return Object.values((S.days[d]||{}).items||{}).some(e=>e&&e.k==='an'&&e.b===b&&e.u===f[3]&&((e.plan&&e.plan===T0[s].plan)||Math.abs(e.t-st)<=75*6e4))}
+const mnTag=(t,c)=>'<span class="mntag '+(c||'')+'">'+esc(t)+'</span>';
+function mnWarn(ings,K){return BIDS.map(b=>[b,mnBad(ings,b)]).filter(x=>x[1].length).map(([b,g])=>mnTag(bn(b)+' cần tránh '+g.join(', '),'bad')).join('')+(g=>g.length?mnTag('Mới: '+g.join(', '),'new'):'')(mnNew(ings,K))}
+function renderMenu(){const el=$('#mnSlots');if(!el)return;const today=dk(Date.now()),T0=mnTimes(),H=mnHave(),days=mnDays(),q=nrm(($('#mnQ')||{}).value);
+ const ate=MNS.map(([s])=>BIDS.map(b=>mnAte(mnDate,s,b,T0)));
+ const key=JSON.stringify([mnTab,mnDate,today,days.map(d=>(S.menu||{})[d]),S.td,mnC,mnAge,mnE,mnFull,mnIngO,mnN,q,ate,T0,S.prof.allergy,S.prof.ingr,S.prof.eaten,S.prof.names,S.prof.dob,can('ghi'),loaded,Object.keys(S.days).length]);if(key===mnKey)return;mnKey=key;
+ const K=mnKnown(),w=can('ghi');
+ $('#mnTabs').innerHTML=[['ngay','Thực đơn'],['kho','Gợi ý '+MON.length+' món']].map(([k,n])=>'<button type="button" class="chip'+(mnTab===k?' on':'')+'" data-mntab="'+k+'" aria-pressed="'+(mnTab===k)+'">'+n+'</button>').join('');
+ $('#mnDayP').hidden=mnTab!=='ngay';$('#mnLibP').hidden=mnTab!=='kho';
+ $('#mnTho').innerHTML=BIDS.map(b=>'<label class="mntho" style="--bc:var(--'+b+')"><b>'+esc(bn(b))+'</b><select data-mntho="'+b+'"'+(w?'':' disabled')+' aria-label="Khả năng ăn thô của '+esc(bn(b))+'">'+THO.map(([v,n])=>'<option value="'+v+'"'+(+v===mnTho(b)?' selected':'')+'>'+n+'</option>').join('')+'</select></label>').join('');
+ if(mnTab==='ngay'){
+  const D=new Date(at(mnDate,'12:00'));$('#mnLab').textContent=(mnDate===today?'Hôm nay, ':['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'][D.getDay()]+', ')+ddmm(mnDate);
+  $('#mnWeek').innerHTML=days.map((d,i)=>{const n=MNS.filter(([s])=>mnL(d,s).length).length;return '<button type="button" data-mnd="'+d+'" class="'+(d===mnDate?'on':'')+(d===today?' td':'')+'" aria-label="'+ddmm(d)+', '+n+' trên 5 bữa đã có món"><small>'+['T2','T3','T4','T5','T6','T7','CN'][i]+'</small><b>'+(+d.slice(8))+'</b><i>'+MNS.map(([s])=>'<u class="'+(mnL(d,s).length?'f':'')+'"></u>').join('')+'</i></button>'}).join('');
+  $('#mnAuto').hidden=$('#mnAutoW').hidden=!w;
+  el.innerHTML=MNS.map(([s,n,,u],si)=>{const L=mnL(mnDate,s),A=ate[si];
+   return '<article class="mnslot'+(u==='BP'?' sub':'')+'"><header><h3>'+n+'</h3><time>'+T0[s].t+'</time>'+BIDS.map((b,i)=>A[i]?'<span class="mnate" style="--bc:var(--'+b+')">✓ '+esc(bn(b))+' đã ăn</span>':'').join('')+'</header>'+
+    L.map((x,i)=>{const g=mnIngs(x.n),m=MONIX[nrm(x.n)];return '<div class="mndish"><button type="button" class="mnn" data-mnview="'+esc(x.n)+'"><b>'+esc(x.n)+'</b>'+(m&&!m.base?'<small>'+esc(g.join(', '))+'</small>':'')+(m&&m.base?'':mnWarn(g,K))+'</button>'+(w?'<button type="button" class="mnb" data-mnb="'+s+'|'+i+'" style="--bc:'+(x.b?'var(--'+x.b+')':'var(--mute)')+'" title="Chạm để đổi: cả hai, riêng từng bé">'+esc(x.b?bn(x.b):'Cả hai')+'</button><button type="button" class="ib" data-mnrm="'+s+'|'+i+'" aria-label="Bỏ món '+esc(x.n)+'" title="Bỏ món">'+svg('del')+'</button>':x.b?'<span class="mnb" style="--bc:var(--'+x.b+')">'+esc(bn(x.b))+'</span>':'')+'</div>'}).join('')+
+    (L.length?'':'<p class="mnempty">Chưa có món</p>')+
+    (w?'<div class="mnact"><button type="button" class="btn ghost sm" data-mnadd="'+s+'">+ Chọn món</button><button type="button" class="btn ghost sm" data-mnre="'+s+'">'+(L.length?'⟳ Đổi món':'Gợi ý')+'</button>'+(s==='toi'&&!L.length&&mnL(mnDate,'trua').length?'<button type="button" class="btn ghost sm" data-mncopy>Giống bữa trưa</button>':'')+(L.length&&mnDate<=today&&!A.every(Boolean)?(L.some(x=>x.b)?BIDS.filter((b,i)=>!A[i]&&L.some(x=>!x.b||x.b===b)):[A[0]?'muoi':A[1]?'mi':'both']).map(b=>'<button type="button" class="btn sm" data-mnlog="'+s+'|'+b+'">'+(b==='both'?'Ghi vào bảng':'Ghi cho '+esc(bn(b)))+'</button>').join(''):'')+'</div>':'')+'</article>'}).join('');
+  return}
+ /* kho món */
+ $('#mnIng').innerHTML='<button type="button" class="mningh" data-mningo aria-expanded="'+mnIngO+'"><b>Nguyên liệu đang có</b><span>'+(H.length?esc(H.slice(0,4).join(', '))+(H.length>4?' +'+(H.length-4):''):'Chọn để tìm món nấu được')+'</span><i>'+(mnIngO?'▴':'▾')+'</i></button>'+(mnIngO?'<div class="mningb">'+MNING.map(([t,L])=>'<h4>'+t+'</h4><div class="chips">'+L.map(g=>'<button type="button" class="chip'+(H.includes(g)?' on':'')+'" data-mnh="'+esc(g)+'" aria-pressed="'+H.includes(g)+'">'+esc(cap1(g))+'</button>').join('')+'</div>').join('')+'<p>Gạo, dầu ăn, hành coi như lúc nào cũng có. Danh sách này dùng chung cho cả nhà.</p><div class="mnact"><button type="button" class="btn ghost sm" data-mnkho>Lấy từ Kho đồ</button>'+(H.length?'<button type="button" class="btn ghost sm" data-mnhx>Bỏ chọn hết</button>':'')+'<button type="button" class="btn sm" data-mningo>Xem món</button></div></div>':'');
+ $('#mnFil').innerHTML='<div class="chips">'+[['all','Tất cả'],...MONCAT].map(([k,n])=>'<button type="button" class="chip'+(mnC===k?' on':'')+'" data-mnc="'+k+'" aria-pressed="'+(mnC===k)+'">'+n+'</button>').join('')+'</div><div class="mnf2"><select data-mnage aria-label="Lọc theo tuổi">'+[['fit','Vừa sức hai bé ('+mnAgeM()+' tháng)'],['6-7','Món bắt đầu từ 6–7 tháng'],['8-9','Món bắt đầu từ 8–9 tháng'],['10-11','Món bắt đầu từ 10–11 tháng'],['12-17','Món bắt đầu từ 12–17 tháng'],['18-99','Món bắt đầu từ 18 tháng'],['t1','Độ thô: '+THON[1]],['t2','Độ thô: '+THON[2]],['t3','Độ thô: '+THON[3]],['t4','Độ thô: '+THON[4]],['all','Mọi tuổi, mọi độ thô']].map(([k,n])=>'<option value="'+k+'"'+(mnAge===k?' selected':'')+'>'+n+'</option>').join('')+'</select><button type="button" class="chip'+(mnE?' on':'')+'" data-mne aria-pressed="'+mnE+'">Giàu năng lượng</button>'+(H.length?'<button type="button" class="chip'+(mnFull?' on':'')+'" data-mnfull aria-pressed="'+mnFull+'">Đủ nguyên liệu</button>':'')+'</div>';
+ const R=mnFind({q,c:mnC,age:mnAge,e:mnE,full:mnFull,H});
+ $('#mnList').innerHTML='<p class="mncnt">'+R.length+' món'+(H.length?', món đủ nguyên liệu xếp trước':'')+'</p>'+(R.length?'<div class="mngrid">'+R.slice(0,mnN).map(({m,miss})=>'<button type="button" class="mncard" data-mnview="'+esc(m.n)+'"><b>'+esc(m.n)+'</b><small>'+esc(m.g.join(', '))+'</small><span>'+mnTag('Từ '+m.m+' tháng')+mnTag(THON[m.th])+(m.e?mnTag('Giàu năng lượng','en'):'')+(H.length?(miss.length?mnTag('Thiếu: '+miss.join(', ')):mnTag('Đủ nguyên liệu','ok')):'')+mnWarn(m.g,K)+'</span></button>').join('')+'</div>'+(R.length>mnN?'<button type="button" class="btn ghost" data-mnmore style="width:100%;margin-top:12px">Xem thêm '+Math.min(24,R.length-mnN)+' món</button>':''):'<div class="empty">Không có món nào khớp. Thử đổi mục tuổi sang “Mọi tuổi, mọi độ thô” hoặc bỏ bớt bộ lọc.</div>')}
+const cap1=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function mnFind({q,c,age,e,full,H}){const W=(q||'').split(/\s+/).filter(Boolean),r=(age||'').match(/^(\d+)-(\d+)$/),t=(age||'').match(/^t(\d)$/);
+ let R=MON.filter(m=>(!c||c==='all'||[].concat(c).includes(m.c))&&(!e||m.e)&&(age==='fit'?mnFit(m):r?m.m>=+r[1]&&m.m<=+r[2]:t?m.th===+t[1]:true)&&(!W.length||(s=>W.every(x=>s.includes(x)))(nrm(m.n+' '+m.g.join(' ')))));
+ R=R.map(m=>{const g=m.g.filter(x=>x!=='cơm'&&x!=='cháo');return {m,miss:g.filter(x=>!H.includes(x)),hit:g.filter(x=>H.includes(x)).length}});
+ if(H.length){R=R.filter(x=>full?x.hit&&!x.miss.length:x.hit).sort((a,b)=>a.miss.length-b.miss.length||b.hit-a.hit)}return R}
+function mnView(n){const m=MONIX[nrm(n)],f=$('#sheet');editing=null;f.dataset.k='mnv';const g=mnIngs(n),K=mnKnown(),al=MNALG.filter(([,r])=>g.some(x=>r.test(nrm(x)))).map(x=>x[0]);
+ f.innerHTML='<h2>'+esc(n)+'</h2>'+(m&&!m.base?'<p style="margin:0 0 10px">'+mnTag(MONCN[m.c])+mnTag('Từ '+m.m+' tháng')+mnTag('Độ thô: '+THON[m.th])+(m.e?mnTag('Giàu năng lượng','en'):'')+'</p>':'')+'<p><b>Nguyên liệu:</b> '+esc(g.join(', ')||'chưa rõ')+'</p>'+(m&&m.how?'<p><b>Cách làm:</b> '+esc(m.how)+'</p>':m&&m.base?'<p>Nấu cơm nhiều nước hơn bình thường, dầm nhẹ cho vừa sức bé.</p>':'')+
+  '<p>'+mnWarn(g,K)+'</p>'+(al.length?'<p class="mnnote">Có nhóm dễ dị ứng: '+esc(al.join(', '))+'. Lần đầu cho bé thử một ít, chỉ một món mới, rồi theo dõi 3 ngày.</p>':'')+
+  (can('ghi')?'<div class="f2">'+fld('Ngày','<select id="mnvD">'+[...new Set([mnDate,...[...Array(8)].map((_,i)=>mnAdd(dk(Date.now()),i))])].sort().map(d=>'<option value="'+d+'"'+(d===mnDate?' selected':'')+'>'+(d===dk(Date.now())?'Hôm nay ':'')+ddmm(d)+'</option>').join('')+'</select>')+fld('Bữa','<select id="mnvS">'+MNS.map(([s,t,,u])=>'<option value="'+s+'"'+(s===(m&&m.c==='phu'?'pc':'trua')?' selected':'')+'>'+t+'</option>').join('')+'</select>')+'</div>':'')+
+  '<div class="sbtns"><button type="button" class="btn ghost" data-close>Đóng</button>'+(can('ghi')?'<button type="button" class="btn" data-mnvadd="'+esc(n)+'">Thêm vào thực đơn</button>':'')+'</div>';$('#veil').classList.add('open');f.scrollTop=0}
+function mnPicker(s){mnPick=s;const f=$('#sheet');editing=null;f.dataset.k='mnp';f.innerHTML='<h2>'+MNS.find(x=>x[0]===s)[1]+' '+ddmm(mnDate)+'</h2><input type="search" id="mnPQ" class="mnq" placeholder="Tìm món, nguyên liệu, hoặc gõ món của nhà mình" autocomplete="off"><div id="mnPL"></div><div class="sbtns mnpdone"><button type="button" class="btn" data-close>Xong</button></div>';mnPickL();$('#veil').classList.add('open');f.scrollTop=0}
+function mnPickL(){const el=$('#mnPL');if(!el||!mnPick)return;const raw=$('#mnPQ').value.trim(),q=nrm(raw),sub=mnPick==='ps'||mnPick==='pc',H=mnHave(),K=mnKnown(),on=n=>mnL(mnDate,mnPick).some(x=>nrm(x.n)===nrm(n));
+ const main=n=>splitIng(n).some(x=>/^(cơm|cháo|nui|mì|miến|bún|phở|súp)$/.test(x)),own=dishList().filter(n=>!MONIX[nrm(n)]&&(q?nrm(n).includes(q):main(n)!==sub)).slice(0,q?20:6);
+ let R=mnFind({q,c:q?'all':sub?'phu':['chao','com','man','canh','rau'],age:q?'all':'fit',H:q?[]:H});if(!R.length&&!q&&H.length)R=mnFind({c:sub?'phu':['chao','com','man','canh','rau'],age:'fit',H:[]});
+ const row=(n,d)=>'<button type="button" class="mnprow'+(on(n)?' on':'')+'" data-mnpk="'+esc(n)+'" aria-pressed="'+on(n)+'"><span><b>'+esc(n)+'</b>'+(d?'<small>'+d+'</small>':'')+mnWarn(mnIngs(n),K)+'</span><i>'+(on(n)?'✓':'+')+'</i></button>';
+ el.innerHTML=(raw&&!MONIX[q]&&!own.some(n=>nrm(n)===q)?row(capS(raw),'Món của nhà mình'):'')+(!q&&!sub?row(Math.min(...BIDS.map(mnTho))>3?'Cơm mềm':'Cơm nát',''):'')+(own.length?'<h4>Nhà mình hay nấu</h4>'+own.map(n=>row(n,'')).join(''):'')+
+  (sub||q?(R.length?'<h4>Gợi ý</h4>'+R.slice(0,60).map(({m})=>row(m.n,'Từ '+m.m+' tháng, '+THON[m.th].toLowerCase())).join(''):''):MONCAT.map(([c,t])=>{const L=R.filter(x=>x.m.c===c);return L.length?'<h4>'+t+'</h4>'+L.slice(0,40).map(({m})=>row(m.n,'Từ '+m.m+' tháng, '+THON[m.th].toLowerCase())).join(''):''}).join(''))}
+document.addEventListener('input',e=>{if(e.target.id==='mnPQ')mnPickL();else if(e.target.id==='mnQ'){mnN=24;renderMenu()}});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(!d)return;if(d.mntho)mnCfgSave({tho:{[d.mntho]:+e.target.value}});else if('mnage' in d){mnAge=e.target.value;mnN=24;renderMenu()}});
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#v-thuc-don button,#sheet [data-mnpk],#sheet [data-mnvadd]');if(!t)return;const d=t.dataset;
+ if(d.mntab){mnTab=d.mntab;renderMenu();return}
+ if(d.mnd){mnDate=d.mnd;renderMenu();return}
+ if(d.mnstep){mnDate=mnAdd(mnDate,+d.mnstep);renderMenu();return}
+ if('mntoday' in d){mnDate=dk(Date.now());renderMenu();return}
+ if(t.id==='mnAuto'){mnAuto([mnDate]);return}
+ if(t.id==='mnAutoW'){const T=dk(Date.now()),L=mnDays();mnAuto(L.filter(x=>x>=T).length?L.filter(x=>x>=T):L);return}
+ if(d.mnadd){mnPicker(d.mnadd);return}
+ if(d.mnre){const L=mnSug(mnDate,d.mnre,{});if(!L.length){toast('Chưa có món hợp với độ thô đang chọn');return}mnSave(mnDate,{[d.mnre]:L},'Đã gợi ý món mới');return}
+ if('mncopy' in d){mnSave(mnDate,{toi:mnL(mnDate,'trua').map(x=>Object.assign({},x))},'Đã chép từ bữa trưa');return}
+ if(d.mnrm){const [s,i]=d.mnrm.split('|'),L=mnL(mnDate,s);mnSave(mnDate,{[s]:L.filter((_,j)=>j!==+i)},'Đã bỏ '+L[+i].n);return}
+ if(d.mnb){const [s,i]=d.mnb.split('|'),L=mnL(mnDate,s).map(x=>Object.assign({},x)),x=L[+i],ord=['','mi','muoi'],bad=BIDS.filter(b=>mnBad(mnIngs(x.n),b).length);let k=ord.indexOf(x.b||'');do{k=(k+1)%3}while(bad.length===1&&ord[k]!==BIDS.find(b=>!bad.includes(b)));if(bad.length===1&&ord[k]===x.b)toast(bn(bad[0])+' đang cần tránh món này');if(ord[k])x.b=ord[k];else delete x.b;mnSave(mnDate,{[s]:L});return}
+ if(d.mnlog){const [s,b]=d.mnlog.split('|'),f=MNS.find(x=>x[0]===s),T0=mnTimes()[s],L=mnL(mnDate,s).filter(x=>b==='both'||!x.b||x.b===b);const now=mnDate===dk(Date.now())&&Math.abs(Date.now()-at(mnDate,T0.t))<2*36e5;
+  openForm('an',null,null,b,Object.assign({t:now?Date.now():at(mnDate,T0.t),u:f[3],mon:L.map(x=>x.n).join(' + '),unit:'g'},T0.plan?{plan:T0.plan}:{}));return}
+ if(d.mnview){mnView(d.mnview);return}
+ if(d.mnvadd){const D=$('#mnvD').value,s=$('#mnvS').value;if(mnAddDish(D,s,d.mnvadd))closeForm();return}
+ if(d.mnpk){const L=mnL(mnDate,mnPick);if(L.some(x=>nrm(x.n)===nrm(d.mnpk)))mnSave(mnDate,{[mnPick]:L.filter(x=>nrm(x.n)!==nrm(d.mnpk))});else mnAddDish(mnDate,mnPick,d.mnpk);mnPickL();return}
+ if('mningo' in d){mnIngO=!mnIngO;renderMenu();return}
+ if(d.mnh){const H=mnHave();mnN=24;mnCfgSave({have:H.includes(d.mnh)?H.filter(x=>x!==d.mnh):[...H,d.mnh]});return}
+ if('mnhx' in d){mnFull=false;mnCfgSave({have:[]});return}
+ if('mnkho' in d){const all=MNING.flatMap(x=>x[1]),N=kItems().filter(x=>kst(x)!=='het'&&(x.cat||'')===KCAT[0]&&!/sữa (công|grow|bột)|growplus|bánh ăn dặm/i.test(x.name)).flatMap(x=>splitIng(x.name.replace(/yaourt|yogurt/i,'sữa chua'))).filter(x=>all.includes(x)),H=mnHave(),A=[...new Set(N)].filter(x=>!H.includes(x));if(!A.length){toast('Kho đồ không có thêm nguyên liệu nào khớp');return}mnCfgSave({have:[...H,...A]});toast('Đã thêm từ Kho: '+A.join(', '));return}
+ if(d.mnc){mnC=d.mnc;mnN=24;renderMenu();return}
+ if('mne' in d){mnE=!mnE;mnN=24;renderMenu();return}
+ if('mnfull' in d){mnFull=!mnFull;mnN=24;renderMenu();return}
+ if('mnmore' in d){mnN+=24;renderMenu()}});
+
 function renderFoods(){const el=$('#foods');if(!el)return;const all=items();
  const D={},T2={};BIDS.forEach(b=>{D[b]=foodData(b,all);T2[b]=D[b].map(f=>f.k)});
  const head=BIDS.map(b=>{const tl=trackList(b,all),rec=tl.filter(x=>Date.now()-x.t<3*864e5&&!x.react);
@@ -1706,7 +2085,7 @@ $('#xlsBtn').onclick=exportXL;$('#khoQ').addEventListener('input',()=>renderKho(
 $('#nbanner').onclick=()=>{if(myRole()!=='ql'){toast('Chỉ Quản lý mới sửa được Ghi chú');return}const f=$('#sheet');editing=null;f.dataset.k='note';f.innerHTML='<h2>Ghi chú</h2>'+fld('Hiện trên đầu trang cho mọi người cùng thấy','<textarea name="notes" rows="6" placeholder="Ăn trước giờ ghi 15 phút, chỉ ăn trong 15 phút tối đa">'+esc(S.prof.notes||'')+'</textarea>')+'<div class="sbtns"><button type="button" class="btn ghost" data-close>Hủy</button><button class="btn">Lưu</button></div>';$('#veil').classList.add('open')};
 
 /* ---------- routing ---------- */
-const views=['hom-nay','tong-ket','lich','suc-khoe','phat-trien','kho','chi-tieu','day-con','tro-choi'],OLDV={vaccine:'suc-khoe','so-cuu':'suc-khoe',moc:'phat-trien',viec:'lich'};
+const views=['hom-nay','tong-ket','lich','thuc-don','suc-khoe','phat-trien','kho','chi-tieu','day-con','tro-choi'],OLDV={vaccine:'suc-khoe','so-cuu':'suc-khoe',moc:'phat-trien',viec:'lich'};
 function bellUpd(){let SB=false;try{const ha=healthAlerts();SB=ha.length>0;$('#stext').textContent=ha.join(' · ')}catch(e){}[['w',WB],['c',CB],['v',VB],['s',SB],['k',KB]].forEach(([x,f])=>$('#'+x+'banner').hidden=!f);const n=[WB,CB,VB,SB,KB].filter(Boolean).length;$('#bellBtn').hidden=!n||!can('chuong');$('#bellN').textContent=n||'';if(!n)$('#npanel').hidden=true}
 document.addEventListener('click',e=>{const p=$('#npanel');if(e.target.closest('#bellBtn')){p.hidden=!p.hidden;return}if(!p.hidden&&(e.target.closest('#npanel .nbanner')||!e.target.closest('#npanel')))p.hidden=true});
 function route(){if(OLDV[location.hash.slice(1)])history.replaceState(null,'','#'+OLDV[location.hash.slice(1)]);const ok=views.filter(x=>can('t:'+x));if(!ok.length)ok.push('hom-nay');document.querySelectorAll('nav a').forEach(a=>a.hidden=!ok.includes(a.dataset.v));applyPerm();const v=ok.includes(location.hash.slice(1))?location.hash.slice(1):ok[0];if(location.hash&&location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);views.forEach(x=>{$('#v-'+x).hidden=x!==v});document.body.dataset.v=v;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));$('#vbanner').hidden=!(VB&&v==='hom-nay');$('#wbanner').hidden=!(WB&&v==='hom-nay');$('#cbanner').hidden=!(CB&&v==='hom-nay');$('#kbanner').hidden=!(KB&&v==='hom-nay');bellUpd()}
@@ -1758,9 +2137,9 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
  const dn=t.closest('[data-tddone]');if(dn){const id=dn.dataset.tddone,old=(S.todo||{})[id];if(!old)return;const n=Object.assign({},old);if(n.done){delete n.done;delete n.doneAt;delete n.doneBy}else{n.done=true;n.doneAt=Date.now();if(me)n.doneBy=me}setTodo(id,n);if(n.done)toast('Đã xong: '+n.title,()=>setTodo(id,old));return}});
 
 /* ---------- bảng quyền chi tiết ---------- */
-function permList(){return [['Tab',[['t:hom-nay','Hôm nay'],['t:tong-ket','Tổng kết'],['t:lich','Lịch'],['t:suc-khoe','Sức khỏe'],['t:phat-trien','Phát triển'],['t:kho','Kho đồ'],['t:chi-tieu','Chi tiêu'],['t:day-con','Dạy con'],['t:tro-choi','Trò chơi']]],
+function permList(){return [['Tab',[['t:hom-nay','Hôm nay'],['t:tong-ket','Tổng kết'],['t:lich','Lịch'],['t:thuc-don','Thực đơn'],['t:suc-khoe','Sức khỏe'],['t:phat-trien','Phát triển'],['t:kho','Kho đồ'],['t:chi-tieu','Chi tiêu'],['t:day-con','Dạy con'],['t:tro-choi','Trò chơi']]],
  ['Nút & chức năng',[['ghi','Ghi / sửa dữ liệu'],['xoa','Nút xóa (thùng rác)'],['anh','Nhập từ ảnh (chụp bảng)'],['viecgiao','Thêm / sửa việc cần làm'],['xuat','Xuất Excel'],['chuong','Chuông thông báo'],['socuu','Nút sơ cứu'],['caidat','Cài đặt']]]]}
-function permDef(r){const nanny=['t:hom-nay','t:lich','t:suc-khoe','t:kho','t:day-con','t:tro-choi','chuong','socuu'];const o={};permList().forEach(([,L])=>L.forEach(([k])=>{o[k]=nanny.includes(k)||(r==='cham'&&['ghi','xoa','anh','viecgiao'].includes(k))}));return o}
+function permDef(r){const nanny=['t:hom-nay','t:lich','t:thuc-don','t:suc-khoe','t:kho','t:day-con','t:tro-choi','chuong','socuu'];const o={};permList().forEach(([,L])=>L.forEach(([k])=>{o[k]=nanny.includes(k)||(r==='cham'&&['ghi','xoa','anh','viecgiao'].includes(k))}));return o}
 function can(k){let r='ql';try{r=myRole()}catch(e){}if(r==='ql')return true;const P=(ROLEP||{})[r]||{};if(k==='t:lich'&&P['t:viec']&&!P['t:lich'])return true;return k in P?!!P[k]:!!permDef(r)[k]}
 function applyPerm(){const set=(id,ok)=>{const el=document.getElementById(id);if(el&&!ok)el.hidden=true;else if(el&&id!=='bellBtn'&&id!=='camBtn'&&id!=='galBtn'&&id!=='codeBtn')el.hidden=false};
  set('setBtn',can('caidat'));set('aidBtn',can('socuu'));set('micBtn',can('ghi'));set('xlsBtn',can('xuat'));set('tdAdd',can('viecgiao'));if(!can('anh')){set('camBtn',false);set('galBtn',false);set('codeBtn',false)}else if(!SM){const cb=document.getElementById('codeBtn');if(cb)cb.hidden=false}else{['camBtn','galBtn'].forEach(i=>{const el=document.getElementById(i);if(el)el.hidden=false})}if(!can('chuong'))set('bellBtn',false);document.body.classList.toggle('nodel',!can('xoa'));document.querySelectorAll('.nsua').forEach(x=>x.hidden=myRole()!=='ql')}
@@ -1841,6 +2220,8 @@ if(C&&C.use){
   db.collection('vax').onSnapshot(s=>{const o={};s.docs.forEach(x=>{o[x.id]=x.data()});S.vax=loaded?o:Object.assign({},S.vax,o);if(!s.metadata.fromCache){f2=1;done()}render()},()=>{f2=1;done()});
   db.doc('meta/milestones').onSnapshot(s=>{if(s.exists){S.ms=JSON.parse(JSON.stringify(s.data()));const open=[...document.querySelectorAll('#msList details')].map(d=>d.open);renderMs();document.querySelectorAll('#msList details').forEach((d,i)=>d.open=open[i])}},()=>{});
   db.doc('meta/dayhoc').onSnapshot(s=>{if(s.exists){S.day=JSON.parse(JSON.stringify(s.data()));renderDay()}},()=>{});
+  db.collection('menu').onSnapshot(s=>{const o={};s.docs.forEach(x=>{o[x.id]=x.data()});S.menu=o;renderMenu()},()=>{});
+  db.doc('meta/thucdon').onSnapshot(s=>{if(s.exists){S.td=JSON.parse(JSON.stringify(s.data()));renderMenu()}},()=>{});
   db.doc('meta/profile').onSnapshot(s=>{if(s.exists){const p=JSON.parse(JSON.stringify(s.data()));S.prof=Object.assign({names:{mi:'Mì',muoi:'Muối'},sched:{},notes:'',weighDays:7,dob:''},p);render()}},()=>{});
  }).catch(()=>{clearTimeout(lt);goLocal()});
 }else goLocal();
