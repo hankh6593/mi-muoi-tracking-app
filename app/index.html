@@ -301,10 +301,7 @@ section h2{font-size:30px;margin-bottom:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .kqb{border:0;background:none;padding:0;font:inherit;color:#e08a00;font-weight:600;text-decoration:underline dotted;cursor:pointer}
 .slw{margin-bottom:14px}.slT{margin:18px 0 8px;font:800 26px/1.2 "Baloo 2",sans-serif}
-.slg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:14px}
-.slc{border-radius:18px;padding:12px 14px}.slc.a{background:light-dark(#cdebee,#17414a)}.slc.b{background:light-dark(#fdeccb,#453716)}
-.slh{display:flex;align-items:center;gap:8px;font-size:18px;color:light-dark(#12606b,#9fe0e8)}.slc.b .slh{color:light-dark(#8a5600,#ffd58a)}
-.slt{margin-top:8px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}.slt>b{margin-right:8px;font-size:17px}.slt strong{font:800 28px/1 "Baloo 2",sans-serif}.slt>div{font-size:15px;color:color-mix(in srgb,var(--ink) 80%,transparent)}
+.slt{margin:4px 0 6px}.slt strong{font:800 28px/1.1 "Baloo 2",sans-serif}.slt>div{font-size:15px;color:var(--mute)}
 .sldl i{font-style:normal;font-size:.8em}.sldl.up i{color:light-dark(#0b7a43,#6fe0a4)}.sldl.dn i{color:light-dark(#b3261e,#ff9d94)}
 .sldl.chip2{display:inline-block;border-radius:99px;padding:0 9px;font-weight:700;font-size:14px;white-space:nowrap}.sldl.chip2.up{background:light-dark(#d5f5e3,#17452e);color:light-dark(#0b6b3b,#8df0bb)}.sldl.chip2.dn{background:light-dark(#fde2df,#53211d);color:light-dark(#a3211a,#ffb4ad)}
 .slb{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px}
@@ -316,7 +313,14 @@ section h2{font-size:30px;margin-bottom:12px}
 .slx{flex:1;display:block}.slx>b{display:block;font-size:18px}.slx>span{display:block;font-size:16px;line-height:1.45;margin-top:2px}.slv{flex:none;font-size:26px;color:var(--mute)}
 .slbad{display:flex;gap:8px;width:100%;text-align:left;font:inherit;font-size:16px;color:inherit;background:color-mix(in srgb,var(--sot) 9%,var(--card));border:1px solid var(--sot);border-radius:14px;padding:12px;margin-bottom:14px;cursor:pointer}
 .dhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.dhead>div{text-align:center}.dhead b{display:block;font:800 22px/1.2 "Baloo 2",sans-serif}.dhead small{color:var(--mute);font-size:14px}.btn.dnav{display:grid;place-items:center;flex:none;font-size:28px;line-height:1;min-width:48px;min-height:48px;padding:0 0 4px}.dnav:disabled{opacity:.3}
-#rList{touch-action:pan-y;overflow-x:clip}.dslide.old{animation:dsO .2s ease-out}.dslide.new{animation:dsN .2s ease-out}@keyframes dsO{from{transform:translateX(-40px);opacity:0}}@keyframes dsN{from{transform:translateX(40px);opacity:0}}@media(prefers-reduced-motion:reduce){.dslide{animation:none!important}}
+#rList .sg2>div,#slDay .sg2>div{padding:0 8px}#rList .sg2>div:first-child,#slDay .sg2>div:first-child{padding-left:0}#rList .sg2>div:last-child,#slDay .sg2>div:last-child{padding-right:0}
+.dopen{display:flex;justify-content:center;margin-top:12px}.fh{display:block;font:800 21px/1.2 "Baloo 2",sans-serif}.fh small{font:400 15px/1 "Be Vietnam Pro",sans-serif;color:var(--mute);margin-left:6px}
+.fnone{color:var(--mute);font-size:15px;margin-top:4px}.fsc{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:15px;margin-top:4px}.fsc span{font-size:24px;line-height:1.2}.fdish{font-weight:700;margin-top:3px;line-height:1.35}.fdish small{font-weight:400;color:var(--mute)}
+.ftot{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-top:3px}.ftot b{font:800 19px/1.2 "Baloo 2",sans-serif;text-align:right}
+.fr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 8px;align-items:baseline;padding:6px 0;border-top:1px dashed var(--line);font-size:15px;line-height:1.35}.ftot+.fr{margin-top:8px}.fr small{color:var(--mute);font-size:14px}.fr b{white-space:nowrap}
+.tr{display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:baseline;margin-top:6px}.tr b{font:800 21px/1.15 "Baloo 2",sans-serif;text-align:right}.tr small{grid-column:1/-1;text-align:right;color:var(--mute);font-size:14px}
+[data-chd],[data-sld]{cursor:pointer}[data-chd].cur>rect:first-child,[data-sld].cur>rect:first-child{fill:color-mix(in srgb,var(--head) 35%,transparent)}
+#rList,#slDay{touch-action:pan-y;overflow-x:clip}.dslide.old{animation:dsO .2s ease-out}.dslide.new{animation:dsN .2s ease-out}@keyframes dsO{from{transform:translateX(-40px);opacity:0}}@keyframes dsN{from{transform:translateX(40px);opacity:0}}@media(prefers-reduced-motion:reduce){.dslide{animation:none!important}}
 .sg2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:6px}
 .sg2>div{padding:0 10px;min-width:0}.sg2>div:first-child{padding-left:0;border-right:2px solid #c8102e}.sg2>div:last-child{padding-right:0}
 .sg2 .sm{flex-direction:column;gap:2px}.sg2>div>.tag:first-child{margin-bottom:2px}
@@ -380,11 +384,12 @@ header .sync{display:none}header.syncbad #sync{display:inline-block;background:#
     <div class="chips" style="margin:0;align-self:flex-end" id="rPre"><button type="button" class="chip" data-pre="7">7 ngày</button><button type="button" class="chip" data-pre="30">30 ngày</button><button type="button" class="chip" data-pre="m">Tháng này</button></div>
     <button type="button" class="btn" id="xlsBtn" style="align-self:flex-end;background:#1d6f42;color:#fff">Xuất Excel</button>
    </div>
-   <div id="rAvg"></div>
-   <div id="rSleep"></div>
+   <h3 class="slT">Ăn uống</h3>
    <div id="rChart"></div>
+   <div id="rAvg"></div>
+   <div id="rList"></div>
    <div id="rFood"></div>
-   <div class="list" id="rList"></div>
+   <div id="rSleep"></div>
   </section>
  </div>
 
@@ -1054,21 +1059,19 @@ function daySum(all,d,b){const l=all.filter(e=>e.day===d&&e.b===b);const f=l.fil
 function rangeDays(){let a=$('#rFrom').value,b=$('#rTo').value;if(!a||!b)return [];if(a>b)[a,b]=[b,a];const out=[];for(let t=fromDk(b);t>=fromDk(a)-1;t-=864e5){const d=dk(t+864e5/2);if(d<a)break;if(!out.includes(d))out.push(d)}return out}
 const f1=n=>(+n.toFixed(1)).toLocaleString('vi-VN');
 function dishName(e){return (e.mon||(LBL[e.u]?LBL[e.u][0]:e.u)||'Không rõ món').trim()}
-function renderFood(all,days){const L=all.filter(e=>e.k==='an'&&e.u==='AD'&&days.includes(e.day)&&(e.mood||e.spd));const FD=all.filter(e=>e.k==='an'&&MONU.includes(e.u)&&e.mon&&!isDefMon(e.mon)&&days.includes(e.day)),nDis=FD.filter(e=>e.dis&&e.dis.length).length;
- if(!L.length&&!nDis){$('#rFood').innerHTML='<div class="sday"><div class="sdh"><b>Món ăn dặm</b></div><p style="margin:4px 0;color:var(--mute)">Chọn thái độ, tốc độ và phần bé không thích (tinh bột, đạm, rau, gia vị) khi ghi bữa AD/BP, app sẽ cho biết món nào bé thích và thành phần nào nên bỏ.</p></div>';return}
+function renderFood(all,days){const L=all.filter(e=>e.k==='an'&&MONU.includes(e.u)&&!isDefMon(e.mon)&&days.includes(e.day)&&(e.mood||e.spd));const FD=all.filter(e=>e.k==='an'&&MONU.includes(e.u)&&e.mon&&!isDefMon(e.mon)&&days.includes(e.day));
  const dislike=b=>{const E=FD.filter(e=>e.b===b);if(!E.some(e=>e.dis&&e.dis.length))return '';const I={},M={};E.forEach(e=>{const n=dishName(e),mk=nrm(n),mo=M[mk]||(M[mk]={n,c:0,d:0,g:{}});mo.c++;const ds=e.dis||[];if(ds.length){mo.d++;ds.forEach(g=>mo.g[g]=(mo.g[g]||0)+1)}ingOf(e.mon).forEach(x=>{const g=igrp(x),k=nrm(x),o=I[k]||(I[k]={n:x,g,c:0,d:0});o.c++;if(ds.includes(g))o.d++})});
   const ir=Object.values(I).filter(o=>o.d).sort((a,b)=>b.d/b.c-a.d/a.c||b.d-a.d),bad=ir.filter(o=>o.d>=2&&o.d/o.c>=.5),md=Object.values(M).filter(o=>o.d).sort((a,b)=>b.d/b.c-a.d/a.c||b.d-a.d);
   return '<div style="margin:10px 0 4px"><b>👎 Bé không thích</b></div>'+(bad.length?'<div style="margin:2px 0;color:var(--benh)"><b>Nên cân nhắc bỏ:</b> '+esc(bad.map(o=>o.n).join(', '))+'</div>':'')+(ir.length?'<div style="margin:2px 0"><small style="color:var(--mute)">Thành phần bị chê:</small> '+esc(ir.map(o=>o.n+' '+o.d+'/'+o.c).join(', '))+'</div>':'')+'<div style="margin:2px 0"><small style="color:var(--mute)">Món bị chê:</small> '+esc(md.map(o=>o.n+' ('+Object.keys(o.g).map(g=>(DISN[g]||g).toLowerCase()).join(', ')+' '+o.d+'/'+o.c+')').join('; '))+'</div>'};
- const col=b=>{const m={};L.filter(e=>e.b===b).forEach(e=>{const n=dishName(e),k=n.toLowerCase();const o=m[k]||(m[k]={n,mo:[],sp:[]});if(e.mood)o.mo.push(+e.mood);if(e.spd)o.sp.push(+e.spd)});
-  const D=Object.values(m),avg=a=>a.reduce((t,v)=>t+v,0)/a.length;
-  const part=(key,SC,best)=>{const R=D.filter(d=>d[key].length).map(d=>({n:d.n,a:avg(d[key]),c:d[key].length})).sort((x,y)=>y.a-x.a||y.c-x.c);if(!R.length)return '';
-   const top=R.filter(r=>r.a===R[0].a);
-   return '<div style="margin:8px 0 4px"><b>'+best+':</b> '+esc(top.map(r=>r.n).join(', '))+' '+SC[Math.round(R[0].a)-1][0]+'</div>'+
-    [5,4,3,2,1].map(l=>{const it=R.filter(r=>Math.round(r.a)===l);return it.length?'<div style="display:flex;gap:8px;align-items:baseline;margin:2px 0"><span title="'+esc(SC[l-1][1])+'" style="font-size:20px">'+SC[l-1][0]+'</span><span><small style="color:var(--mute)">'+esc(SC[l-1][1])+':</small> '+esc(it.map(r=>r.n+(r.c>1?' ('+r.c+' lần)':'')).join(', '))+'</span></div>':''}).join('')};
-  return '<div style="margin-top:10px"><span class="tag" style="--bc:var(--'+b+')">'+esc(bn(b))+'</span>'+(D.length?part('mo',MOOD,'Hào hứng nhất')+part('sp',SPD,'Ăn nhanh nhất'):'')+dislike(b)+(!D.length&&!dislike(b)?'<div style="color:var(--mute)">Chưa có đánh giá</div>':'')+'</div>'};
- $('#rFood').innerHTML='<div class="sday"><div class="sdh"><b>Món ăn dặm</b><small>'+(L.length+nDis)+' lượt đánh giá</small></div>'+'<div class="sg2">'+BIDS.map(col).join('')+'</div></div>'}
+ /* điểm trung bình từng món; hi = cao nhất, ngược lại là thấp nhất (chỉ khi các món có điểm khác nhau) */
+ const best=(b,key,SC,hi)=>{const m={};L.filter(e=>e.b===b&&e[key]).forEach(e=>{const n=dishName(e),o=m[nrm(n)]||(m[nrm(n)]={n,v:[]});o.v.push(+e[key])});
+  const R=Object.values(m).map(o=>({n:o.n,c:o.v.length,a:o.v.reduce((t,v)=>t+v,0)/o.v.length}));if(!R.length)return '<div class="fnone">Chưa có đánh giá</div>';
+  const mx=Math.max(...R.map(o=>o.a)),mn=Math.min(...R.map(o=>o.a));if(!hi&&mx===mn)return '<div class="fnone">Các món như nhau</div>';
+  const T=R.filter(o=>o.a===(hi?mx:mn)).sort((x,y)=>y.c-x.c),q=SC[Math.round(hi?mx:mn)-1];
+  return '<div class="fsc"><span>'+q[0]+'</span>'+esc(q[1])+'</div>'+T.slice(0,3).map(o=>'<div class="fdish">'+esc(o.n)+(o.c>1?' <small>'+o.c+' lần</small>':'')+'</div>').join('')+(T.length>3?'<div class="fnone">và '+(T.length-3)+' món nữa</div>':'')};
+ $('#rFood').innerHTML=[['Món ăn nhanh nhất','spd',SPD,1],['Món ăn chậm nhất','spd',SPD,0],['Món ăn hứng thú nhất','mood',MOOD,1],['Món ăn chán nhất','mood',MOOD,0]].map(([t,k,SC,hi],i)=>'<div class="sday"><b class="fh">'+t+'</b><div class="sg2">'+BIDS.map(b=>'<div><span class="tag" style="--bc:var(--'+b+')">'+esc(bn(b))+'</span>'+best(b,k,SC,hi)+(i===3?dislike(b):'')+'</div>').join('')+'</div></div>').join('')}
 let chIdx=0;
-const CHS=[['Tổng ăn','g',x=>x.food+x.foodMl,v=>Math.round(v)+' g'],['Tổng uống','ml',x=>x.milk+x.water,v=>Math.round(v)+' ml'],['Tổng ngủ ngày','giờ',x=>x.nap,v=>dur(v*60)],['Tổng ngủ đêm','giờ',x=>x.night,v=>dur(v*60)]];
+const CHS=[['Tổng ăn','g',x=>x.food+x.foodMl,v=>Math.round(v)+' g'],['Tổng uống','ml',x=>x.milk+x.water,v=>Math.round(v)+' ml']];
 function renderCharts(all,days){const el=$('#rChart');const D=days.slice().reverse();if(!D.length||!D.some(d=>all.some(e=>e.day===d))){el.innerHTML='';return}
  const [t,u,g,fmt]=CHS[chIdx];
  const W=360,H=170,L=34,R=4,T=10,B=22,n=D.length,cw=(W-L-R)/n,bw=Math.max(2,Math.min(12,cw*0.36));
@@ -1076,33 +1079,22 @@ function renderCharts(all,days){const el=$('#rChart');const D=days.slice().rever
  const vals=D.map(d=>BIDS.map(b=>g(daySum(all,d,b))));const top=nice(Math.max(...vals.flat())*1.05),Y=v=>T+(H-T-B)*(1-v/top);
  let svg='';for(let i=0;i<=4;i++){const v=top*i/4,y=Y(v).toFixed(1);svg+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)"/><text x="'+(L-5)+'" y="'+(+y+3.5)+'" text-anchor="end" font-size="11" fill="var(--mute)">'+(+v.toFixed(1)).toLocaleString('vi-VN')+'</text>'}
  const step=Math.ceil(n/6);
- D.forEach((d,i)=>{const cx=L+cw*(i+.5);svg+='<g data-chd="'+d+'" style="cursor:pointer"><rect x="'+(L+cw*i).toFixed(1)+'" y="'+T+'" width="'+cw.toFixed(1)+'" height="'+(H-T-B+14)+'" fill="transparent"/>';
+ D.forEach((d,i)=>{const cx=L+cw*(i+.5);svg+='<g data-chd="'+d+'" class="'+(d===sumD?'cur':'')+'"><rect x="'+(L+cw*i).toFixed(1)+'" y="'+T+'" width="'+cw.toFixed(1)+'" height="'+(H-T-B+14)+'" fill="transparent"/>';
   BIDS.forEach((b,j)=>{const v=vals[i][j],x=cx+(j?1:-bw-1),y=Y(v);svg+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(0,Y(0)-y).toFixed(1)+'" rx="2" fill="var(--'+b+')"/>'});
   svg+='</g>';if(i%step===0||i===n-1)svg+='<text x="'+cx.toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="var(--mute)" pointer-events="none">'+ddmm(d)+'</text>'});
- const av=BIDS.map((b,j)=>{const a=vals.filter((v,i)=>all.some(e=>e.day===D[i])).map(v=>v[j]);return a.length?a.reduce((s,v)=>s+v,0)/a.length:0});
+ const av=BIDS.map((b,j)=>{const a=vals.filter((v,i)=>all.some(e=>e.day===D[i]&&e.k==='an')).map(v=>v[j]);return a.length?a.reduce((s,v)=>s+v,0)/a.length:0});
  const nav=(dir,lab)=>'<button type="button" class="btn ghost sm" data-chnav="'+dir+'" aria-label="'+lab+'" title="'+lab+'" style="font-size:22px;line-height:1;padding:4px 12px">'+(dir<0?'‹':'›')+'</button>';
  el.innerHTML='<div class="sday"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px">'+nav(-1,'Biểu đồ trước')+'<div style="text-align:center"><b>'+t+'</b><div style="display:flex;gap:6px;justify-content:center;margin-top:4px">'+CHS.map((c,i)=>'<button type="button" data-chgo="'+i+'" aria-label="'+c[0]+'" title="'+c[0]+'" style="width:8px;height:8px;padding:0;border:0;border-radius:50%;background:'+(i===chIdx?'var(--ink,#333)':'var(--line)')+'"></button>').join('')+'</div></div>'+nav(1,'Biểu đồ sau')+'</div>'+
   '<div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:14px;color:var(--mute);margin:8px 0 4px">'+BIDS.map((b,j)=>'<span style="display:flex;gap:5px;align-items:center"><i class="dot" style="background:var(--'+b+')"></i><span>'+esc(bn(b))+': TB <b style="color:var(--ink,inherit)">'+esc(fmt(av[j]))+'</b>/ngày</span></span>').join('')+'</div>'+
-  '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+t+' theo ngày ('+u+')" style="display:block;touch-action:pan-y">'+svg+'</svg><div style="text-align:center;font-size:13px;color:var(--mute)">Chạm vào cột để xem chi tiết · vuốt hoặc bấm mũi tên để đổi biểu đồ</div></div>'}
-function chDetail(d){const all=items(),f=$('#sheet');editing=null;f.dataset.k='chd';const [t,,g,fmt]=CHS[chIdx];
- const row=(a,b2)=>'<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)"><span>'+a+'</span><b style="white-space:nowrap">'+b2+'</b></div>';
- const q=e=>e.amt!=null?e.amt+' '+(e.unit||''):'chưa ghi lượng';
- const body=b=>{const m=all.filter(e=>e.b===b),L=m.filter(e=>e.day===d);let r=[];
-  if(chIdx===0)r=L.filter(e=>e.k==='an'&&MONU.includes(e.u)).sort((x,y)=>x.t-y.t).map(e=>row(hm(e.t)+' · '+esc(e.u)+(e.mon?' · '+esc(e.mon):''),esc(q(e))));
-  else if(chIdx===1)r=L.filter(e=>e.k==='an'&&!MONU.includes(e.u)).sort((x,y)=>x.t-y.t).map(e=>row(hm(e.t)+' · '+esc(e.u==='Nước'?wName(e):(S.prof.milk||'Grow plus')),esc(q(e))));
-  else if(chIdx===2)r=L.filter(e=>e.k==='ngu').sort((x,y)=>x.t-y.t).map((e,i)=>row('Giấc '+(i+1)+' · '+hm(e.t)+' – '+(e.e?hm(e.e):'chưa dậy'),e.e?dur((e.e-e.t)/6e4):''));
-  else r=L.filter(e=>e.k==='day').map(e=>{const n=nightStart(e,m);return row((n?'Ngủ '+hm(n)+' ('+ddmm(dk(n))+')':'Chưa ghi giờ ngủ')+' → dậy '+hm(e.t),n?dur((e.t-n)/6e4):'')});
-  return '<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="tag" style="--bc:var(--'+b+')">'+esc(bn(b))+'</span><b style="font-size:18px">'+esc(fmt(g(daySum(all,d,b))))+'</b></div>'+(r.length?r.join(''):'<div style="color:var(--mute);padding:5px 0">Chưa ghi</div>')+'</div>'};
- f.innerHTML=shHead('ch',d,t)+BIDS.map(body).join('')+'<div class="sbtns"><button type="button" class="btn ghost" data-close>Đóng</button><button type="button" class="btn" data-chopen="'+d+'">Mở bảng ngày này</button></div>';
- $('#veil').classList.add('open');f.scrollTop=0}
+  '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+t+' theo ngày ('+u+')" style="display:block;touch-action:pan-y">'+svg+'</svg><div style="text-align:center;font-size:13px;color:var(--mute)">Chạm vào cột để xem ngày đó · vuốt để đổi ăn / uống</div></div>'}
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const nv=t.closest('[data-chnav]'),go=t.closest('[data-chgo]'),cd=t.closest('[data-chd]'),op=t.closest('[data-chopen]');
  if(nv||go){chIdx=go?+go.dataset.chgo:(chIdx+ +nv.dataset.chnav+CHS.length)%CHS.length;renderCharts(items(),rangeDays());return}
- if(cd){chDetail(cd.dataset.chd);return}
+ if(cd){sumD=cd.dataset.chd;renderSum();$('#rList').scrollIntoView({block:'center',behavior:'smooth'});return}
  if(op){closeForm();bday=op.dataset.chopen;location.hash='hom-nay';render();scrollTo(0,0)}});
 {let sx=null,sy=null;document.addEventListener('touchstart',e=>{if(e.target.closest&&e.target.closest('#rChart svg')){sx=e.touches[0].clientX;sy=e.touches[0].clientY}else sx=null},{passive:true});
  document.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){chIdx=(chIdx+(dx<0?1:-1)+CHS.length)%CHS.length;renderCharts(items(),rangeDays())}},{passive:true})}
 /* Tổng kết > Giấc ngủ: hôm nay/hôm qua, biểu đồ đêm + ngày, nhận xét */
-let slN=7,slHtml='';
+let slN=7,slHtml='',slD=null,slDir=0;
 const slBar=(b,k)=>k?'color-mix(in srgb,var(--'+b+') 42%,var(--card))':'var(--'+b+')';
 const hShort=m=>{m=Math.max(0,Math.round(m));return Math.floor(m/60)+'h'+pad(m%60)};
 /* giờ đi ngủ tính bằng phút kể từ 12h trưa để 23h và 0h30 cộng trung bình được */
@@ -1144,17 +1136,12 @@ function slIns(D){/* D: {mi:[ngày…],muoi:[…]} */
  return [['trend','moon','Xu hướng ngủ',trend],['bed','clock','Khung giờ ngủ đêm',bed],['nap','face','Độ dài giấc ngày',nap],['sched','star','Nếp ngủ',sched]]}
 function renderSleep(all){const el=$('#rSleep');if(!el)return;const put=h=>{if(h!==slHtml||!el.firstChild){slHtml=h;el.innerHTML=h}};
  if(!all.some(e=>e.k==='ngu'||e.k==='day')){put('');return}
- const days=slDays(slN+1),M={},D={};BIDS.forEach(b=>{M[b]=all.filter(e=>e.b===b&&['ngu','day','dem'].includes(e.k));D[b]=days.map(d=>slDay(M[b],d))});
- const n=slN+1,late=new Date().getHours()>=18;
- const three=BIDS.map(b=>slDays(3).map(d=>slDay(M[b],d)));
- const card=(i,t,ic,vs)=>'<div class="slc '+(i===2?'a':'b')+'"><div class="slh">'+slIc(ic,30)+'<b>'+t+'</b></div>'+BIDS.map((b,j)=>{const x=three[j][i],p=three[j][i-1],part=i===2&&!late;
-   const some=x.night!=null||x.n;const v=x.tot!=null?x.tot:some&&part&&!x.bad.length?(x.night||0)+x.nap:null;
-   return '<div class="slt">'+slTag(b)+'<strong>'+(v!=null?hShort(v):'–')+'</strong><div>'+(v==null?(x.bad.length?'giờ ngủ ngày cần xem lại':x.night==null&&!some?'chưa ghi':x.night==null?'thiếu giờ ngủ đêm':'chưa ghi ngủ ngày'):part?'tính tới giờ này':slDelta(x.tot,p.tot,vs))+'</div></div>'}).join('')+'</div>';
+ const days=slDays(slN+1),M={},D={};if(!days.slice(1).includes(slD))slD=days[slN];const slI=days.indexOf(slD);BIDS.forEach(b=>{M[b]=all.filter(e=>e.b===b&&['ngu','day','dem'].includes(e.k));D[b]=days.map(d=>slDay(M[b],d))});
  const S7=BIDS.map(b=>D[b].slice(1)),W=360,L=28,T=8,PH=126,H=slN<=7?T+PH+48:T+PH+22,cw=(W-L-2)/slN,bw=Math.min(16,cw*.36);
  const mx=Math.max(8*60,...S7.flat().map(x=>(x.night||0)+x.nap)),top=Math.ceil(mx/240)*240,Y=v=>T+PH*(1-v/top);
  let svg='';for(let v=0;v<=top;v+=240)svg+='<line x1="'+L+'" x2="'+(W-2)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="var(--line)"/><text x="'+(L-5)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="var(--mute)">'+v/60+'h</text>';
  const step=Math.ceil(slN/6);
- for(let i=0;i<slN;i++){const d=S7[0][i].d,cx=L+cw*(i+.5),dt=new Date(fromDk(d));svg+='<g data-sld="'+d+'" style="cursor:pointer"><rect x="'+(L+cw*i).toFixed(1)+'" y="0" width="'+cw.toFixed(1)+'" height="'+H+'" fill="transparent"/>';
+ for(let i=0;i<slN;i++){const d=S7[0][i].d,cx=L+cw*(i+.5),dt=new Date(fromDk(d));svg+='<g data-sld="'+d+'" class="'+(d===slD?'cur':'')+'"><rect x="'+(L+cw*i).toFixed(1)+'" y="0" width="'+cw.toFixed(1)+'" height="'+H+'" fill="transparent"/>';
   BIDS.forEach((b,j)=>{const x=S7[j][i],px=(cx+(j?1:-bw-1)).toFixed(1),a=x.night||0;
    if(a)svg+='<rect x="'+px+'" y="'+Y(a).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(Y(0)-Y(a)).toFixed(1)+'" rx="2" fill="'+slBar(b,0)+'"/>';
    if(x.nap)svg+='<rect x="'+px+'" y="'+Y(a+x.nap).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(1,Y(a)-Y(a+x.nap)-1.5).toFixed(1)+'" rx="2" fill="'+slBar(b,1)+'"/>';
@@ -1162,52 +1149,49 @@ function renderSleep(all){const el=$('#rSleep');if(!el)return;const put=h=>{if(h
   if(slN<=7||i%step===0)svg+='<text x="'+cx.toFixed(1)+'" y="'+(T+PH+16)+'" text-anchor="middle" font-size="11" fill="var(--mute)">'+(slN<=7?['CN','T2','T3','T4','T5','T6','T7'][dt.getDay()]:ddmm(d))+'</text>';svg+='</g>'}
  const bads=BIDS.flatMap(b=>D[b].slice(1).filter(x=>x.bad.length).map(x=>({b,d:x.d,e:x.bad[0]})));
  const V={mi:D.mi.slice(1),muoi:D.muoi.slice(1)};
- put('<div class="slw"><h3 class="slT">Giấc ngủ</h3><div class="slg">'+card(2,'Hôm nay','moon','hôm qua')+card(1,'Hôm qua','sun','hôm kia')+'</div>'+
+ put('<div class="slw"><h3 class="slT">Giấc ngủ</h3>'+
  '<div class="slb"><div class="slo"><div><b>Tổng quan giấc ngủ</b><small>Ngủ đêm và ngủ ngày</small></div><svg class="slm" viewBox="0 0 64 48" width="64" height="48" aria-hidden="true"><path d="M44 34A19 19 0 1 1 30 4a15 15 0 0 0 14 30z" fill="#ffd166"/><path d="M20 23c1 1.400 3 1.400 4 0M29 27c1 1.400 3 1.400 4 0M22 30c1.200 1.600 3.200 1.900 4.600 1" fill="none" stroke="#7a5200" stroke-width="1.600" stroke-linecap="round"/><path d="M34 45a6 6 0 0 1 1-11.900 8 8 0 0 1 14.600 1.500A5.300 5.300 0 0 1 51 45z" fill="light-dark(#cfe9ec,#3b5a60)"/><path d="M50 8l1.200 3 3 1.200-3 1.200L50 16.400l-1.200-3-3-1.200 3-1.200zM5 6l.9 2.200 2.200.9-2.200.9L5 12.200 4.100 10l-2.200-.9 2.200-.9z" fill="#f4a800"/></svg>'+
  '<select id="slSel" aria-label="Khoảng thời gian">'+[7,14,30].map(k=>'<option value="'+k+'"'+(k===slN?' selected':'')+'>'+k+' ngày qua</option>').join('')+'</select></div>'+
  '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Giờ ngủ đêm và ngủ ngày của hai bé trong '+slN+' ngày" style="display:block">'+svg+'</svg>'+
  '<div class="sll">'+BIDS.map(b=>'<span>'+slTag(b)+'<i style="background:'+slBar(b,0)+'"></i>đêm<i style="background:'+slBar(b,1)+'"></i>ngày</span>').join('')+'</div></div>'+
+ '<div id="slDay">'+slideCard('data-slnav',slD,slN-slI,slN,slDir,b=>slDayBody(M[b],D[b][slI],D[b][slI-1]))+'</div>'+
  bads.slice(0,1).map(x=>'<button type="button" class="slbad" data-chopen="'+x.d+'">⚠️ <span>'+esc(bn(x.b))+' '+ddmm(x.d)+': giấc ngày lúc '+hm(x.e.t)+' '+(x.e.e?'đang ghi dài '+dur((x.e.e-x.e.t)/6e4)+', chắc nhầm ngày dậy':'chưa có giờ dậy')+'. Chạm để mở bảng và sửa, ngày này chưa tính vào nhận xét.'+(bads.length>1?' Còn '+(bads.length-1)+' ngày khác cần xem lại.':'')+'</span></button>').join('')+
  '<div class="slb"><div class="slo" style="justify-content:flex-start"><span class="sli">'+slIc('bulb')+'</span><div><b>Nhận xét giấc ngủ</b><small>Theo '+slN+' ngày qua, chạm để xem từng ngày</small></div></div>'+
- slIns(V).map(([k,ic,t,h])=>'<button type="button" class="slr" data-sli="'+k+'"><span class="sli">'+slIc(ic)+'</span><span class="slx"><b>'+t+'</b>'+h.replace(/<(\/?)div>/g,'<$1span>')+'</span><span class="slv" aria-hidden="true">›</span></button>').join('')+'</div></div>')}
+ slIns(V).map(([k,ic,t,h])=>'<button type="button" class="slr" data-sli="'+k+'"><span class="sli">'+slIc(ic)+'</span><span class="slx"><b>'+t+'</b>'+h.replace(/<(\/?)div>/g,'<$1span>')+'</span><span class="slv" aria-hidden="true">›</span></button>').join('')+'</div></div>');slDir=0}
 function slSheet(h){const f=$('#sheet');editing=null;f.dataset.k='sld';f.innerHTML=h;$('#veil').classList.add('open');f.scrollTop=0}
 const slRow=(a,v)=>'<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)"><span>'+a+'</span><b style="text-align:right">'+v+'</b></div>';
-function slDayOpen(d){const all=items();
- slSheet(shHead('sl',d,'Giấc ngủ')+BIDS.map(b=>{const m=all.filter(e=>e.b===b),x=slDay(m,d);
-  return '<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="tag" style="--bc:var(--'+b+')">'+esc(bn(b))+'</span><b style="font-size:18px">'+(x.tot!=null?dur(x.tot):'Chưa đủ giờ')+'</b></div>'+
-  slRow('Đêm trước'+(x.bed?' · '+hm(x.bed)+' – '+hm(x.wake):''),x.night!=null?dur(x.night):'chưa đủ giờ')+
-  m.filter(e=>e.k==='ngu'&&e.day===d).sort((p,q)=>p.t-q.t).map((e,i)=>slRow('Giấc '+(i+1)+' · '+hm(e.t)+' – '+(e.e?hm(e.e)+(dk(e.e)!==dk(e.t)?' ('+ddmm(dk(e.e))+')':''):'?'),x.bad.includes(e)?'cần xem lại':e.e?dur((e.e-e.t)/6e4):'đang ngủ')).join('')+'</div>'}).join('')+
-  '<div class="sbtns"><button type="button" class="btn ghost" data-close>Đóng</button><button type="button" class="btn" data-chopen="'+d+'">Mở bảng ngày này</button></div>')}
+/* chi tiết một ngày ngủ của một bé: tổng, so với ngày trước, rồi từng giấc */
+function slDayBody(m,x,p){const today=x.d===dk(Date.now()),part=today&&new Date().getHours()<18,some=x.night!=null||x.n;
+ const v=x.tot!=null?x.tot:part&&some&&!x.bad.length?(x.night||0)+x.nap:null,L=m.filter(e=>e.k==='ngu'&&e.day===x.d).sort((a,b)=>a.t-b.t);
+ const sub=v==null?(x.bad.length?'giờ ngủ ngày cần xem lại':!some?'chưa ghi':x.night==null?'thiếu giờ ngủ đêm':'chưa ghi ngủ ngày'):part?'tính tới giờ này':slDelta(x.tot,p&&p.tot,today?'hôm qua':'ngày trước');
+ const row=(n,t,q)=>'<div class="fr sl"><small>'+n+'</small><span>'+t+'</span><b>'+q+'</b></div>';
+ return '<div class="slt"><strong>'+(v!=null?hShort(v):'–')+'</strong><div>'+sub+'</div></div>'+row('Đêm',x.bed?hm(x.bed)+' – '+hm(x.wake):'–',x.night!=null?hShort(x.night):'–')+
+ L.map((e,i)=>row('Giấc '+(i+1),hm(e.t)+' – '+(e.e?hm(e.e)+(dk(e.e)!==dk(e.t)?' ('+ddmm(dk(e.e))+')':''):'?'),x.bad.includes(e)?'xem lại':e.e?hShort((e.e-e.t)/6e4):'đang ngủ')).join('')}
 function slInsOpen(k,pg){pg=pg||0;const all=items(),t={trend:'Tổng giờ ngủ',bed:'Giờ đi ngủ và giờ dậy',nap:'Giấc ngày',sched:'Giờ đi ngủ'}[k],need=slNeed(),all7=slDays(slN).reverse(),days=all7.slice(pg*7,pg*7+7);
  const v=x=>k==='trend'?(x.tot!=null?dur(x.tot):x.bad.length?'cần xem lại':'chưa đủ giờ'):k==='nap'?(x.bad.length?'cần xem lại':x.n?x.n+' giấc, '+dur(x.nap):'–'):x.bed?(k==='bed'?hm(x.bed)+' – '+hm(x.wake):hm(x.bed)):'–';
  const note={trend:need?'Mức khuyến nghị cho tuổi của hai bé là '+need[0]+'–'+need[1]+' giờ mỗi 24 giờ, tính cả giấc ngày (Viện Hàn lâm Y học Giấc ngủ Hoa Kỳ).':'',bed:'Tính đêm trước tới sáng của ngày ghi bên trái.',nap:'',sched:'So giờ đi ngủ mỗi đêm với giờ trung bình của chính bé.'}[k];
  slSheet('<h2>'+t+'</h2>'+(slN>7?'<div class="dhead">'+[1,-1].map(q=>{const off=q>0?(pg+1)*7>=slN:!pg,lab=q>0?'Tuần trước':'Tuần sau';return '<button type="button" class="btn ghost sm dnav" data-slpg="'+(pg+q)+'" data-k="'+k+'" aria-label="'+lab+'" title="'+lab+'"'+(off?' disabled':'')+'>'+(q>0?'‹':'›')+'</button>'}).join('<div><b>'+ddmm(days[days.length-1])+' – '+ddmm(days[0])+'</b></div>')+'</div>':'')+(note?'<p style="margin:0 0 10px;color:var(--mute)">'+note+'</p>':'')+'<div class="sg2">'+BIDS.map(b=>{const m=all.filter(e=>e.b===b);return '<div><span class="tag" style="--bc:var(--'+b+')">'+esc(bn(b))+'</span>'+days.map(d=>slRow(ddmm(d),v(slDay(m,d)))).join('')+'</div>'}).join('')+'</div><div class="sbtns"><button type="button" class="btn ghost" data-close>Đóng</button></div>')}
-document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const a=t.closest('[data-sld]'),b=t.closest('[data-sli]');if(a)slDayOpen(a.dataset.sld);else if(b)slInsOpen(b.dataset.sli)});
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const a=t.closest('[data-sld]'),b=t.closest('[data-sli]');if(a){slD=a.dataset.sld;renderSleep(items());$('#slDay').scrollIntoView({block:'center',behavior:'smooth'})}else if(b)slInsOpen(b.dataset.sli)});
 document.addEventListener('change',e=>{if(e.target.id==='slSel'){slN=+e.target.value;renderSleep(items())}});
 /* Chi tiết trong Tổng kết: mỗi lần một ngày, vuốt hoặc bấm mũi tên để đổi ngày */
 let sumD=null,sumDir=0;
 const dNav=(attr,dir,dis)=>{const lab=dir<0?'Ngày trước':'Ngày sau';return '<button type="button" class="btn ghost sm dnav" '+attr+'="'+dir+'" aria-label="'+lab+'" title="'+lab+'"'+(dis?' disabled':'')+'>'+(dir<0?'‹':'›')+'</button>'};
 const dTitle=d=>dayName(d)+(/^Hôm/.test(dayName(d))?' · '+ddmm(d):'');
-function renderSumDay(all,days,cell,has){const el=$('#rList');if(!days.length){el.innerHTML='<div class="empty">Chọn khoảng ngày.</div>';return}
- if(!days.includes(sumD))sumD=days[0];const i=days.indexOf(sumD),d=sumD;
- el.innerHTML='<div class="sday"><div class="dhead">'+dNav('data-sumnav',-1,i===days.length-1)+'<div><b>'+esc(dTitle(d))+'</b><small>Vuốt để xem ngày khác</small></div>'+dNav('data-sumnav',1,i===0)+'</div><div class="dslide'+(sumDir?sumDir<0?' old':' new':'')+'">'+
- (has(d)?'<div class="sg2">'+BIDS.map(b=>'<div><span class="tag" style="--bc:var(--'+b+')">'+esc(bn(b))+'</span>'+cell(daySum(all,d,b))+'</div>').join('')+'</div>':'<div style="color:var(--mute);text-align:center;padding:14px 0">Chưa ghi gì</div>')+
- '</div><div style="display:flex;justify-content:center;margin-top:10px"><button type="button" class="btn ghost sm" data-detail="'+d+'">Mở bảng ngày này</button></div></div>';sumDir=0}
+const slideCard=(attr,d,i,n,dir,body)=>'<div class="sday"><div class="dhead">'+dNav(attr,-1,i===n-1)+'<div><b>'+esc(dTitle(d))+'</b><small>Vuốt để xem ngày khác</small></div>'+dNav(attr,1,i===0)+'</div><div class="dslide'+(dir?dir<0?' old':' new':'')+'"><div class="sg2">'+BIDS.map(b=>'<div><span class="tag" style="--bc:var(--'+b+')">'+esc(bn(b))+'</span>'+body(b)+'</div>').join('')+'</div></div><div class="dopen"><button type="button" class="btn ghost sm" data-detail="'+d+'">Mở bảng ngày này</button></div></div>';
+const foodQ=x=>[x.food?x.food+' g':'',x.foodMl?x.foodMl+' ml':''].filter(Boolean).join(' + ')||'0 g';
+function renderSumDay(all,days){const el=$('#rList');if(!days.length){el.innerHTML='<div class="empty">Chọn khoảng ngày.</div>';return}
+ const d=sumD;el.innerHTML=slideCard('data-sumnav',d,days.indexOf(d),days.length,sumDir,b=>{const x=daySum(all,d,b),E=all.filter(e=>e.k==='an'&&e.b===b&&e.day===d).sort((p,q)=>p.t-q.t);if(!E.length)return '<div class="fnone">Chưa ghi gì</div>';
+  return '<div class="ftot">Ăn <b>'+foodQ(x)+'</b></div><div class="ftot">Sữa <b>'+x.milk+' ml</b></div><div class="ftot">Nước <b>'+x.water+' ml</b></div>'+E.map(e=>'<div class="fr"><small>'+hm(e.t)+'</small><span>'+esc(MONU.includes(e.u)?dishName(e):e.u==='Nước'?wName(e):'Sữa')+(e.mood||e.spd?' <span style="white-space:nowrap">'+(e.mood?MOOD[e.mood-1][0]:'')+(e.spd?SPD[e.spd-1][0]:'')+'</span>':'')+'</span><b>'+(e.amt!=null?esc(e.amt+' '+(e.unit||'')):'–')+'</b></div>').join('')});sumDir=0}
 function sumNav(dir){const days=rangeDays(),d=days[days.indexOf(sumD)-dir];if(!d)return;sumD=d;sumDir=dir;renderSum()}
-/* cùng cách đổi ngày cho hai cửa sổ chi tiết (biểu đồ và giấc ngủ) */
-const shift=(d,n)=>{const [y,m,x]=d.split('-').map(Number);return dk(+new Date(y,m-1,x+n,12))};
-const shHead=(kind,d,t)=>'<div class="dhead" data-shday="'+d+'" data-shkind="'+kind+'">'+dNav('data-shnav',-1,!Object.keys(S.days).some(x=>x<d))+'<div><b>'+esc(dTitle(d))+'</b><small>'+esc(t)+'</small></div>'+dNav('data-shnav',1,d>=dk(Date.now()))+'</div>';
-function shNav(dir){const h=$('#sheet [data-shday]'),b=$('#sheet [data-shnav="'+dir+'"]');if(!h||!b||b.disabled)return;const d=shift(h.dataset.shday,dir);h.dataset.shkind==='ch'?chDetail(d):slDayOpen(d)}
-document.addEventListener('click',e=>{if(!e.target.closest)return;const a=e.target.closest('[data-sumnav]'),b=e.target.closest('[data-shnav]'),c=e.target.closest('[data-slpg]');if(a)sumNav(+a.dataset.sumnav);else if(b)shNav(+b.dataset.shnav);else if(c)slInsOpen(c.dataset.k,+c.dataset.slpg)});
-{let x0=null,y0=0,w='';document.addEventListener('touchstart',e=>{const t=e.target;w=!t.closest||e.touches.length>1?'':t.closest('#rList')?'sum':t.closest('#sheet')&&$('#sheet [data-shday]')&&$('#veil').classList.contains('open')?'sh':'';x0=w?e.touches[0].clientX:null;y0=e.touches[0].clientY},{passive:true});
- document.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)(w==='sum'?sumNav:shNav)(dx<0?1:-1)},{passive:true})}
-function renderSum(){const all=items(),days=rangeDays();renderSleep(all);renderFood(all,days);renderCharts(all,days);
- const cell=x=>'<div class="sm"><span>Uống sữa: <b>'+x.milk+' ml</b></span><span>Ăn: <b>'+[x.food?x.food+' g':'',x.foodMl?x.foodMl+' ml':''].filter(Boolean).join(' + ')+(x.food||x.foodMl?'':'0 g')+'</b></span><span>Nước: <b>'+x.water+' ml</b></span><span>Ngủ ngày: <b>'+(x.nap?dur(x.nap*60):'0')+'</b></span><span>Ngủ đêm: <b>'+(x.night?dur(x.night*60):'0')+'</b></span>'+(x.temp?'<span class="late"><b>'+x.temp+'</b>°C</span>':'')+'</div>';
- const has=d=>all.some(e=>e.day===d);
- const act=days.filter(has);
- $('#rAvg').innerHTML=act.length?'<div class="sday" style="background:color-mix(in srgb,var(--head) 30%,var(--card))"><div class="sdh"><b>Trung bình mỗi ngày</b><small>'+act.length+' ngày có ghi</small></div><div class="sg2">'+BIDS.map(b=>{const t=act.map(d=>daySum(all,d,b));const av=k=>t.reduce((s,x)=>s+x[k],0)/t.length;return '<div><span class="tag" style="--bc:var(--'+b+')">'+esc(bn(b))+'</span>'+cell({milk:Math.round(av('milk')),food:Math.round(av('food')),foodMl:Math.round(av('foodMl')),water:Math.round(av('water')),nap:av('nap'),night:av('night'),poo:+av('poo').toFixed(1),loose:0,temp:0})+'</div>'}).join('')+'</div></div>':'';
- renderSumDay(all,days,cell,has);
-}
+function slNav(dir){const D=slDays(slN),d=D[D.indexOf(slD)+dir];if(!d)return;slD=d;slDir=dir;renderSleep(items())}
+document.addEventListener('click',e=>{if(!e.target.closest)return;const a=e.target.closest('[data-sumnav]'),b=e.target.closest('[data-slnav]'),c=e.target.closest('[data-slpg]');if(a)sumNav(+a.dataset.sumnav);else if(b)slNav(+b.dataset.slnav);else if(c)slInsOpen(c.dataset.k,+c.dataset.slpg)});
+{let x0=null,y0=0,w='';document.addEventListener('touchstart',e=>{const t=e.target;w=!t.closest||e.touches.length>1?'':t.closest('#rList')?'sum':t.closest('#slDay')?'sl':'';x0=w?e.touches[0].clientX:null;y0=e.touches[0].clientY},{passive:true});
+ document.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)(w==='sum'?sumNav:slNav)(dx<0?1:-1)},{passive:true})}
+function renderSum(){const all=items(),days=rangeDays();if(!days.includes(sumD))sumD=days[0];renderSleep(all);renderFood(all,days);renderCharts(all,days);renderSumDay(all,days);
+ const act=days.filter(d=>all.some(e=>e.day===d&&e.k==='an'));
+ $('#rAvg').innerHTML=act.length?'<div class="sday" style="background:color-mix(in srgb,var(--head) 30%,var(--card))"><b class="fh">Tổng ăn <small>'+act.length+' ngày có ghi</small></b><div class="sg2">'+BIDS.map(b=>{const t=act.map(d=>daySum(all,d,b)),sm=k=>t.reduce((s,x)=>s+x[k],0),av=k=>Math.round(sm(k)/t.length);
+  const row=(n,tot,a)=>'<div class="tr"><span>'+n+'</span><b>'+tot+'</b><small>TB '+a+'/ngày</small></div>';
+  return '<div><span class="tag" style="--bc:var(--'+b+')">'+esc(bn(b))+'</span>'+row('Ăn',foodQ({food:sm('food'),foodMl:sm('foodMl')}),foodQ({food:av('food'),foodMl:av('foodMl')}))+row('Sữa',sm('milk')+' ml',av('milk')+' ml')+row('Nước',sm('water')+' ml',av('water')+' ml')+'</div>'}).join('')+'</div></div>':''}
 function preset(k){const t=new Date();$('#rTo').value=dk(+t);if(k==='m')$('#rFrom').value=dk(+new Date(t.getFullYear(),t.getMonth(),1));else $('#rFrom').value=dk(Date.now()-(k-1)*864e5);renderSum()}
 let XL=null;function loadXL(){if(window.XLSX)return Promise.resolve();return XL||(XL=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';sc.onload=ok;sc.onerror=()=>{XL=null;no()};document.head.appendChild(sc)}))}
 async function exportXL(){const btn=$('#xlsBtn'),days=rangeDays().slice().reverse();if(!days.length){toast('Chọn khoảng ngày trước nhé');return}
