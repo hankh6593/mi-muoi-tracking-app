@@ -595,6 +595,8 @@ function wItem(day,id,ev,had){q('days/'+day,async()=>{const r=db.doc('days/'+day
 /* thực đơn đang lưu dở thì giữ bản trên máy, đừng để bản tải về ghi đè */
 const mnPend={};let mnSrv=null;
 function mnApply(){if(!mnSrv)return;const o=Object.assign({},mnSrv);Object.keys(mnPend).forEach(d=>{if((S.menu||{})[d])o[d]=S.menu[d]});S.menu=o;renderMenu()}
+/* cài đặt thực đơn (nguyên liệu đang có, độ thô, thứ tự bữa): bấm liên tiếp thì bản tải về giữa chừng không được ghi đè lựa chọn mới */
+let tdPend=0,tdSrv=null;const tdApply=()=>{if(tdPend||!tdSrv)return;S.td=JSON.parse(JSON.stringify(tdSrv));renderMenu()};
 function commit(op){if(!can('ghi')&&op.k!=='roles'){toast('Bạn chưa có quyền ghi dữ liệu');return}if(mode==='wait'){pend.push(op);return}if(mode==='local'){lsSave();return}
  if(op.k==='item')wItem(op.day,op.id,op.ev,op.had);
  else if(op.k==='kho')q('kho/'+op.id,()=>op.ev?db.doc('kho/'+op.id).set(op.ev):db.doc('kho/'+op.id).delete());
@@ -605,7 +607,7 @@ function commit(op){if(!can('ghi')&&op.k!=='roles'){toast('Bạn chưa có quy�
  else if(op.k==='vax')q('vax/'+op.id,()=>op.ev?db.doc('vax/'+op.id).set(op.ev):db.doc('vax/'+op.id).delete());
  else if(op.k==='day')q('meta/dayhoc',async()=>{const r=db.doc('meta/dayhoc'),o={[op.b]:{[op.id]:op.v}};try{await r.update(o)}catch(e){if(e&&e.code==='invalid_argument'&&op.v)await r.set(o);else throw e}});
  else if(op.k==='menu'){mnPend[op.d]=(mnPend[op.d]||0)+1;q('menu/'+op.d,async()=>{const r=db.doc('menu/'+op.d);try{await r.update({s:op.s})}catch(e){if(e&&e.code==='invalid_argument')await r.set({d:op.d,s:op.s});else throw e}}).then(()=>{if(!--mnPend[op.d])delete mnPend[op.d];mnApply()})}
- else if(op.k==='td')q('meta/thucdon',async()=>{const r=db.doc('meta/thucdon');try{await r.update(op.o)}catch(e){if(e&&e.code==='invalid_argument')await r.set(op.o);else throw e}});
+ else if(op.k==='td'){tdPend++;q('meta/thucdon',async()=>{const r=db.doc('meta/thucdon');try{await r.update(op.o)}catch(e){if(e&&e.code==='invalid_argument')await r.set(op.o);else throw e}}).then(()=>setTimeout(()=>{tdPend--;tdApply()},600))}
  else if(op.k==='ms')q('meta/milestones',()=>db.doc('meta/milestones').set(JSON.parse(JSON.stringify(S.ms||{}))));
  else if(op.k==='prof')q('meta/profile',()=>db.doc('meta/profile').set(JSON.parse(JSON.stringify(S.prof))));}
 const capW=w=>{const nm=/^\p{Lu}/u.test(w)&&[bn('mi'),bn('muoi')].find(n=>n&&n.toLocaleLowerCase('vi')===w.toLocaleLowerCase('vi'));return nm||capW0(w)};const capW0=w=>/\d/.test(w)||/^[A-Z]{1,4}[).,;:]*$/.test(w.replace(/^[(]/,''))?w:w.toLocaleLowerCase('vi');
@@ -2357,7 +2359,7 @@ if(C&&C.use){
   db.doc('meta/milestones').onSnapshot(s=>{if(s.exists){S.ms=JSON.parse(JSON.stringify(s.data()));const open=[...document.querySelectorAll('#msList details')].map(d=>d.open);renderMs();document.querySelectorAll('#msList details').forEach((d,i)=>d.open=open[i])}},()=>{});
   db.doc('meta/dayhoc').onSnapshot(s=>{if(s.exists){S.day=JSON.parse(JSON.stringify(s.data()));renderDay()}},()=>{});
   db.collection('menu').onSnapshot(s=>{const o={};s.docs.forEach(x=>{const v=x.data();if(v)o[x.id]=v});mnSrv=o;mnApply()},()=>{});
-  db.doc('meta/thucdon').onSnapshot(s=>{if(s.exists){S.td=JSON.parse(JSON.stringify(s.data()));renderMenu()}},()=>{});
+  db.doc('meta/thucdon').onSnapshot(s=>{if(s.exists){tdSrv=s.data();tdApply()}},()=>{});
   db.doc('meta/profile').onSnapshot(s=>{if(s.exists){const p=JSON.parse(JSON.stringify(s.data()));S.prof=Object.assign({names:{mi:'Mì',muoi:'Muối'},sched:{},notes:'',weighDays:7,dob:''},p);render()}},()=>{});
  }).catch(()=>{clearTimeout(lt);goLocal()});
 }else goLocal();
