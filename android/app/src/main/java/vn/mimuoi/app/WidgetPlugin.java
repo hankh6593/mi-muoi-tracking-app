@@ -1,14 +1,12 @@
 package vn.mimuoi.app;
 
-import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
+import android.provider.Settings;
 import android.speech.RecognizerIntent;
 import androidx.activity.result.ActivityResult;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -39,25 +37,32 @@ public class WidgetPlugin extends Plugin {
         call.resolve(r);
     }
 
-    /** Khóa cho bé chơi: ghim app (không vuốt ra Home/đa nhiệm được) + ẩn thanh điều hướng. */
+    /** Khóa cho bé chơi, xem KidGuard. */
     @PluginMethod
     public void kidLock(PluginCall call) {
         final boolean on = Boolean.TRUE.equals(call.getBoolean("on", false));
-        final Activity a = getActivity();
-        a.runOnUiThread(() -> {
-            WindowInsetsControllerCompat w = WindowCompat.getInsetsController(a.getWindow(), a.getWindow().getDecorView());
-            try {
-                if (on) {
-                    w.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
-                    w.hide(WindowInsetsCompat.Type.systemBars());
-                    a.startLockTask();
-                } else {
-                    a.stopLockTask();
-                    w.show(WindowInsetsCompat.Type.systemBars());
-                }
-            } catch (Exception e) { /* máy không cho ghim: vẫn ẩn thanh điều hướng */ }
+        getActivity().runOnUiThread(() -> {
+            ((MainActivity) getActivity()).kidGuard.set(on);
             call.resolve();
         });
+    }
+
+    /** {ok}: đã có quyền "Hiển thị trên ứng dụng khác" để tự quay lại trò chơi chưa. */
+    @PluginMethod
+    public void kidGuardReady(PluginCall call) {
+        call.resolve(new JSObject().put("ok", KidGuard.canCover(getContext())));
+    }
+
+    /** Mở trang cài đặt: {page:'overlay'} quyền hiển thị trên ứng dụng khác, {page:'app'} thông tin ứng dụng. */
+    @PluginMethod
+    public void kidGuardSettings(PluginCall call) {
+        String page = "app".equals(call.getString("page")) ? Settings.ACTION_APPLICATION_DETAILS_SETTINGS : Settings.ACTION_MANAGE_OVERLAY_PERMISSION;
+        try {
+            getActivity().startActivity(new Intent(page, Uri.parse("package:" + getContext().getPackageName())));
+            call.resolve();
+        } catch (ActivityNotFoundException e) {
+            call.reject("Máy không mở được trang cài đặt này");
+        }
     }
 
     /** Mở hộp thoại nhận giọng nói của Android (không cần quyền micro) → {text}; bỏ ngang thì text rỗng. */
