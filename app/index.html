@@ -276,7 +276,7 @@ section h2{font-size:30px;margin-bottom:12px}
 #exit{position:absolute;top:12px;right:12px;z-index:5;width:64px;height:64px;border-radius:50%;border:0;background:rgba(255,255,255,.35);color:#222;font-size:12px;font-weight:700;line-height:1.1}
 #exit svg{position:absolute;inset:0;width:64px;height:64px;transform:rotate(-90deg)}
 #exit circle{fill:none;stroke:#222;stroke-width:5;stroke-dasharray:188;stroke-dashoffset:188}
-#exit.hold circle{transition:stroke-dashoffset 1.5s linear;stroke-dashoffset:0}
+#exit.hold circle{transition:stroke-dashoffset 3s linear;stroke-dashoffset:0}
 .bub{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff 0 12%,var(--c) 13% 100%);opacity:.9;will-change:transform;box-shadow:inset -8px -10px 0 rgba(0,0,0,.08)}
 .pop{animation:pop .3s forwards}
 @keyframes pop{to{transform:scale(1.8);opacity:0}}
@@ -493,7 +493,7 @@ header .sync{display:none}header.syncbad #sync{display:inline-block;background:#
  <div id="v-tro-choi" class="view" hidden>
   <section>
    <h2>Chơi cùng Mì và Muối</h2>
-   <p style="margin-top:0;color:var(--mute)">Bấm một trò để mở toàn màn hình. Muốn thoát, người lớn giữ nút tròn ở góc phải khoảng 2 giây (bé chạm nhẹ sẽ không thoát). Mỗi lần chơi vài phút, có bố mẹ ngồi cùng và gọi tên những gì bé thấy. Hai bé có thể chạm cùng lúc ở trò Bong bóng, Vẽ màu và Đàn màu.</p>
+   <p style="margin-top:0;color:var(--mute)">Bấm một trò để mở toàn màn hình. Muốn thoát, người lớn giữ nút tròn ở góc phải khoảng 3 giây (bé chạm nhẹ sẽ không thoát). Mỗi lần chơi vài phút, có bố mẹ ngồi cùng và gọi tên những gì bé thấy. Hai bé có thể chạm cùng lúc ở trò Bong bóng, Vẽ màu và Đàn màu.</p>
    <div class="gpick" id="gpick"></div>
   </section>
   <section>
@@ -2369,13 +2369,24 @@ const IDEAS=[['Xếp và đổ tháp','Chồng 2–3 cốc nhựa hoặc khối 
 $('#ideas').innerHTML=IDEAS.map(([a,b])=>'<li><b>'+a+'</b>'+b+'</li>').join('');
 
 const stage=$('#stage'),play=$('#play');let stop=()=>{};
-document.addEventListener('click',e=>{const g=e.target.closest('[data-g]');if(g)openGame(g.dataset.g)});
-function openGame(id){A();const g=GAMES.find(x=>x.id===id);play.style.background=g.bg;play.classList.add('open');try{window.mmKidLock&&window.mmKidLock(true)}catch(e){}try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-g]');if(g)startGame(g.dataset.g)});
+/* App Android: lần đầu chơi thì nhắc bật quyền để app tự quay lại khi bé quẹt ra */
+async function startGame(id){const G=window.mmKidGuard;if(G&&!await G.ready()){kidAsk(id);return}openGame(id)}
+function kidAsk(id){const f=$('#sheet');editing=null;f.dataset.k='kid';f.innerHTML='<h2>Giữ bé trong trò chơi</h2><p style="margin:0 0 10px">Bật quyền <b>Hiển thị trên ứng dụng khác</b> cho Mì Muối (chỉ cần một lần). Khi bé lỡ quẹt ra ngoài, app sẽ che màn hình và tự quay lại trò chơi.</p><p style="margin:0 0 10px;color:var(--mute);font-size:14px">Nếu nút bật bị mờ: mở <b>Thông tin ứng dụng</b>, bấm ⋮ ở góc trên, chọn <b>Cho phép chế độ cài đặt bị hạn chế</b>, rồi quay lại bật.</p><div class="sbtns" style="flex-wrap:wrap"><button type="button" class="btn ghost" id="kgApp">Thông tin ứng dụng</button><button type="button" class="btn ghost" id="kgSkip">Chơi luôn</button><button type="button" class="btn" id="kgOn">Bật quyền</button></div>';
+ $('#kgOn').onclick=()=>window.mmKidGuard.open('overlay');$('#kgApp').onclick=()=>window.mmKidGuard.open('app');$('#kgSkip').onclick=()=>{$('#veil').classList.remove('open');openGame(id)};$('#veil').classList.add('open');f.scrollTop=0}
+/* Bản web: giữ toàn màn hình và chặn nút/cử chỉ quay lại khi đang chơi (app Android có khóa riêng) */
+const playing=()=>play.classList.contains('open');
+function fullOn(){try{const d=document.documentElement;if(!window.mmKidGuard&&!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().catch(()=>{})}catch(e){}}
+function backTrap(){if(window.mmKidGuard)return;try{history.pushState({mmGame:1},'')}catch(e){}}
+addEventListener('popstate',()=>{if(playing())backTrap()});
+addEventListener('mmKidLeave',()=>{if(playing())closeGame()});
+play.addEventListener('pointerup',()=>{if(playing())fullOn()});
+function openGame(id){A();const g=GAMES.find(x=>x.id===id);play.style.background=g.bg;play.classList.add('open');try{window.mmKidLock&&window.mmKidLock(true)}catch(e){}fullOn();backTrap();
  stage.innerHTML='';stop=({bub,ani,peek,paint,pads,veh,fruit,body,colors,count})[id]()||(()=>{})}
-function closeGame(){stop();stop=()=>{};stage.innerHTML='';play.classList.remove('open');try{window.mmKidLock&&window.mmKidLock(false)}catch(e){}try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}}
+function closeGame(){stop();stop=()=>{};stage.innerHTML='';play.classList.remove('open');try{window.mmKidLock&&window.mmKidLock(false)}catch(e){}try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}try{if(history.state&&history.state.mmGame)history.back()}catch(e){}}
 // hold to exit
 let ht;const ex=$('#exit');
-const hs=e=>{e.preventDefault();ex.classList.add('hold');ht=setTimeout(()=>{ex.classList.remove('hold');closeGame()},1500)};
+const hs=e=>{e.preventDefault();ex.classList.add('hold');ht=setTimeout(()=>{ex.classList.remove('hold');closeGame()},3000)};
 const he=()=>{clearTimeout(ht);ex.classList.remove('hold')};
 ex.addEventListener('pointerdown',hs);['pointerup','pointerleave','pointercancel'].forEach(t=>ex.addEventListener(t,he));
 ex.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Enter')closeGame()});

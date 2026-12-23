@@ -463,6 +463,11 @@ function widgetSoon() { if (!MMWidget) return; clearTimeout(widT); widT = setTim
 // Nghe một câu tiếng Việt bằng hộp thoại giọng nói của Android → {text}
 if (MMWidget) window.mmListen = () => MMWidget.listen({ lang: 'vi-VN', prompt: 'Nói tên bé, việc và giờ' });
 window.mmKidLock = on => { if (MMWidget) MMWidget.kidLock({ on: !!on }).catch(() => {}); };
+// Tự quay lại trò chơi cần quyền "Hiển thị trên ứng dụng khác": {ready():Promise<bool>, open('overlay'|'app')}
+if (MMWidget) window.mmKidGuard = {
+  ready: () => MMWidget.kidGuardReady().then(r => !!r.ok).catch(() => true),
+  open: page => MMWidget.kidGuardSettings({ page }).catch(() => {}),
+};
 if (MMWidget) { setInterval(widgetSoon, 60000); document.addEventListener('visibilitychange', widgetSoon); ready.then(widgetSoon); }
 
 /* ---------------- thông báo đẩy Firebase (khi app tắt) ---------------- */
