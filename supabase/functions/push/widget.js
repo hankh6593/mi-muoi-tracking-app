@@ -18,6 +18,19 @@ function slots(prof, b) {
   }).filter(Boolean);
 }
 
+// Ghép bữa vào cữ, cùng quy tắc với assignFeeds trong app/index.html
+function match(feeds, S) {
+  const res = S.map(() => null), used = new Set(), put = (j, f) => { res[j] = f; used.add(f); };
+  const same = (f, s) => (f.u || s.u) === s.u, min = f => { const d = L0(f.t); return d.getUTCHours() * 60 + d.getUTCMinutes(); };
+  const own = ok => S.forEach((s, j) => { if (res[j]) return; const f = feeds.find(e => !used.has(e) && e.plan === s.t && ok(e, s)); if (f) put(j, f); });
+  own(same);
+  const C = [];
+  feeds.forEach(f => { if (!used.has(f)) S.forEach((s, j) => { const d = min(f) - (toMin(s.t) ?? NaN); if (!res[j] && same(f, s) && d >= -30 && d <= 120) C.push([Math.abs(d), j, f]); }); });
+  C.sort((a, b) => a[0] - b[0]).forEach(([, j, f]) => { if (!res[j] && !used.has(f)) put(j, f); });
+  own(() => true);
+  return res;
+}
+
 function column(items, prof, b, now) {
   const L = items.filter(e => e && e.b === b);
   const feeds = L.filter(e => e.k === 'an' && e.u !== 'Nước').sort((x, y) => x.t - y.t);
@@ -29,9 +42,9 @@ function column(items, prof, b, now) {
     const mon = (e.u === 'AD' || e.u === 'BP') && e.mon ? ' ' + esc(cut(e.mon, 13)) : '';
     return '<font color="#2a9d48">✓</font> ' + hm(e.t) + ' ' + esc(e.u || '') + amt + mon;
   };
-  S.forEach(s => {
-    let f = feeds.find(e => !used.has(e) && e.plan === s.t);
-    if (!f) { const sm = toMin(s.t); f = feeds.find(e => !used.has(e) && !e.plan && (e.u || 'SG') === s.u && Math.abs((L0(e.t).getUTCHours() * 60 + L0(e.t).getUTCMinutes()) - sm) <= 90); }
+  const M = match(feeds, S.map(s => skip.has(s.t) ? { ...s, t: '' } : s));
+  S.forEach((s, i) => {
+    const f = M[i];
     if (f) { used.add(f); out.push(feedLine(f)); return; }
     if (skip.has(s.t)) return;
     const late = toMin(s.t) < nowM - 30;
@@ -77,11 +90,9 @@ function rowsOf(items, prof, now) {
     const skip = new Set(of('skip').map(e => e.plan)), S = slots(prof, b);
     const cell = (e, u) => ['d', hm(e.t) + (e.amt ? ' · ' + e.amt + (e.unit || ((e.u || 'SG') === 'SG' ? 'ml' : 'g')) : ''),
       [e.u && e.u !== u ? e.u : '', (e.u === 'AD' || e.u === 'BP') && e.mon ? cut(e.mon, 40) : ''].filter(Boolean).join(' ')];
-    // bữa đã gắn cữ được xếp trước, rồi mới ghép các bữa còn lại theo giờ
-    S.forEach(s => { const f = feeds.find(e => !used.has(e) && e.plan === s.t); if (f) { used.add(f); cells.set(s.t + '|' + s.u, cell(f, s.u)); } });
-    S.forEach(s => {
-      const key = s.t + '|' + s.u, sm = toMin(s.t); if (cells.has(key)) return;
-      const f = feeds.find(e => { const d = L0(e.t); return !used.has(e) && !e.plan && (e.u || 'SG') === s.u && Math.abs(d.getUTCHours() * 60 + d.getUTCMinutes() - sm) <= 90; });
+    const M = match(feeds, S.map(s => skip.has(s.t) ? { ...s, t: '' } : s));
+    S.forEach((s, i) => {
+      const key = s.t + '|' + s.u, sm = toMin(s.t), f = M[i];
       if (f) { used.add(f); cells.set(key, cell(f, s.u)); return; }
       cells.set(key, skip.has(s.t) ? ['w', 'bỏ qua', ''] : sm < nowM - 30 ? ['l', 'chưa ghi', ''] : NONE);
     });
